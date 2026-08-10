@@ -6,7 +6,7 @@
 
 Every diagram is rendered inline as hand-drawn-style SVG (the Excalidraw pastel+hachure look). Every module ends with a **🗣️ interviewer Q&A** box — the exact questions interviewers ask and the model answers. Every Java solution runs under `java -ea` assertions via `bash _JAVA/selftest.sh`.
 
-> **Reading order is the order of this document.** The `_FOUNDATIONS/`, `_THINKING/`, `_DATA-STRUCTURES/`, `_ALGORITHMS/`, `_INTERVIEW/`, `_JAVA/` folders are mirrors for diffing and tooling; the README is canonical.
+> **Reading order is the order of this document — everything lives here.** The repo keeps only two support folders: `_JAVA/` (12 verified, runnable solutions + `selftest.sh`) and `_DIAGRAMS/` (hand-drawn Excalidraw sources + the inline SVGs above). There are no other content folders — this file is the complete course.
 >
 > **How to use:** read top-to-bottom twice. First pass — get the shape. Second pass — implement each data structure and algorithm yourself in Java before opening the reference solution at the bottom. Then drill the question bank and, per problem, the 🗣️ Q&A.
 
@@ -207,7 +207,7 @@ Each week ends with a **milestone check**. If you can't do the milestone blindfo
 
 ### Right before the interview (last 3 days)
 1. Re-read only: S.H.A.R.P., Complexity cheat-sheet, dry-run technique, company breakdown.
-2. For your target company, re-solve its **top 20 tagged questions** (bank `_INTERVIEW/06`).
+2. For your target company, re-solve its **top 20 tagged questions** ([question bank](#sec-company-question-bank)).
 3. Sleep properly. Seriously — sleep is a leetcode multiplier.
 
 ---
@@ -820,7 +820,7 @@ Tie the fix to a known pattern:
 
 #### 6. T — TEST + DRY RUN + COMPLEXITY
 
-1. **Dry run** with the trace table (see `_INTERVIEW/02-dry-run-technique.md`): a column per variable, one row per state change, from the happy path through the trap.
+1. **Dry run** with the trace table (see [the dry-run technique](#sec-dry-run-technique)): a column per variable, one row per state change, from the happy path through the trap.
 2. **State complexity with derivation**: *"O(n) time — right visits n, left visits at most n. O(1) space — two pointers."*
 3. **Test edge cases** explicitly: empty, single, all-equal, max-value.
 
@@ -1002,7 +1002,7 @@ flowchart TD
 
 ---
 
-**Excalidraw:** [`../_DIAGRAMS/pattern-decision.excalidraw`](_DIAGRAMS/svg/pattern-decision.svg) · **Next:** [How to Answer — talk-track, structure, STAR, and the closing pitch](#sec-how-to-answer)
+**Excalidraw SVG:** [`_DIAGRAMS/svg/pattern-decision.svg`](_DIAGRAMS/svg/pattern-decision.svg) · **Next:** [How to Answer — talk-track, structure, STAR, and the closing pitch](#sec-how-to-answer)
 
 <div align="center"><img src="_DIAGRAMS/svg/pattern-decision.svg" alt="Pattern decision tree — which tool do I reach for?" width="840"/><br/><em>Pattern decision tree — which tool do I reach for?</em></div>
 
@@ -1104,15 +1104,15 @@ Then "reduce to O(n)" is *the* interview moment — via sliding window, prefix s
 
 | Signal in question | Tool | Read in repo |
 |--------------------|------|-------------|
-| "contiguous subarray + property" | Sliding window / prefix sum | `_ALGORITHMS/02-sliding-window` |
-| "pair/triplet sums to target" | Sort + two pointers / hash set | `_ALGORITHMS/01-two-pointers` |
-| "sorted array" | Binary search / two pointers | `_ALGORITHMS/03-binary-search` |
-| "find most/least frequent" | Hash map + counting | `_DATA-STRUCTURES/03-hash-maps` |
-| "in-place, O(1) space" | Two pointers, overwrite | `_ALGORITHMS/01-two-pointers` |
-| "rotated / shifted / peak / search" | Modified binary search | `_ALGORITHMS/03-binary-search` |
+| "contiguous subarray + property" | Sliding window / prefix sum | [sliding window](#sec-sliding-window) |
+| "pair/triplet sums to target" | Sort + two pointers / hash set | [two pointers](#sec-two-pointers) |
+| "sorted array" | Binary search / two pointers | [binary search](#sec-binary-search) |
+| "find most/least frequent" | Hash map + counting | [hash maps](#sec-hash-maps) |
+| "in-place, O(1) space" | Two pointers, overwrite | [two pointers](#sec-two-pointers) |
+| "rotated / shifted / peak / search" | Modified binary search | [binary search](#sec-binary-search) |
 | "subarray sum / cumulative" | Prefix sums | below |
-| "smallest/largest k" | Heap / quickselect | `_DATA-STRUCTURES/06-heaps` |
-| "duplicates" | Set / dict / sort | `_DATA-STRUCTURES/03-hash-maps` |
+| "smallest/largest k" | Heap / quickselect | [heaps](#sec-heaps) |
+| "duplicates" | Set / dict / sort | [hash maps](#sec-hash-maps) |
 
 ---
 
@@ -1301,7 +1301,18 @@ Answer **3** ("abc"). **Time O(n)**, space O(min(n, alphabet)).
 
 ---
 
-#### 6. String problems from the bank (signal → approach table)
+#### 6. Substring search — KMP and the rolling hash (when `indexOf` isn't the answer)
+
+Java's `String.indexOf` already runs an optimized search, so most interviews never need you to hand-roll pattern matching. But "implement strStr / find a pattern in a text" still shows up as a *better-than-O(n·m)* challenge, and it's the two-algorithm battle you should be able to name:
+
+- **KMP (Knuth–Morris–Pratt)** — O(n + m) worst case. Preprocesses the *pattern* into an LPS ("longest proper prefix = suffix") table; when a match fails at position *j*, slide the pattern to `lps[j-1]` instead of restarting at 1. One pass over the text with no backtracking. The LPS table is the "aha" interviews probe — building it is a mini string-matching on the pattern itself.
+- **Rolling hash (Rabin–Karp)** — O(n + m) average, O(n·m) worst case. Sliding-window hashing: advance the window by *removing the left char* and *adding the right char* using modular arithmetic (`newHash = ((hash − left·base^(len−1)) · base + right) mod P`). Compare hashes; only on a hash hit do you verify the actual substring (that's what kills the worst case). This is the same hashing heart behind **Repeated DNA Sequences**, **Longest Duplicate Substring**, and plagiarism/matching engines. Pick a base > alphabet size and a large prime modulus (e.g. `1_000_000_007`) to keep collisions rare.
+
+**Interview tell:** the moment you hear "match a pattern" or "find the same substring twice", name KMP (deterministic, guarantees O(n+m)) vs rolling hash (builds the "string fingerprint" you can reuse) and state the trade-off in one line.
+
+---
+
+#### 7. String problems from the bank (signal → approach table)
 
 | Problem | Signal | Approach |
 |---------|--------|----------|
@@ -2173,7 +2184,7 @@ O(log n) — LCA is the first node where p and q diverge ("one left one right, o
 
 ---
 
-**Excalidraw diagram:** [`../_DIAGRAMS/tree-traversals.excalidraw`](_DIAGRAMS/svg/tree-traversals.svg)
+**Excalidraw SVG:** [`_DIAGRAMS/svg/tree-traversals.svg`](_DIAGRAMS/svg/tree-traversals.svg)
 
 
 <div align="center"><img src="_DIAGRAMS/svg/tree-traversals.svg" alt="Tree traversal orders on one small tree" width="840"/><br/><em>Tree traversal orders on one small tree</em></div>
@@ -2374,8 +2385,11 @@ Is it a graph problem?  (dependencies / adjacency / grid-map / transformations?)
 ├─ Reachability / components / cycles . DFS (recursion) or iterative
 ├─ "Minimum steps to transform" ....... BFS on states
 ├─ Connectivity / same-set groups ..... Union-Find
+├─ 2-colorable / no odd cycle ......... Bipartite check (BFS/DFS coloring)
 └─ All paths / permutations on graph .. DFS + backtracking
 ```
+
+**Bipartite detection (2-coloring).** Can the graph's nodes be split into two sets with no edge inside a set? That is exactly "can every node be colored A/B so neighbors differ" — an alternating BFS/DFS coloring. Run on each uncolored node (the graph may be disconnected): color the source A, then every neighbor gets the opposite color; if a neighbor is already colored and it equals the current node's color, there's an odd cycle and the answer is *no*. This is the engine behind **Possible Bipartition** (LeetCode 886), **Is Graph Bipartite?** (785), and the "enemy/pair constraints" family. O(V + E) time, O(V) space; the DFS version doubles as the cycle-checker mentioned in the Q&A below.
 
 ---
 
@@ -2385,7 +2399,7 @@ Is it a graph problem?  (dependencies / adjacency / grid-map / transformations?)
 
 ---
 
-**Diagrams:** [`../_DIAGRAMS/bfs-dfs.excalidraw`](_DIAGRAMS/svg/bfs-dfs.svg) · **Next:** [Trie (Prefix Tree) — prefix matching in O(length)](#sec-trie)
+**Excalidraw SVG:** [`_DIAGRAMS/svg/bfs-dfs.svg`](_DIAGRAMS/svg/bfs-dfs.svg) · **Next:** [Trie (Prefix Tree) — prefix matching in O(length)](#sec-trie)
 
 <div align="center"><img src="_DIAGRAMS/svg/bfs-dfs.svg" alt="BFS vs DFS on the same graph" width="840"/><br/><em>BFS vs DFS on the same graph</em></div>
 
@@ -2820,7 +2834,7 @@ Other same-direction uses: Move Zeroes, partition by pivot, Merge Sorted Arrays 
 
 ---
 
-**Excalidraw:** [`../_DIAGRAMS/sliding-window.excalidraw`](_DIAGRAMS/svg/sliding-window.svg) · **Next:** [Sliding Window — contiguous subarray/substring solved in O(n)](#sec-sliding-window)
+**Excalidraw SVG:** [`_DIAGRAMS/svg/sliding-window.svg`](_DIAGRAMS/svg/sliding-window.svg) · **Next:** [Sliding Window — contiguous subarray/substring solved in O(n)](#sec-sliding-window)
 
 <details>
 <summary><b>The interviewer will ask about Two Pointers — pairing & searching in sorted space</b></summary>
@@ -2907,7 +2921,7 @@ That's the exact reasoning that converts an "O(n^2)-looking" solution into the O
 
 #### 4. 0 -> OPTIMAL with dry run: "Longest Substring Without Repeating Characters"
 
-(Full module: `_DATA-STRUCTURES/02-strings.md`; here the window anatomy.)
+(Full module: [strings](#sec-strings); here the window anatomy.)
 
 ```python
 def lengthOfLongestSubstring(s):
@@ -2970,7 +2984,7 @@ Answer **3**. Time O(n), space O(alphabet).
 
 ---
 
-**Excalidraw:** [`../_DIAGRAMS/sliding-window.excalidraw`](_DIAGRAMS/svg/sliding-window.svg) · **Next:** [Binary Search — the 1-in-1000 classic](#sec-binary-search)
+**Excalidraw SVG:** [`_DIAGRAMS/svg/sliding-window.svg`](_DIAGRAMS/svg/sliding-window.svg) · **Next:** [Binary Search — the 1-in-1000 classic](#sec-binary-search)
 
 <div align="center"><img src="_DIAGRAMS/svg/sliding-window.svg" alt="Sliding-window anatomy — extend right, shrink left" width="840"/><br/><em>Sliding-window anatomy — extend right, shrink left</em></div>
 
@@ -3140,7 +3154,7 @@ def minEatingSpeed(piles, h):
 
 ---
 
-**Excalidraw:** [`../_DIAGRAMS/binary-search.excalidraw`](_DIAGRAMS/svg/binary-search.svg) · **Next:** [Backtracking — explore every possibility, with pruning](#sec-backtracking)
+**Excalidraw SVG:** [`_DIAGRAMS/svg/binary-search.svg`](_DIAGRAMS/svg/binary-search.svg) · **Next:** [Backtracking — explore every possibility, with pruning](#sec-backtracking)
 
 <div align="center"><img src="_DIAGRAMS/svg/binary-search.svg" alt="Binary search halves the search space" width="840"/><br/><em>Binary search halves the search space</em></div>
 
@@ -3741,7 +3755,7 @@ Answer **3**. Time O(amount·coins), space O(amount).
 
 ---
 
-**Excalidraw:** [`../_DIAGRAMS/dp-grid.excalidraw`](_DIAGRAMS/svg/dp-grid.svg) · **Next:** [Graph Algorithms — BFS/DFS, Dijkstra, Topological Sort, MST](#sec-graph-algorithms)
+**Excalidraw SVG:** [`_DIAGRAMS/svg/dp-grid.svg`](_DIAGRAMS/svg/dp-grid.svg) · **Next:** [Graph Algorithms — BFS/DFS, Dijkstra, Topological Sort, MST](#sec-graph-algorithms)
 
 <div align="center"><img src="_DIAGRAMS/svg/dp-grid.svg" alt="Dynamic programming table for minimum path sum" width="840"/><br/><em>Dynamic programming table for minimum path sum</em></div>
 
@@ -3775,7 +3789,7 @@ A: "dp[i][j] = edit distance for a[:i] vs b[:j]. If chars match: dp[i-1][j-1]. E
 <a id="sec-graph-algorithms"></a>
 ### 07 · Graph Algorithms — BFS/DFS, Dijkstra, Topological Sort, MST
 
-> The algorithms you run **on** graphs. The data-structure module (`_DATA-STRUCTURES/08-graphs.md`) teaches modeling; this one teaches the four workhorses and their complexity derivations. Google's on-sites are basically "model it, then run the right algorithm."
+> The algorithms you run **on** graphs. The data-structure module ([graphs](#sec-graphs)) teaches modeling; this one teaches the four workhorses and their complexity derivations. Google's on-sites are basically "model it, then run the right algorithm."
 
 ---
 
@@ -4067,7 +4081,7 @@ def partition(arr, lo, hi):
 
 **Complexity:** *"Average O(n log n) — balanced partitions roughly halve each time. Worst O(n²) when the pivot is always the min or max — e.g., already-sorted input with the last element as pivot. Randomized pivot avoids that in expectation. Partition itself is O(n); in-place so O(log n) stack."*
 
-**Linked same idea to interviews:** QuickSelect (see `_DATA-STRUCTURES/06-heaps` Kth) is quicksort's cousin.
+**Linked same idea to interviews:** QuickSelect (see [heaps](#sec-heaps) Kth) is quicksort's cousin.
 
 ---
 
@@ -4410,7 +4424,7 @@ A: "Permutations P(n,k) = n!/(n-k)! — ORDER matters (how many ways to arrange 
 <a id="sec-how-to-answer"></a>
 ### 01 · How to Answer — talk-track, structure, STAR, and the closing pitch
 
-> This module is the "how to answer to the interviewer" deliverable. It gives the exact 5-minute routine for a coding round, the STAR formula for behavioral rounds, and the 2-minute closing pitch. Combine with the S.H.A.R.P. framework from `_THINKING/01`.
+> This module is the "how to answer to the interviewer" deliverable. It gives the exact 5-minute routine for a coding round, the STAR formula for behavioral rounds, and the 2-minute closing pitch. Combine with the S.H.A.R.P. framework from [S.H.A.R.P.](#sec-problem-solving-framework).
 
 ---
 
@@ -5120,7 +5134,7 @@ A: "Have one-line answers for the big four: Customer Obsession, Ownership, Deliv
 <a id="sec-company-question-bank"></a>
 ### 06 · Company Question Bank — 100+ tagged, with approaches & dry-run hints
 
-> Organized by **company** and internally by **pattern**. Each entry has: the classic problem, the pattern that solves it, and the "aha" that unlocks it. Use with the pattern map (`_THINKING/02`) and solve each one with full S.H.A.R.P. + a trace.
+> Organized by **company** and internally by **pattern**. Each entry has: the classic problem, the pattern that solves it, and the "aha" that unlocks it. Use with the pattern map ([pattern map](#sec-pattern-recognition)) and solve each one with full S.H.A.R.P. + a trace.
 
 **Legend:** `[E]` Easy `[M]` Medium `[H]` Hard. Suggested order: finish one company column, then next. Frequencies reflect community-reported data (2024-2026).
 
