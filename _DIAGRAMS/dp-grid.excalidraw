@@ -1,0 +1,312 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "dsa-to-faang",
+ "elements": [
+  {
+   "type": "text",
+   "version": 1,
+   "id": "dp-title",
+   "x": 60,
+   "y": 30,
+   "width": 900,
+   "height": 40,
+   "text": "DP TABLE \u2014 minimum path sum to each cell",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 99053,
+   "boundElements": []
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g00",
+   "x": 60,
+   "y": 110,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#74c0fc",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 30420,
+   "boundElements": [],
+   "label": {
+    "text": "1",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g01",
+   "x": 140,
+   "y": 110,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 12449,
+   "boundElements": [],
+   "label": {
+    "text": "3",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g02",
+   "x": 220,
+   "y": 110,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 10193,
+   "boundElements": [],
+   "label": {
+    "text": "1",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g10",
+   "x": 60,
+   "y": 180,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 4506,
+   "boundElements": [],
+   "label": {
+    "text": "1",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g11",
+   "x": 140,
+   "y": 180,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 76179,
+   "boundElements": [],
+   "label": {
+    "text": "5",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g12",
+   "x": 220,
+   "y": 180,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 30886,
+   "boundElements": [],
+   "label": {
+    "text": "1",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g20",
+   "x": 60,
+   "y": 250,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2932,
+   "boundElements": [],
+   "label": {
+    "text": "4",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g21",
+   "x": 140,
+   "y": 250,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 86056,
+   "boundElements": [],
+   "label": {
+    "text": "2",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g22",
+   "x": 220,
+   "y": 250,
+   "width": 70,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 71628,
+   "boundElements": [],
+   "label": {
+    "text": "1",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "dp-formula",
+   "x": 60,
+   "y": 340,
+   "width": 700,
+   "height": 40,
+   "text": "dp[i][j] = cell[i][j] + min(dp[i-1][j], dp[i][j-1])",
+   "fontSize": 22,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 31624,
+   "boundElements": []
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "dp-note",
+   "x": 60,
+   "y": 390,
+   "width": 800,
+   "height": 40,
+   "text": "Fill top-left \u2192 bottom-right.  Answer = dp[2][2] = 7  (path 1\u21923\u21921\u21921\u21921)",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 16312,
+   "boundElements": []
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "dp-space",
+   "x": 60,
+   "y": 440,
+   "width": 800,
+   "height": 40,
+   "text": "Space-optimize: keep only the previous row  \u2192  O(n) memory from O(n\u00b2)",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#f08c00",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 63000,
+   "boundElements": []
+  }
+ ],
+ "appState": {
+  "gridSize": null,
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}

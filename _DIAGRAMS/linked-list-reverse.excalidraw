@@ -1,0 +1,483 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "dsa-to-faang",
+ "elements": [
+  {
+   "type": "text",
+   "version": 1,
+   "id": "ll-title",
+   "x": 60,
+   "y": 30,
+   "width": 900,
+   "height": 40,
+   "text": "REVERSE LINKED LIST \u2014 one pass, save nxt first!",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 928,
+   "boundElements": []
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "ll-before",
+   "x": 60,
+   "y": 90,
+   "width": 120,
+   "height": 40,
+   "text": "BEFORE:",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 47607,
+   "boundElements": []
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "n1",
+   "x": 180,
+   "y": 90,
+   "width": 60,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 38823,
+   "boundElements": [],
+   "label": {
+    "text": "1",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "n2",
+   "x": 280,
+   "y": 90,
+   "width": 60,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 47591,
+   "boundElements": [],
+   "label": {
+    "text": "2",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "n3",
+   "x": 380,
+   "y": 90,
+   "width": 60,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 8384,
+   "boundElements": [],
+   "label": {
+    "text": "3",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "n4",
+   "x": 480,
+   "y": 90,
+   "width": 60,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#868e96",
+   "backgroundColor": "#f1f3f5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 75835,
+   "boundElements": [],
+   "label": {
+    "text": "null",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "ll-a1",
+   "x": 240,
+   "y": 140,
+   "width": 0,
+   "height": -25,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 85134,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -25
+    ]
+   ]
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "ll-a2",
+   "x": 340,
+   "y": 140,
+   "width": 0,
+   "height": -25,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 10877,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -25
+    ]
+   ]
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "ll-a3",
+   "x": 440,
+   "y": 140,
+   "width": 0,
+   "height": -25,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 22413,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -25
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "ll-after",
+   "x": 60,
+   "y": 200,
+   "width": 120,
+   "height": 40,
+   "text": "AFTER:",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 60115,
+   "boundElements": []
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "m1",
+   "x": 480,
+   "y": 200,
+   "width": 60,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#866e34",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 36429,
+   "boundElements": [],
+   "label": {
+    "text": "3",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "m2",
+   "x": 380,
+   "y": 200,
+   "width": 60,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#866e34",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 47310,
+   "boundElements": [],
+   "label": {
+    "text": "2",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "m3",
+   "x": 280,
+   "y": 200,
+   "width": 60,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#866e34",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 66385,
+   "boundElements": [],
+   "label": {
+    "text": "1",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "m4",
+   "x": 180,
+   "y": 200,
+   "width": 60,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#868e96",
+   "backgroundColor": "#f1f3f5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 53050,
+   "boundElements": [],
+   "label": {
+    "text": "null",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "ll-b1",
+   "x": 460,
+   "y": 200,
+   "width": -20,
+   "height": 0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 65395,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "ll-b2",
+   "x": 360,
+   "y": 200,
+   "width": -20,
+   "height": 0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 84311,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "ll-b3",
+   "x": 260,
+   "y": 200,
+   "width": -20,
+   "height": 0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 73493,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "ll-why",
+   "x": 60,
+   "y": 290,
+   "width": 800,
+   "height": 40,
+   "text": "Loop: prev=null; while cur: save cur.next  \u2192  cur.next=prev  \u2192  prev=cur  \u2192  cur=next",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#d9480f",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 63795,
+   "boundElements": []
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "ll-complex",
+   "x": 60,
+   "y": 340,
+   "width": 800,
+   "height": 40,
+   "text": "O(n) time, O(1) space.  Recursive version: O(n) time but O(n) call-stack space.",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 37783,
+   "boundElements": []
+  }
+ ],
+ "appState": {
+  "gridSize": null,
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}

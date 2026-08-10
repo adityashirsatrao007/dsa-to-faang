@@ -1,0 +1,343 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "dsa-to-faang",
+ "elements": [
+  {
+   "type": "text",
+   "version": 1,
+   "id": "sw-title",
+   "x": 60,
+   "y": 30,
+   "width": 900,
+   "height": 40,
+   "text": "SLIDING WINDOW \u2014 extend right, shrink left while invalid",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 75209,
+   "boundElements": []
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "sw-box-a",
+   "x": 60,
+   "y": 110,
+   "width": 60,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#ebfbee",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 13933,
+   "boundElements": [],
+   "label": {
+    "text": "2",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "sw-box-b",
+   "x": 125,
+   "y": 110,
+   "width": 60,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#ebfbee",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 77914,
+   "boundElements": [],
+   "label": {
+    "text": "1",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "sw-box-c",
+   "x": 190,
+   "y": 110,
+   "width": 60,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#ebfbee",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 7897,
+   "boundElements": [],
+   "label": {
+    "text": "5",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "sw-box-d",
+   "x": 255,
+   "y": 110,
+   "width": 60,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#f08c00",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 91536,
+   "boundElements": [],
+   "label": {
+    "text": "2",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "sw-box-e",
+   "x": 320,
+   "y": 110,
+   "width": 60,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#f08c00",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 49776,
+   "boundElements": [],
+   "label": {
+    "text": "3",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "sw-box-f",
+   "x": 385,
+   "y": 110,
+   "width": 60,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#f1f3f5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 13787,
+   "boundElements": [],
+   "label": {
+    "text": "2",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "sw-box-g",
+   "x": 450,
+   "y": 110,
+   "width": 60,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#f1f3f5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 99873,
+   "boundElements": [],
+   "label": {
+    "text": "7",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "sw-lbl-left",
+   "x": 60,
+   "y": 180,
+   "width": 60,
+   "height": 16,
+   "text": "left",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#d9480f",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 94380,
+   "boundElements": []
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "sw-lbl-right",
+   "x": 320,
+   "y": 180,
+   "width": 60,
+   "height": 16,
+   "text": "right",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#f08c00",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 3719,
+   "boundElements": []
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "sw-ar1",
+   "x": 90,
+   "y": 170,
+   "width": 0,
+   "height": -80,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 93652,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -80
+    ]
+   ]
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "sw-ar2",
+   "x": 350,
+   "y": 170,
+   "width": 0,
+   "height": -80,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 56172,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -80
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "sw-x1",
+   "x": 260,
+   "y": 230,
+   "width": 620,
+   "height": 40,
+   "text": "\u2190 window is INVALID (sum too big)  \u2192  shrink left until valid",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#d9480f",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 68517,
+   "boundElements": []
+  },
+  {
+   "type": "text",
+   "version": 1,
+   "id": "sw-done",
+   "x": 60,
+   "y": 300,
+   "width": 800,
+   "height": 40,
+   "text": "Each element enters once, leaves once  \u21d2  amortized O(n) time, O(1) space",
+   "fontSize": 20,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 10061,
+   "boundElements": []
+  }
+ ],
+ "appState": {
+  "gridSize": null,
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}

@@ -1,0 +1,572 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "dsa-to-faang",
+ "elements": [
+  {
+   "type": "text",
+   "version": 1,
+   "id": "pd-title",
+   "x": 60,
+   "y": 30,
+   "width": 900,
+   "height": 40,
+   "text": "PATTERN DECISION TREE \u2014 which tool?",
+   "fontSize": 26,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roundness": null,
+   "seed": 11048,
+   "boundElements": []
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "q1",
+   "x": 300,
+   "y": 110,
+   "width": 200,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 54382,
+   "boundElements": [],
+   "label": {
+    "text": "CONTIGUOUS RANGE?",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "sw",
+   "x": 80,
+   "y": 230,
+   "width": 220,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 80572,
+   "boundElements": [],
+   "label": {
+    "text": "Sliding Window / Prefix Sum",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "a1",
+   "x": 330,
+   "y": 170,
+   "width": -140,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 13310,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -140,
+     60
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "q2",
+   "x": 550,
+   "y": 230,
+   "width": 200,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2278,
+   "boundElements": [],
+   "label": {
+    "text": "PAIR SUMS / ORDERED?",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "a2",
+   "x": 360,
+   "y": 170,
+   "width": 200,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 36192,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     200,
+     60
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "tp",
+   "x": 80,
+   "y": 340,
+   "width": 220,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 60683,
+   "boundElements": [],
+   "label": {
+    "text": "Two Pointers / Hash Map",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "q3",
+   "x": 550,
+   "y": 340,
+   "width": 200,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 77917,
+   "boundElements": [],
+   "label": {
+    "text": "'MIN X such that f(X)'?",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "a3",
+   "x": 560,
+   "y": 290,
+   "width": -370,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 77286,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -370,
+     50
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "bs",
+   "x": 80,
+   "y": 450,
+   "width": 220,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 55395,
+   "boundElements": [],
+   "label": {
+    "text": "Binary Search on Answer",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "q4",
+   "x": 550,
+   "y": 450,
+   "width": 200,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 97710,
+   "boundElements": [],
+   "label": {
+    "text": "'ALL combinations'?",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "a4",
+   "x": 560,
+   "y": 400,
+   "width": -370,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 86298,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -370,
+     50
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "bt",
+   "x": 80,
+   "y": 560,
+   "width": 220,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 22986,
+   "boundElements": [],
+   "label": {
+    "text": "Backtracking",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "q5",
+   "x": 550,
+   "y": 560,
+   "width": 200,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 72549,
+   "boundElements": [],
+   "label": {
+    "text": "TOP-K / k-th?",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "a5",
+   "x": 560,
+   "y": 510,
+   "width": -370,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 77587,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -370,
+     50
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "heap",
+   "x": 80,
+   "y": 670,
+   "width": 220,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 70919,
+   "boundElements": [],
+   "label": {
+    "text": "Heap / quickselect",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "q6",
+   "x": 550,
+   "y": 670,
+   "width": 200,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 11013,
+   "boundElements": [],
+   "label": {
+    "text": "SUBPROBLEMS overlap?",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "a6",
+   "x": 560,
+   "y": 620,
+   "width": -370,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 91277,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -370,
+     50
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "dp",
+   "x": 80,
+   "y": 780,
+   "width": 220,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 50852,
+   "boundElements": [],
+   "label": {
+    "text": "Dynamic Programming",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "q7",
+   "x": 550,
+   "y": 780,
+   "width": 200,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#d9480f",
+   "backgroundColor": "#fff4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 39970,
+   "boundElements": [],
+   "label": {
+    "text": "LINKED / TREE / GRAPH?",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "version": 1,
+   "id": "a7",
+   "x": 560,
+   "y": 730,
+   "width": -370,
+   "height": 50,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 21739,
+   "boundElements": [],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -370,
+     50
+    ]
+   ]
+  },
+  {
+   "type": "rectangle",
+   "version": 1,
+   "id": "g",
+   "x": 80,
+   "y": 890,
+   "width": 220,
+   "height": 60,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1208,
+   "boundElements": [],
+   "label": {
+    "text": "List / Tree / Graph algo",
+    "fontFamily": 3,
+    "fontSize": 16
+   }
+  }
+ ],
+ "appState": {
+  "gridSize": null,
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}
