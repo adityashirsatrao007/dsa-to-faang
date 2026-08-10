@@ -910,21 +910,21 @@ I read the problem. Ask, in order:
 
 ```mermaid
 flowchart TD
-    A[Read the problem] --> Q1{Range is CONTIGUOUS?}
-    Q1 -- yes --> W[Sliding Window / Prefix Sum]
-    Q1 -- no --> Q2{Pair or triplet sums + order?}
-    Q2 -- yes --> T[Two Pointers or Hash Map]
-    Q2 -- no --> Q3{Minimum X such that f(X)?}
-    Q3 -- yes --> B[Binary Search on Answer]
-    Q3 -- no --> Q4{Generate ALL possibilities?}
-    Q4 -- yes --> BT[Backtracking]
-    Q4 -- no --> Q5{Linked structure?}
-    Q5 -- yes --> L[LinkedList / Tree / Graph algorithm]
-    Q5 -- no --> Q6{Top-K or k-th smallest?}
-    Q6 -- yes --> H[Heap]
-    Q6 -- no --> Q7{Subproblems overlap + optimize}
-    Q7 -- yes --> DP[Dynamic Programming]
-    Q7 -- no --> M[Bit tricks / Math / Misc]
+    A["Read the problem"] --> Q1{"Range is CONTIGUOUS?"}
+    Q1 -- "yes" --> W["Sliding Window / Prefix Sum"]
+    Q1 -- "no" --> Q2{"Pair or triplet sums + order?"}
+    Q2 -- "yes" --> T["Two Pointers or Hash Map"]
+    Q2 -- "no" --> Q3{"Minimum X such that f(X)?"}
+    Q3 -- "yes" --> B["Binary Search on Answer"]
+    Q3 -- "no" --> Q4{"Generate ALL possibilities?"}
+    Q4 -- "yes" --> BT["Backtracking"]
+    Q4 -- "no" --> Q5{"Linked structure?"}
+    Q5 -- "yes" --> L["LinkedList / Tree / Graph algorithm"]
+    Q5 -- "no" --> Q6{"Top-K or k-th smallest?"}
+    Q6 -- "yes" --> H["Heap"]
+    Q6 -- "no" --> Q7{"Subproblems overlap + optimize"}
+    Q7 -- "yes" --> DP["Dynamic Programming"]
+    Q7 -- "no" --> M["Bit tricks / Math / Misc"]
 ```
 
 ---
