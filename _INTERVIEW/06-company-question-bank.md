@@ -203,7 +203,7 @@ For EVERY problem in this bank:
 [ ] Solution has at least one trace-table dry run
 [ ] Time + space written at top of the file (with a "why")
 [ ] One edge case explicitly tested
-[ ] File saved in _CODE with company tag if FAANG-tagged
+File saved under `_JAVA/` with a company tag if FAANG-tagged
 ```
 
 ---

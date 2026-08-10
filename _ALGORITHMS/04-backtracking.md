@@ -145,7 +145,7 @@ Trace of the actual execution (columns checked, first solution found):
 | 2 | 2?? ... | eventually row2 c=2 works | place | ... |
 | 3 | 0/1/2/3 | scan finds 3 free | place (3,0?? no col) ... finds (3,2) | complete! |
 
-Final: n=4 produces **2 boards** (verified by the reference implementation in `_CODE/08-backtracking.py`).
+Final: n=4 produces **2 boards** (verified by the verified Java reference (`_JAVA/D08Backtracking.java`)).
 
 **The lesson the trace teaches:** backtracking *un-places* every move (the undo), so the shared state never leaks between branches — that's what makes the recursion search correct despite the exponential tree.
 

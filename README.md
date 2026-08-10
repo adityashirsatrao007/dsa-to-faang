@@ -1,35 +1,33 @@
-# 🗺️ DSA to FAANG — One File, Full Course
+# 🗺️ DSA to FAANG — One File, Full Course (Java)
 
 <a id="dsa-to-faang-course"></a>
 
-**From zero to FAANG interview readiness in a single self-contained document.** Foundations → thinking → data structures → algorithms → interview craft → question bank → 12 verified reference solutions. Every diagram is rendered inline as hand-*drawn*-style SVG; every cross-reference jumps to an anchor *in this file*; every code solution runs via `bash _CODE/selftest.sh`.
+**From zero to FAANG interview readiness in one self-contained document — in Java.** Foundations → thinking → data structures → algorithms → interview craft → question bank → **12 verified Java reference solutions**.
 
-> **Reading order is the order of this document.** Modules mentioned by the roadmap below are physically present below in the same order. The `_FOUNDATIONS/`, `_THINKING/`, `_DATA-STRUCTURES/`, `_ALGORITHMS/`, `_INTERVIEW/`, `_CODE/` folders remain as mirrors for diffing and tooling.
+Every diagram is rendered inline as hand-drawn-style SVG (the Excalidraw pastel+hachure look). Every module ends with a **🗣️ interviewer Q&A** box — the exact questions interviewers ask and the model answers. Every Java solution runs under `java -ea` assertions via `bash _JAVA/selftest.sh`.
+
+> **Reading order is the order of this document.** The `_FOUNDATIONS/`, `_THINKING/`, `_DATA-STRUCTURES/`, `_ALGORITHMS/`, `_INTERVIEW/`, `_JAVA/` folders are mirrors for diffing and tooling; the README is canonical.
 >
-> **How to use:** read top-to-bottom, twice. First pass: get the shape. Second pass: implement each data structure and algorithm yourself in a scratch file before looking at the reference solution at the bottom.
+> **How to use:** read top-to-bottom twice. First pass — get the shape. Second pass — implement each data structure and algorithm yourself in Java before opening the reference solution at the bottom. Then drill the question bank and, per problem, the 🗣️ Q&A.
 
 ---
 
 ## Table of Contents
 
-1. [Phase 1 · Foundations](#phase-1--foundations)
-   - [01 · Time & Space Complexity](#sec-time-complexity) · [02 · Complexity Mastery](#sec-complexity-mastery) · [03 · Recursion](#sec-recursion)
-2. [Phase 2 · How to Think](#phase-2--how-to-think)
-   - [01 · Problem-Solving Framework](#sec-problem-solving-framework) · [02 · Pattern Recognition](#sec-pattern-recognition)
-3. [Phase 3 · Data Structures](#phase-3--data-structures)
-   - [Arrays](#sec-arrays) · [Strings](#sec-strings) · [Hash Maps](#sec-hash-maps) · [Linked Lists](#sec-linked-lists) · [Stacks & Queues](#sec-stacks-queues) · [Heaps](#sec-heaps) · [Trees](#sec-trees) · [Graphs](#sec-graphs) · [Trie](#sec-trie) · [Union-Find](#sec-union-find)
-4. [Phase 4 · Algorithms](#phase-4--algorithms)
-   - [Two Pointers](#sec-two-pointers) · [Sliding Window](#sec-sliding-window) · [Binary Search](#sec-binary-search) · [Backtracking](#sec-backtracking) · [Greedy](#sec-greedy) · [Dynamic Programming](#sec-dynamic-programming) · [Graph Algorithms](#sec-graph-algorithms) · [Sorting & Searching](#sec-sorting-searching) · [Bit Manipulation](#sec-bit-manipulation) · [Math Tricks](#sec-math-tricks)
-5. [Phase 5 · The Interview](#phase-5--the-interview)
-   - [How to Answer](#sec-how-to-answer) · [Dry-Run Technique](#sec-dry-run-technique) · [Company Breakdown](#sec-company-breakdown) · [Interviewer Psychology](#sec-interviewer-psychology) · [Behavioral](#sec-behavioral) · [2024-26 Question Bank](#sec-company-question-bank)
-6. [Roadmap · Build Sequence](#roadmap--build-sequence)
-7. [Reference Solutions (12 verified)](#reference-solutions-12-verified)
+1. [Roadmap · Build Sequence](#roadmap--build-sequence)
+2. [Phase 1 · Foundations](#phase-1--foundations) — Complexity ✅, Complexity Mastery ✅, Recursion ✅ *(each + 🗣️ Q&A)*
+3. [Phase 2 · How to Think](#phase-2--how-to-think) — S.H.A.R.P. ✅, Pattern Recognition ✅
+4. [Phase 3 · Data Structures](#phase-3--data-structures) — Arrays, Strings, Hash Maps, Linked Lists, Stacks & Queues, Heaps, Trees, Graphs, Trie, Union-Find
+5. [Phase 4 · Algorithms](#phase-4--algorithms) — Two Pointers, Sliding Window, Binary Search, Backtracking, Greedy, DP, Graph Algorithms, Sorting & Searching, Bit Manipulation, Math Tricks
+6. [Phase 5 · The Interview](#phase-5--the-interview) — How to Answer, Dry-Run, Company Breakdown, Interviewer Psychology, Behavioral, Question Bank, **The Java Edge**
+7. [Reference Solutions · 12 Verified (Java)](#reference-solutions-12-verified)
 
 ---
 
 ## Roadmap · Build Sequence
 
 <a id="roadmap--build-sequence"></a>
+
 ## 01 · The 12-Week Roadmap (Zero → FAANG-Ready)
 
 > This is the **master schedule** for the whole repo. Each week = one new topic block + revision. You don't need anything outside this repo; every module it points to lives here.
@@ -218,6 +216,7 @@ Next → [Time & Space Complexity — from scratch, with derivations](#sec-time-
 
 ---
 
+
 ## Phase 1 · Foundations
 
 <a id="phase-1--foundations"></a>
@@ -387,7 +386,32 @@ int left = 0, right = n-1;      → O(1) space
 
 
 
+
 <div align="center"><img src="_DIAGRAMS/svg/complexity-growth.svg" alt="Growth of operations vs input size n" width="840"/><br/><em>Growth of operations vs input size n</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask these about Time & Space Complexity — open all, know the answers cold</b></summary>
+
+**Q: "What's the time complexity of your solution and why?"**
+A: State the final complexity FIRST, then derive it from the work being done. "It's O(n) because each of the n elements is processed a constant number of times — the inner `while` only advances the index, so the total is bounded by n." Don't just name-drop Big-O; prove you know *where the work comes from*.
+
+**Q: "You said O(n log n) — derive it."**
+A: "The algorithm halves the problem (log n levels) and does O(n) work per level, so n · log n total. Merge sort is the canonical example." Being able to *derive* (not memorize) is the whole point of this module.
+
+**Q: "What's the difference between O(n), O(n log n) and O(n²) in real terms?"**
+A: "For n = 1e6: O(n) is instant, O(n log n) is ~20M ops (fine), O(n²) is 1e12 ops (hours). The rule of thumb: keep operations under ~1e8."
+
+**Q: "What is amortized O(1) — give an example?"**
+A: "A dynamic array (ArrayList). Most appends cost 1, but when the array doubles, one append copies all existing elements. Across n appends the copies total 1+2+4+...+n/2 = n-1, so each append is *amortized* O(1), even though a single append can be O(n)." (This is the exact Stack Overflow question interviewers reuse.)
+
+**Q: "Is O(2^n) acceptable for a 2-billion-item input?"**
+A: "No — at ~25 items you've already blown the 1e8 budget. But with heavy pruning or if n is provably tiny (n ≤ 20), backtracking can still be the intended answer."
+
+**Q: "Space complexity — why does recursion use O(h) not O(n)?"**
+A: "Each stack frame holds a constant amount, but only the active call chain exists at once. That's the tree depth h (worst case n for a skew tree). Iterative versions drop it to O(1)."
+
+</details>
 
 <a id="sec-complexity-mastery"></a>
 ### 02 · Complexity Mastery — proofs, amortized analysis, tighter bounds
@@ -509,6 +533,26 @@ Any recursion uses the call stack. Depth of recursion = space.
 ---
 
 
+
+<details>
+<summary><b>The interviewer will ask about Complexity Mastery — amortized analysis & tight bounds</b></summary>
+
+**Q: "Prove to me that your O(n) solution with an inner while-loop is actually O(n)."**
+A: "The inner `while` doesn't restart from scratch each time — every element can be *removed* at most once, and the pointer only advances. So across the whole run the inner loop executes ≤ n times total, not n times per outer iteration. Sliding window and two-pointer rely on this exact argument."
+
+**Q: "What is the difference between best, average, and worst case? Which do we report?"**
+A: "Worst case is what we report — it's the guarantee. Best case (already sorted) misleads. Average case (e.g. quicksort O(n log n)) is useful practically but the worst case O(n²) is what we must tolerate."
+
+**Q: "Explain the master theorem for divide-and-conquer recurrences."**
+A: "For T(n) = a·T(n/b) + O(n^d): if d > log_b(a), T = O(n^d); if d == log_b(a), T = O(n^d log n); if d < log_b(a), T = O(n^(log_b a)). Merge sort: a=2, b=2, d=1 → d==log_b(a) → O(n log n)."
+
+**Q: "Why do we drop constants and lower-order terms?"**
+A: "Big-O describes *growth rate*, not timer values. 3n and 100n both double when n doubles. Constants are machine-specific; the growth class is portable, which is exactly what interviewers compare."
+
+**Q: "What does Ω and Θ mean and when would you use them?"**
+A: "Ω is a lower bound (best case growth), Θ is a tight bound (matched upper + lower). Θ(n) means the runtime is *both* O(n) and Ω(n) — it's what you claim when you can prove the algorithm must touch every input."
+
+</details>
 
 <a id="sec-recursion"></a>
 ### 03 · Recursion — the gateway to trees, backtracking, and DP
@@ -657,7 +701,32 @@ Read columns left-to-right: each frame waits for its child, then "post-processes
 ---
 
 
+
 <div align="center"><img src="_DIAGRAMS/svg/recursion-tree.svg" alt="Fibonacci recursion tree and the memoization win" width="840"/><br/><em>Fibonacci recursion tree and the memoization win</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask about Recursion — the gateway skill</b></summary>
+
+**Q: "Walk me through your recursion — what's the base case and why is it correct?"**
+A: "The base case is the smallest input that returns directly without recursing. I trust the recursive call to return the correct answer for a *smaller* input, then combine it for the current input. For factorial: base = 1, recursive = n·fact(n-1)."
+
+**Q: "What happens if there's no base case?"**
+A: "Infinite recursion — the call stack grows until StackOverflowError. In production Java that's a crash; in an interview it signals you skipped the most important part."
+
+**Q: "Draw the recursion tree for fib(4)."**
+A: "If you can draw it, you can explain memoization: fib(4) calls fib(3) and fib(2); fib(3) calls fib(2) and fib(1)... The *same* fib(2) appears multiple times → that duplication is O(2^n). Caching each result turns it into O(n)."
+
+**Q: "Iteration or recursion for a tree problem?"**
+A: "Recursion mirrors the tree's structure (subtrees are just smaller trees), so it's more readable and maps to the problem. Use iteration only when stack depth is a real risk (very deep trees) or you're asked for an iterative version."
+
+**Q: "Tail recursion — what is it and does Java optimize it?"**
+A: "When the recursive call is the *last* operation and nothing needs the returned value, the frame could be reused. Java does NOT do tail-call optimization by default, so deep tail recursion still risks a stack overflow — prefer an explicit loop there."
+
+**Q: "How much stack space does recursion use?"**
+A: "O(depth). Depth is the longest call chain (tree height, or n for successive halving in loops). That's why depth-limited recursion is fine but n-deep recursion on n=1e6 is not."
+
+</details>
 
 
 ## Phase 2 · How to Think
@@ -791,6 +860,26 @@ For every problem you solve from the bank, *type out* the six S.H.A.R.P. steps (
 
 
 
+<details>
+<summary><b>The interviewer will ask about the Problem-Solving Framework (S.H.A.R.P.)</b></summary>
+
+**Q: "How do you approach a problem you've never seen?"**
+A: "I never code first. I (1) ask clarifying questions about input size and edge cases, (2) draw examples by hand, (3) state a brute force — even O(n²) — to prove I understand the problem, (4) find the bottleneck, (5) only then propose the optimal approach, and (6) dry-run it on my examples before writing. That order has never failed me."
+
+**Q: "Why do you brute-force first? Isn't that a sign of weakness?"**
+A: "The brute force proves I understand the problem's mechanics, gives a correctness baseline, and — critically — it exposes the *bottleneck* I need to remove. Every optimal solution is a brute force plus one insight; the interviewer is scoring the insight."
+
+**Q: "Walk me through Two Sum as a full example of your framework."**
+A: "State: can I use the same element twice? Handle the O(n²) pairs, then notice: when I'm at an element I don't need to search backward — I just need to remember *if I've seen its complement*. A HashMap turns the inner O(n) scan into O(1). O(n) time, O(n) space."
+
+**Q: "What clarifying questions are worth asking in the first two minutes?"**
+A: "Input size (dictates possible complexity), negative numbers / zeros, duplicates, sorted or not, empty inputs, and memory limits. Each answer can change the intended solution — ask before you start."
+
+**Q: "You found the optimal solution — how do you check it under pressure?"**
+A: "Dry-run on my drawn examples, including an edge case (empty, single, all-equal), and state the complexity aloud *before* writing code. If I get stuck, I verbalize what I'm thinking — silence reads as panic."
+
+</details>
+
 <a id="sec-pattern-recognition"></a>
 ### 02 · Pattern Recognition Map — "which tool do I reach for?"
 
@@ -914,7 +1003,29 @@ flowchart TD
 ---
 
 **Excalidraw:** [`../_DIAGRAMS/pattern-decision.excalidraw`](_DIAGRAMS/svg/pattern-decision.svg) · **Next:** [How to Answer — talk-track, structure, STAR, and the closing pitch](#sec-how-to-answer)
+
 <div align="center"><img src="_DIAGRAMS/svg/pattern-decision.svg" alt="Pattern decision tree — which tool do I reach for?" width="840"/><br/><em>Pattern decision tree — which tool do I reach for?</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask about Pattern Recognition — spotting the tool under 30 seconds</b></summary>
+
+**Q: "How do you know when to use a sliding window vs two pointers?"**
+A: "Sliding window = a *contiguous range* that must satisfy a property while extending/shrinking (subarray, substring, 'at most K'). Two pointers = comparisons *across* a sorted order (closest pair, container with most water, three-sum). If it says 'contiguous' or 'window', it's sliding; if it says 'sorted' or 'pair/triplet', it's two pointers."
+
+**Q: "When should you reach for binary search even though the input isn't sorted?"**
+A: "Whenever the answer is a number and the predicate 'is X feasible/monotone?' is a monotone staircase. E.g., 'minimum capacity so that I can ship in ≤ D days'. More capacity never hurts → monotone → binary search on the answer."
+
+**Q: "'Find all ways / all subsets' — what's your immediate instinct?"**
+A: "Backtracking. 'Generate ALL' is the trigger word. If I also see overlapping sub-calls with min/max/count, it's likely DP. If the number of possibilities is astronomically large but n is tiny (≤ 20), backtracking with pruning is intended."
+
+**Q: "How do you choose between a HashSet, HashMap, and a heap for duplicates/top-k?"**
+A: "Existence check → HashSet. Value → mapped value (counts, indices, groups) → HashMap. 'k-th / top-k smallest-largest' → heap. Frequency-counting is usually HashMap first, then a heap for extraction."
+
+**Q: "What five patterns cover the majority of FAANG problems?"**
+A: "(1) Hash-map/store-what-you-see, (2) two-pointers, (3) sliding-window, (4) binary-search-on-answer, (5) backtracking/DP for optimization. Recognize those five and you've categorized most of what you'll meet."
+
+</details>
 
 
 ## Phase 3 · Data Structures
@@ -1065,6 +1176,29 @@ Answer **6** — the subarray `[4,-1,2,1]`.
 
 **Practice:** [Company Question Bank — 100+ tagged, with approaches & dry-run hints](#sec-company-question-bank) · **Next:** [Strings — char-level mechanics that win rounds](#sec-strings)
 
+<details>
+<summary><b>The interviewer will ask about Arrays — your most-used structure</b></summary>
+
+**Q: "Arrays vs ArrayList in Java — when would you pick each?"**
+A: "Array: fixed size, primitive types, O(1) random access, no overhead. ArrayList: auto-resizing (amortized O(1) append), generic objects, useful when size is unknown. For a known cap and primitives, prefer arrays; for dynamic growth in problems, ArrayList."
+
+**Q: "Why is array access O(1)?"**
+A: "An array is a contiguous block of memory. Element i lives at `base + i · elementSize` — one multiplication and one add, no traversal. That's the whole reason arrays are the canvas for fast problems."
+
+**Q: "What's the cost of inserting at the beginning of an array vs a linked list?"**
+A: "Array: O(n) — everything shifts right (and the array may resize). Linked list: O(1) with a head pointer. Arrays trade cheap random access for expensive head insertion."
+
+**Q: "How do you remove duplicates from a sorted array in place without extra space?"**
+A: "Two pointers: a 'writer' index and a 'reader'. Reader scans; when a value differs from the last written, write it forward and advance both. O(n) time, O(1) space. This is the classic 'in-place compaction' pattern."
+
+**Q: "Two sum but the array is sorted — do better than a HashMap?"**
+A: "Two pointers: left = 0, right = n-1. If sum < target move left up; if sum > target move right down. O(n) time, O(1) space — better than the hash map's O(n) space. The interviewer is testing whether you notice sortedness changes the tool."
+
+**Q: "How do you find the majority element (appears > n/2 times) in O(n) time and O(1) space?"**
+A: "The Boyer–Moore voting algorithm: keep a candidate and a counter. When the counter hits 0, adopt the current element. Since the majority survives net, the leftover candidate is the majority — a second pass confirms. This is a pure-array insight question."
+
+</details>
+
 <a id="sec-strings"></a>
 ### 02 · Strings — char-level mechanics that win rounds
 
@@ -1189,6 +1323,29 @@ Answer **3** ("abc"). **Time O(n)**, space O(min(n, alphabet)).
 ---
 
 **Practice:** question bank strings section · **Next:** [Hash Maps & Sets — the #1 interview weapon](#sec-hash-maps)
+
+<details>
+<summary><b>The interviewer will ask about Strings — the immutability trap & character tricks</b></summary>
+
+**Q: "Strings are immutable in Java — what does that mean for performance?"**
+A: "Every + or substring creates a NEW String object (copy). Concatenating n times in a loop is O(n²) total work. Use StringBuilder — it's a mutable buffer with O(1) average append. This is a top-3 Java interview question."
+
+**Q: "How do you count character frequencies efficiently?"**
+A: "An int[26] (for lowercase letters) or int[128] (ASCII) — O(1) space constant, O(n) time. No HashMap needed for small alphabets, and it's faster. `freq[s.charAt(i) - 'a']++`. This is the single most-used string trick."
+
+**Q: "How do you check if two strings are anagrams without sorting?"**
+A: "Count frequencies into an int[26]; increment for s, decrement for t; all must be 0. O(n) time, O(1) space (constant alphabet) — better than sort's O(n log n)."
+
+**Q: "What's the difference between ==, .equals, and .compareTo on Strings?"**
+A: "`==` compares object references, not content — a classic bug. `.equals()` compares content. `.compareTo()` gives a lexicographic ordering (negative/zero/positive). Never use `==` for string content."
+
+**Q: "Why is a given string anagram group easy with a HashMap?"**
+A: "Because anagrams share a *canonical key*. Sort each string ('eat' → 'aet') OR count chars into an int[26] and use that array as the key (as a List). Group by key into a map of lists. That's group-anagrams — the canonical hash-map-on-a-key problem."
+
+**Q: "Longest palindromic substring — what's the intuitive approach?"**
+A: "Expand around center: every palindrome has a center (single char or pair); expand outward while characters match. O(n²) time, O(1) space — and it's easier to explain and dry-run than the O(n) Manacher's algorithm, which interviewers rarely require."
+
+</details>
 
 <a id="sec-hash-maps"></a>
 ### 03 · Hash Maps & Sets — the #1 interview weapon
@@ -1335,6 +1492,29 @@ Answer **4**.
 
 **Practice:** question bank hash section · **Next:** [Linked Lists — pointer chess, slow-fast, references](#sec-linked-lists)
 
+<details>
+<summary><b>The interviewer will ask about Hash Maps & Sets — the #1 interview weapon</b></summary>
+
+**Q: "Why is HashMap.get O(1) — how does hashing work?"**
+A: "Your key's hashCode() maps to a bucket. If collisions are rare, you jump straight to the bucket — no scanning. Worst case (all keys collide) degrades to O(n), but a good hash function spreads entries, so it's O(1) amortized."
+
+**Q: "HashMap vs TreeMap vs LinkedHashMap — when is each right?"**
+A: "HashMap: fastest, no order. TreeMap: keys *sorted* (Red-Black tree), O(log n) ops — for range queries. LinkedHashMap: *insertion order* preserved — for LRU cache. Say this with use cases; it shows Java fluency."
+
+**Q: "HashSet vs HashMap — what's the difference?"**
+A: "HashSet stores only keys (backed by a HashMap with a dummy value) — for membership. HashMap stores key→value pairs. Decide: do you need just 'have I seen X?' or 'what value maps to X?'"
+
+**Q: "How do you make a class usable as a HashMap key?"**
+A: "Override equals() AND hashCode() consistently — equal objects MUST have equal hash codes, or lookups break. In interviews, prefer immutable keys (Integer, String) and avoid this trap entirely."
+
+**Q: "When would a hash map NOT be the right answer?"**
+A: "When you also need order (use a sorted structure or array), when keys are a tiny known set (int[26] beats HashMap), or when memory is extremely tight. Also beware: hash maps blow up space — for a sorted array, two pointers give the same time with O(1) space."
+
+**Q: "Palindrome permutation — 'can these characters form a palindrome?'"**
+A: "Count frequencies. A palindrome allows at most ONE character with an odd count. If the odd-count total ≤ 1, it's a permutation of a palindrome. Pure frequency reasoning — a favourite warm-up."
+
+</details>
+
 <a id="sec-linked-lists"></a>
 ### 04 · Linked Lists — pointer chess, slow-fast, references
 
@@ -1471,7 +1651,32 @@ Answer: `1 -> 2 -> 3 -> 5`. Complexity: O(n) "one pass", O(1) space.
 ---
 
 **Practice:** question-bank linked-list section · **Next:** [Stacks & Queues — LIFO/FIFO and the monotonic-stack superpower](#sec-stacks-queues)
+
 <div align="center"><img src="_DIAGRAMS/svg/linked-list-reverse.svg" alt="Reversing a linked list in one pass" width="840"/><br/><em>Reversing a linked list in one pass</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask about Linked Lists — pointer chess</b></summary>
+
+**Q: "Why use a dummy/sentinel head?"**
+A: "Removing (or inserting before) the FIRST node ordinarily needs a special case for `head`. A dummy node means every operation works identically — you operate on dummy.next and read dummy.next at the end. It deletes a whole class of edge-case bugs."
+
+**Q: "Slow/fast pointer — why does it find the middle?"**
+A: "Fast moves 2 steps, slow moves 1. When fast reaches the end (k steps), slow has covered k steps = half the list — the middle. Same trick finds the n-th from the end (offset) and detects cycles (they meet if a cycle exists)."
+
+**Q: "Reverse a linked list — why do you save next first?"**
+A: "`cur.next = prev` destroys the forward link; the next iteration needs the ORIGINAL cur.next to advance. If you don't snapshot `next` before rewiring, you lose the rest of the list. That single save-before-break is the most-asked micro-rule."
+
+**Q: "Iterative vs recursive reversal — trade-offs?"**
+A: "Iterative: O(1) extra space, three-pointer dance. Recursive: more elegant, but O(n) call-stack space and can overflow on long lists. Give iterative first, mention recursive is the O(n)-space follow-up."
+
+**Q: "How do you detect a cycle AND find where it starts?"**
+A: "Floyd's tortoise-hare finds the *meeting point* (proves a cycle exists). Then reset slow to head and advance BOTH one step at a time — they meet at the cycle's entry. Distance from head to entry = distance from the meeting point to entry. Say the proof; crediting Floyd's algorithm lands well."
+
+**Q: "Merging two sorted lists — iterative answer??"**
+A: "Dummy head + a 'mergeTo' pointer. At each step attach the smaller current head and advance its list. O(lenA + lenB). This is Amazon's recursive-vs-iterative favorite."
+
+</details>
 
 <a id="sec-stacks-queues"></a>
 ### 05 · Stacks & Queues — LIFO/FIFO and the monotonic-stack superpower
@@ -1603,6 +1808,29 @@ def nextGreater(arr):
 ---
 
 **Practice:** question-bank stacks & queues · **Next:** [Heaps & Priority Queues — Top-K, median, scheduling](#sec-heaps)
+
+<details>
+<summary><b>The interviewer will ask about Stacks & Queues + Monotonic Stack</b></summary>
+
+**Q: "When is a stack the right data structure?"**
+A: "LIFO — whenever the thing to resolve is the MOST-RECENT pending item: matching parentheses, undo, function calls, 'next greater/smaller' (a recent element blocks/matches a closer one). A queue (FIFO) is for processing in arrival order: BFS, task scheduling, sliding buffers."
+
+**Q: "What is a monotonic stack and when do you use it?"**
+A: "A stack whose elements are kept in sorted order (ascending or descending). It answers 'the NEXT greater/smaller element for each index' in O(n): when a new element breaks the order, it *resolves* everything on top. 'Next Greater Element', 'Daily Temperatures', 'Largest Rectangle in Histogram'."
+
+**Q: "Why is the monotonic stack O(n) even though it looks nested?"**
+A: "Every element is pushed once and popped at most once. The while-loop's total work across the ENTIRE run is O(n) — not O(n) per element. This amortized argument is exactly what interviewers probe."
+
+**Q: "Min Stack — how do you support getMin in O(1) alongside push/pop?"**
+A: "Keep a SECOND stack tracking the current minimum: on push, push min(v, current top). Then getMin() is simply peek on the min stack — O(1), no scanning. This 'track an extra state in parallel' trick generalizes."
+
+**Q: "Implement a Queue using two stacks?"**
+A: "Keep one stack for pushes. On pop/peek, if the second stack is empty, pour ALL of the first into it (reversing order) — now the top is the front. Each element is moved at most once, so amortized O(1)."
+
+**Q: "Why is 'balanced parentheses' a stack problem and not a counter?"**
+A: "A single counter can't remember *which kind* of bracket is pending — nesting needs the order. The stack stores the expected closers, so a reaching character can be compared against the most recent expectation in O(1)."
+
+</details>
 
 <a id="sec-heaps"></a>
 ### 06 · Heaps & Priority Queues — Top-K, median, scheduling
@@ -1754,6 +1982,29 @@ def add(n):
 ---
 
 **Practice:** question-bank heaps section · **Next:** [Trees & BST — the most-asked structure, period](#sec-trees)
+
+<details>
+<summary><b>The interviewer will ask about Heaps & Priority Queues</b></summary>
+
+**Q: "Why is a heap 'the k-th element structure'?"**
+A: "A Min-Heap always exposes its SMALLEST element at the top in O(1), and insert/remove are O(log n). For 'k-th largest', keep a MIN-heap of size k: each new element either belongs in the top-k (push, evict the smallest if size > k) or doesn't. The heap top after the scan IS the k-th largest — and you only paid O(log k) per element instead of a full sort."
+
+**Q: "Java PriorityQueue — min-heap or max-heap?"**
+A: "MIN-heap by default (smallest polled first). For a max-heap use `new PriorityQueue<>(Comparator.reverseOrder())`. Know this cold — using the wrong order is a silent bug."
+
+**Q: "Heap vs sort vs quickselect for k-th largest?"**
+A: "Sort: O(n log n) always. Heap of size k: O(n log k) — good when k is small or data streams. Quickselect: O(n) average — best when k is large relative to n. An interviewer asking this wants you to weigh k against n."
+
+**Q: "Find the median of a data stream — how?"**
+A: "Two heaps: a MAX-heap for the lower half, a MIN-heap for the upper half, keeping sizes within 1. The median is the top of the larger heap (odd count) or the average of both tops (even). Insert = O(log n), median = O(1)."
+
+**Q: "Top K frequent elements — the two-step pattern?"**
+A: "(1) HashMap<Integer,Integer> frequency, (2) keep a MIN-heap of size k sorted by frequency, or use bucket sort on counts. The 'count with a map, extract top-k with a heap' combo is one of the most repeatable patterns in coding interviews."
+
+**Q: "What are heaps bad at?"**
+A: "Finding arbitrary elements (O(n) — no index), ordering (O(n) traversal isn't sorted), and 'k-th smallest' is fine but quickselect beats it for big k. Also heaps don't support efficient 'decrease-key' in Java's PriorityQueue — mention that if probing Dijkstra."
+
+</details>
 
 <a id="sec-trees"></a>
 ### 07 · Trees & BST — the most-asked structure, period
@@ -1924,7 +2175,32 @@ O(log n) — LCA is the first node where p and q diverge ("one left one right, o
 
 **Excalidraw diagram:** [`../_DIAGRAMS/tree-traversals.excalidraw`](_DIAGRAMS/svg/tree-traversals.svg)
 
+
 <div align="center"><img src="_DIAGRAMS/svg/tree-traversals.svg" alt="Tree traversal orders on one small tree" width="840"/><br/><em>Tree traversal orders on one small tree</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask about Trees & BST — the most-asked structure</b></summary>
+
+**Q: "Why is a tree recursive by nature?"**
+A: "Every subtree IS a smaller tree with the same structure. That recursion — solve the root, recurse left/right — matches pre/in/post-order traversal and is why recursive solutions read so naturally for trees."
+
+**Q: "What are the three DFS traversal orders and when does each shine?"**
+A: "Preorder (root first): copy/serialize a tree. Inorder (left, root, right): SORTED order on a BST — verification and 'k-th smallest'. Postorder (children first): delete a tree, compute-from-subtrees, and any 'gather answers from children upward' problem."
+
+**Q: "Why is inorder on a BST sorted?"**
+A: "A BST guarantees left < root < right at every node, so recursively visiting left → root → right yields an ascending walk. This single fact powers 'validate BST', 'k-th smallest', and 'bst to sorted list'."
+
+**Q: "BFS vs DFS on a tree — when level-order?"**
+A: "BFS (queue) is mandatory when the answer is *by depth* — 'right side view', 'minimum depth' (first leaf at level k), 'zigzag level order'. DFS is for path/property problems where depth order doesn't matter."
+
+**Q: "What's the height of a tree, and how do you compute it recursively?"**
+A: "height = 1 + max(height(left), height(right)), base case null → 0 (or -1 by your definition — say which). This is a postorder computation: children answer first. Also the runtime — O(n) since each node visited once; the space is O(h) for the recursion stack."
+
+**Q: "Validate that a tree is a BST — the recursion and its trap?"**
+A: "Pass down the allowable (min, max) range: left child must lie in (min, root), right in (root, max). Recursively tighten. The common trap is checking only immediate children — you must carry the range through the whole path, because a right-descendant can be smaller than an ancestor."
+
+</details>
 
 <a id="sec-graphs"></a>
 ### 08 · Graphs — model ANY problem as a graph (Google's love)
@@ -2110,7 +2386,32 @@ Is it a graph problem?  (dependencies / adjacency / grid-map / transformations?)
 ---
 
 **Diagrams:** [`../_DIAGRAMS/bfs-dfs.excalidraw`](_DIAGRAMS/svg/bfs-dfs.svg) · **Next:** [Trie (Prefix Tree) — prefix matching in O(length)](#sec-trie)
+
 <div align="center"><img src="_DIAGRAMS/svg/bfs-dfs.svg" alt="BFS vs DFS on the same graph" width="840"/><br/><em>BFS vs DFS on the same graph</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask about Graphs — Google's favorite domain</b></summary>
+
+**Q: "How do you model a problem as a graph?"**
+A: "Find the NODES (states/positions) and the EDGES (legal moves/transitions). Number of Islands: each '1' cell is a node, adjacency is a neighbor edge. Word Ladder: words are nodes, edges between words differing by one letter. Naming nodes and edges first is 80% of graph problems."
+
+**Q: "BFS vs DFS — how do you choose?"**
+A: "BFS (queue) if you need SHORTEST path in an unweighted graph, or anything by *level*. BFS explores in expanding shells, so the first time you reach a target it is via fewest edges. DFS (stack/recursion) for reachability, connected components, cycles, topological order, and when every path must be fully explored (backtracking)."
+
+**Q: "Why is BFS O(V + E) — isn't there a nested loop?**"
+A: "Each vertex is enqueued exactly once, and each edge is examined exactly once (from its endpoint). So V enqueues + E scans = O(V+E). The fan-out loop isn't nested per-vertex in the costly sense — the sums, not products."
+
+**Q: "What is topological sort and how does Kahn's algorithm work?"**
+A: "An ordering where every node comes after all its dependencies. Kahn's: compute in-degrees, put all 0-in-degree nodes in a queue, pop → 'schedule', decrement its neighbors' in-degrees, enqueue newly-zeroed ones. Result size < V ⟹ a cycle exists. It's BFS shaped — that's why I mentioned it under BFS."
+
+**Q: "Dijkstra vs BFS for shortest path?"**
+A: "BFS only counts edges (unweighted or uniform). Dijkstra handles WEIGHTS via a min-heap, always expanding the closest unsettled node — a greedy that's provably correct for non-negative weights. If weights are all 1, BFS is simply Dijkstra's special case in O(V+E)."
+
+**Q: "Union-Find vs DFS counting islands?"**
+A: "Both find components. DFS/BFS does a static-reachability sweep in O(V+E). Union-Find shines with DYNAMIC edges ('do A and B connect after adding these links?') with near-O(1) amortized ops. 'Number of Provinces' is usually DFS; 'Dynamic connectivity / accounts merge' begs for Union-Find."
+
+</details>
 
 <a id="sec-trie"></a>
 ### 09 · Trie (Prefix Tree) — prefix matching in O(length)
@@ -2215,6 +2516,26 @@ Thinking ladder:
 ---
 
 
+
+<details>
+<summary><b>The interviewer will ask about Tries — prefix matching in O(length)</b></summary>
+
+**Q: "What problem does a trie solve that a hash map doesn't?"**
+A: "Prefix queries. A HashMap can answer 'is 'cat' present?' in O(1), but 'find all words STARTING with 'ca'' requires scanning every key. A trie answers prefix questions in O(L) — the length of the prefix — because each level matches one character along a shared path."
+
+**Q: "Walk through the three operations and their complexity."**
+A: "Insert, search, and startsWith all walk the char-by-char path: O(L) time each, L = word length. Space is O(number of nodes × alphabet) — the price of sharing prefixes. Search-exact and search-prefix differ only in a terminal flag check."
+
+**Q: "How would you implement word autocomplete?"**
+A: "Walk the trie to the prefix node, then DFS from there collecting all terminal descendants, ranking by frequency (each node can store a count). The autocomplete cost is O(prefix) + results — no re-scanning the dictionary."
+
+**Q: "Trie vs HashMap of prefixes?"**
+A: "A HashMap of every prefix is technically possible but bloats memory (every word adds L prefixes). A trie shares prefixes structurally — space-efficient AND naturally ordered. Most interviewers want the trie because it shows structure-awareness."
+
+**Q: "When would you NOT use a trie?"**
+A: "For exact single-word lookups — a HashMap is O(1) and simpler. For tiny dictionaries — overkill. Tries shine specifically when prefix behavior (autocomplete, spell checks, word-search-in-grid) is the question."
+
+</details>
 
 <a id="sec-union-find"></a>
 ### 10 · Union-Find (Disjoint Set) — connectivity in near-O(1)
@@ -2328,6 +2649,26 @@ then group accounts by root, collect emails, sort.
 ---
 
 
+
+<details>
+<summary><b>The interviewer will ask about Union-Find — connectivity near O(1)</b></summary>
+
+**Q: "What problem is Union-Find the natural fit for?"**
+A: "Dynamic connectivity: 'do these two belong to the same component?' where components GROW by union operations. Classic: Number of Provinces, Accounts Merge, Redundant Connection, Number of Connected Components, MST (Kruskal). It answers 'connected?' in near-O(1) amortized."
+
+**Q: "Explain path compression and union by rank — why do both matter?"**
+A: "Path compression: during find, point every node on the path straight at the root — flats the tree so future finds are O(1). Union by rank: attach the *shorter* tree under the taller, keeping height logarithmic. Together they reach the near-constant amortized bound (inverse-Ackermann)."
+
+**Q: "What does the array represent?"**
+A: "parent[i] = i means i is a root; otherwise parent[i] points up the tree. find walks up until parent[x] == x. The array IS the forest — no Node objects needed. That 5-line core is why it's so interviewable."
+
+**Q: "Take the union of two sets — what do you actually change?"**
+A: "Only the root of the smaller tree points to the root of the bigger one. You never splice internal nodes — that's what keeps amortized cost near O(1). Pointing the shorter under the taller is union by rank."
+
+**Q: "Accounts Merge or Number of Provinces — why Union-Find over BFS?"**
+A: "BFS counts components in O(V+E) but needs the full adjacency built first — expensive when edges arrive dynamically. Union-Find adds edges one at a time and queries connectivity instantly, which mirrors how these problems actually present (pairwise relationships)."
+
+</details>
 
 
 ## Phase 4 · Algorithms
@@ -2481,6 +2822,29 @@ Other same-direction uses: Move Zeroes, partition by pivot, Merge Sorted Arrays 
 
 **Excalidraw:** [`../_DIAGRAMS/sliding-window.excalidraw`](_DIAGRAMS/svg/sliding-window.svg) · **Next:** [Sliding Window — contiguous subarray/substring solved in O(n)](#sec-sliding-window)
 
+<details>
+<summary><b>The interviewer will ask about Two Pointers — pairing & searching in sorted space</b></summary>
+
+**Q: "Why do two pointers give O(n) for pair-sum problems?"**
+A: "In a SORTED array, if left+right < target the only way to grow the sum is to move left up (everything below left plus this right is too small); if > target, move right down. Each pointer moves n times total → O(n), and the correctness comes from never needing to re-examine a rejected direction."
+
+**Q: "When do you use two pointers vs a hash map?"**
+A: "Two pointers exploits SORTEDNESS and needs O(1) space; hash map trades space for generality (works unsorted). If the input is sorted — or you're allowed to sort it — two pointers is the elegant answer. If it must stay unsorted and space is fine — hash map."
+
+**Q: "Container With Most Water — why move the shorter side?"**
+A: "Area = min(hL, hR) · (distance). If you move the taller side, the width shrinks and the min-height can only shrink or stay → area can never improve. Moving the shorter side at least gives the height a chance to grow. That monotonic-trap reasoning is the proof to state."
+
+**Q: "Three Sum — how do you handle duplicates?"**
+A: "Sort, fix one index, run two pointers on the rest, then SKIP consecutive equal values after each move — both the fixed index and the two pointers — so identical triplets aren't emitted twice. Sorting + skipping is the whole 'no duplicates' story."
+
+**Q: "Can I use two pointers if the array is NOT sorted?"**
+A: "Not for pair-sum in one pass — the direction argument requires order. Either sort first (O(n log n), fine if no index-purity requirement) or fall back to a hash map. Know which problems REQUIRE original indices (Two Sum I) — sorting breaks that."
+
+**Q: "What are the same-direction two-pointer problems?"**
+A: "Remove Duplicates In Place, or any 'written index' compaction where both pointers move left→right and the writer trails the reader. Same-direction = subarray/compaction; opposite-direction = sum/pair comparisons."
+
+</details>
+
 <a id="sec-sliding-window"></a>
 ### 02 · Sliding Window — contiguous subarray/substring solved in O(n)
 
@@ -2607,7 +2971,32 @@ Answer **3**. Time O(n), space O(alphabet).
 ---
 
 **Excalidraw:** [`../_DIAGRAMS/sliding-window.excalidraw`](_DIAGRAMS/svg/sliding-window.svg) · **Next:** [Binary Search — the 1-in-1000 classic](#sec-binary-search)
+
 <div align="center"><img src="_DIAGRAMS/svg/sliding-window.svg" alt="Sliding-window anatomy — extend right, shrink left" width="840"/><br/><em>Sliding-window anatomy — extend right, shrink left</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask about Sliding Window — contiguous subarrays in O(n)</b></summary>
+
+**Q: "Why is the sliding window O(n) when there's a while-loop inside a for-loop?"**
+A: "Because `left` only ever moves FORWARD — each element is added once (right passes it) and removed at most once (left passes it). Total work ≤ 2n, not n². This amortized answer is the number-one thing interviewers probe on this pattern."
+
+**Q: "When do you know sliding window applies?"**
+A: "Contiguous range + a window property to satisfy (sum, distinct chars, 'at most K'). Trigger words: subarray, substring, contiguous segment. The moment you hear 'contiguous subarray matching a condition' you should be thinking window."
+
+**Q: "Fixed window vs variable window?"**
+A: "Fixed: constant size K — sliding sum/average, just add right, subtract left. Variable: any size satisfying a condition — grow right while valid, shrink left while invalid. 'Longest substring without repeating chars' is variable; 'max sum of K-size subarray' is fixed."
+
+**Q: "Why does the window only shrink from the LEFT?"**
+A: "Because the window is an interval [left, right] — to remove any element while keeping contiguity you can only drop the leftmost (or the right, right before extending). The 'shrink left' step is what restores validity without disturbing the right edge."
+
+**Q: "What's the trick for 'at most K characters/transforms' + longest?"**
+A: "The window is valid if the number of *different* characters (or mismatches) ≤ K. On adding right, if the distinct-count exceeds K, move left forward, decrementing counts, until valid again. The invariant 'valid window' plus 'longest' is the classic pair."
+
+**Q: "Why does Kadane (max subarray) feel like a sliding window but isn't?"**
+A: "Kadane drops the left pointer entirely — it restarts the window at the current position when the running sum goes negative, effectively 'if bestEnd + v < v, start fresh'. Slightly different shape, same O(n) amortized spirit."
+
+</details>
 
 <a id="sec-binary-search"></a>
 ### 03 · Binary Search — the 1-in-1000 classic
@@ -2752,7 +3141,32 @@ def minEatingSpeed(piles, h):
 ---
 
 **Excalidraw:** [`../_DIAGRAMS/binary-search.excalidraw`](_DIAGRAMS/svg/binary-search.svg) · **Next:** [Backtracking — explore every possibility, with pruning](#sec-backtracking)
+
 <div align="center"><img src="_DIAGRAMS/svg/binary-search.svg" alt="Binary search halves the search space" width="840"/><br/><em>Binary search halves the search space</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask about Binary Search — the extensions beyond sorted</b></summary>
+
+**Q: "Why does binary search only need O(log n) comparisons?"**
+A: "Each step discards HALF the remaining search space. From n to 1 it takes ⌈log₂ n⌉ halvings. Doubling the input adds exactly one comparison — that log-step count is what makes it the classic 'predictable time' algorithm."
+
+**Q: "What's the off-by-one rule that keeps your binary search bug-free?"**
+A: "Use `int mid = lo + (hi - lo) / 2` — NOT `(lo + hi) / 2` which overflows for large bounds — and keep a *clear invariant*: for the lower-bound shape, `lo` stays 'not good', `hi` stays 'good', loop until `lo + 1 == hi`. Whenever a search feels buggy, it's usually a violated invariant."
+
+**Q: "Binary search works on unsorted input — when?"**
+A: "When you're searching on the ANSWER and the predicate is monotone: 'is capacity X feasible?' Once X works, any X+k works. Capacity/speed/days/koko-bananas cities all fit. The input (weights) stays unsorted; it's the predicate that's sorted. That's the 'binary search on answer' superpower."
+
+**Q: "Lower bound vs upper bound — what do they return?"**
+A: "Lower bound: FIRST index where the predicate turns true (first element ≥ x). Upper bound: ONE past the LAST true (first element strictly > x). Together they give the range of equal elements: [lowerBound(x), upperBound(x))."
+
+**Q: "Search in a rotated sorted array — what makes it work?"**
+A: "One half is always fully sorted. Check which side the midpoint is on by comparing mid against hi (or lo); decide which side may contain the target from the sorted half's bounds. The 'one half must be sorted' insight keeps binary search valid through the rotation."
+
+**Q: "Why don't you just do a linear scan since the array might be small?"**
+A: "Because the question is about growth: doubling the input adds one step for binary search but doubles the scan. Even small arrays you should state O(log n) to show you recognize the pattern — interviewers reward pattern recognition over micro-optimization."
+
+</details>
 
 <a id="sec-backtracking"></a>
 ### 04 · Backtracking — explore every possibility, with pruning
@@ -2902,7 +3316,7 @@ Trace of the actual execution (columns checked, first solution found):
 | 2 | 2?? ... | eventually row2 c=2 works | place | ... |
 | 3 | 0/1/2/3 | scan finds 3 free | place (3,0?? no col) ... finds (3,2) | complete! |
 
-Final: n=4 produces **2 boards** (verified by the reference implementation in `_CODE/08-backtracking.py`).
+Final: n=4 produces **2 boards** (verified by the verified Java reference (`_JAVA/D08Backtracking.java`)).
 
 **The lesson the trace teaches:** backtracking *un-places* every move (the undo), so the shared state never leaks between branches — that's what makes the recursion search correct despite the exponential tree.
 
@@ -2958,6 +3372,29 @@ Final: n=4 produces **2 boards** (verified by the reference implementation in `_
 ---
 
 
+
+<details>
+<summary><b>The interviewer will ask about Backtracking — explore everything with pruning</b></summary>
+
+**Q: "What is backtracking really?"**
+A: "DFS over a decision tree: choose, recurse, UNDO. The undo (removing the choice) is the entire idea — it returns the state to how it was so the next sibling branch starts clean. Without the undo you get a corrupted shared path."
+
+**Q: "Why must you copy the path — and WHERE?"**
+A: "The path list is shared and mutated. You must add a COPY at the 'done' moment (leaves), not pass the live list downstream. Otherwise every output slot points to the same evolving object and the result is all-empty or all-final."
+
+**Q: "Give the time complexities — subsets, permutations, N-Queens."**
+A: "Subsets: O(n·2ⁿ) — 2ⁿ leaves, each snapshotted (copy O(n)). Permutations: O(n·n!). N-Queens: O(n!) worst with pruning — each row tries up to n, then n-1, etc. Say both the leaves count AND the copy cost — interviewers check you see why the ·n is there."
+
+**Q: "How do you handle DUPLICATES in input for permutations/subsets?"**
+A: "Sort first, then in the loop: `if (i > 0 && nums[i] == nums[i-1] && !used[i-1]) continue;` — only take the FIRST copy of any equal value per branch. The `!used[i-1]` guard is what blocks the sibling-duplicate while allowing the same value in different positions."
+
+**Q: "N-Queens — how do you check a placement in O(1)?"**
+A: "Track three boolean sets: occupied COLUMNS, ↘ diagonals (row+col key), and ↙ anti-diagonals (row-col+n key, offset to stay non-negative). A queen is safe iff all three are free. No board scanning — O(1) per candidate."
+
+**Q: "How is backtracking different from DP when both explore states?"**
+A: "Backtracking EXPLORES — generates every arrangement, prunes only obviously-dead branches; output is a collection of solutions. DP COMPUTES — reuses overlapping sub-results to return one optimized number (min/max/count) without enumerating. DP collapses the tree; backtracking walks it."
+
+</details>
 
 <a id="sec-greedy"></a>
 ### 05 · Greedy Algorithms — local choice, global optimum
@@ -3093,6 +3530,29 @@ Both sort one/both arrays and greedily match the smallest feasible. O(n log n).
 ---
 
 
+
+<details>
+<summary><b>The interviewer will ask about Greedy — when a local choice is globally optimal</b></summary>
+
+**Q: "How do you know a problem is greedy?"**
+A: "A local rule that provably doesn't hurt the future: 'always pick the earliest-ending interval', 'always take the heaviest first'. If a local choice can NEVER make the global result worse, greedy is safe. If choices interact (they block each other), it's likely DP instead."
+
+**Q: "What's the proof mindset for greedy — exchange argument?"**
+A: "Show that any optimal solution can be *transformed* into one containing your greedy choice without hurting it. E.g. for interval scheduling: the earliest-finishing interval leaves the maximum remaining time, so any optimal schedule can swap in this interval and still be optimal. That 'can swap in the greedy choice' proof is the gold standard."
+
+**Q: "DP vs greedy — give a single-line decision you use."**
+A: "'If my first pick can lock me out of a better configuration, it's DP; if every pick stands alone and helps, it's greedy.' Interval scheduling is greedy because the earliest end dominates; 0/1 knapsack is DP because picking a high-value item can exclude a better set."
+
+**Q: "Jump Game II — why is the greedy 'reach-based' correct?"**
+A: "Track the farthest index reachable from the CURRENT level of jumps. Each jump extends 'farthestReachFromLevel'; when the level's end is reached, you MUST take a jump to the new maximum — and no strategy can beat the furthest reach because it's a superset of all options. The greedy leaps, not steps."
+
+**Q: "Gas Station — the 'if total gas ≥ total cost, a start exists' trick?"**
+A: "(1) If cumulative gas − cumulative cost over the whole circuit is negative → no start exists. (2) Otherwise, the start is the station AFTER the point where the running deficit bottoms out — starting there, the deficit never again goes negative. That single-pass trick is a classic greedy."
+
+**Q: "When is greedy WRONG that people try anyway?"**
+A: "Whenever a choice excludes a better one later — 'pick the heaviest item' fails for knapsack (two light items can beat one heavy one); 'pick the closest fuel stop' can fail. If you can name one counterexample to the local rule, it's not greedy — it's DP."
+
+</details>
 
 <a id="sec-dynamic-programming"></a>
 ### 06 · Dynamic Programming — the hard one, made mechanical
@@ -3282,7 +3742,35 @@ Answer **3**. Time O(amount·coins), space O(amount).
 ---
 
 **Excalidraw:** [`../_DIAGRAMS/dp-grid.excalidraw`](_DIAGRAMS/svg/dp-grid.svg) · **Next:** [Graph Algorithms — BFS/DFS, Dijkstra, Topological Sort, MST](#sec-graph-algorithms)
+
 <div align="center"><img src="_DIAGRAMS/svg/dp-grid.svg" alt="Dynamic programming table for minimum path sum" width="840"/><br/><em>Dynamic programming table for minimum path sum</em></div>
+
+
+<details>
+<summary><b>The interviewer will ask about Dynamic Programming — the hard one made mechanical</b></summary>
+
+**Q: "How do you know a problem is DP?"**
+A: "Two signals: (1) OVERLAPPING subproblems — the same small call recalculated many times; (2) OPTIMAL substructure — the optimal answer contains optimal answers to subproblems. Trigger words: min/max/cost/ways + choose/not-choose + subsequence. If the recursion tree of the brute force has repeated nodes, it's DP."
+
+**Q: "Walk through your 4-step DP process."**
+A: "(1) Define the state precisely — what does dp[i] mean? (nothing else. (2) Write the recurrence — how is dp[i] built from earlier states? (3) Fill base cases by hand. (4) Choose bottom-up tabulation or top-down memoization. Every DP I solve follows exactly those four steps — no pattern-spaghetti."
+
+**Q: "Memoize vs tabulate — which and why?"**
+A: "Memoization (top-down): inherit the recursion, only computes REACHABLE states, easier to get right; costs call-stack space and per-call overhead. Tabulation (bottom-up): no stack, easy to compress to 'previous row' or two variables (O(1) space for stairs), often faster. Start memo for correctness, switch to tabulation when space matters."
+
+**Q: "Why can climbing stairs be O(1) space?"**
+A: "dp[i] only ever needs dp[i-1] and dp[i-2] — two rolling variables, not an n-sized array. Most 1-D DPs that only look back a CONSTANT window compress this way; 2-D DPs usually compress to the previous ROW. That 'drop the table' step is a huge signal of seniority."
+
+**Q: "0/1 knapsack — why loop the capacity BACKWARD?"**
+A: "Because each item may be used at most once. Backward (W → weight) ensures dp[w - wt[i]] was computed WITHOUT this item — no reuse. Looping forward would let the same item be grabbed repeatedly → that's the UNBOUNDED knapsack. The direction of the inner loop IS what distinguishes the two."
+
+**Q: "How is 'coin change (fewest coins)' an unbounded knapsack?"**
+A: "Coins can be reused without limit — so the inner loop runs FORWARD (each coin applies to higher amounts again). Amount is the capacity, coin is the item, cost is '1 coin', and dp[a] = min over coins of dp[a - coin] + 1. Naming the knapsack variant (unbounded) on sight is a top-differentiator."
+
+**Q: "Edit distance — what do the three operations map to in the table?"**
+A: "dp[i][j] = edit distance for a[:i] vs b[:j]. If chars match: dp[i-1][j-1]. Else 1 + min of: delete (dp[i-1][j]), insert (dp[i][j-1]), replace (dp[i-1][j-1]). The state is the two prefix lengths; the recurrence is the three operations. Memorize the recurrence, not the code."
+
+</details>
 
 <a id="sec-graph-algorithms"></a>
 ### 07 · Graph Algorithms — BFS/DFS, Dijkstra, Topological Sort, MST
@@ -3459,6 +3947,29 @@ Line 7:  all paths / permutations?         -> DFS + backtrack
 
 
 
+<details>
+<summary><b>The interviewer will ask about Graph Algorithms — the four workhorses</b></summary>
+
+**Q: "BFS for shortest path — why does level-order give the minimum?"**
+A: "BFS explores in expanding shells: all nodes at distance d are discovered before any at distance d+1 (they're enqueued while processing level d). So the FIRST time the target is enqueued (or reached) it is by the fewest edges. Complete-confident answer: 'by level, first reach = shortest.'"
+
+**Q: "Why is BFS O(V+E) in a graph with adjacency lists?"**
+A: "Each vertex enqueued once; each EDGE scanned once from its source. Total = V dequeues + E edge-examinations = O(V+E). The loops multiply only in an adjacency-MATRIX representation, which is O(V²). Name the representation — interviewers love that."
+
+**Q: "Cycle detection — DFS coloring vs Union-Find?"**
+A: "DFS: mark gray when entering, black when done; seeing a gray node (back-edge) = a cycle in a directed OR undirected graph. Union-Find: when unioning two nodes already in the same component, that edge closes a cycle (perfect for 'redundant connection' in undirected graphs). For detecting a cycle in a Directed Acyclic Graph's courses, Kahn's (topo sort returns < V nodes) is the clean BFS way."
+
+**Q: "Dijkstra — why does it need a min-heap and why is it greedy-correct?"**
+A: "The heap gives you the closest unsettled node in O(log V) — picking that node and finalizing its distance is SAFE because any alternative path to it must pass through another unsettled node that is already farther. That 'closest is finalized' is the greedy proof. After V extractions you've settled everything."
+
+**Q: "Dijkstra fails on NEGATIVE weights — what then?"**
+A: "Bellman-Ford. Relax ALL edges V-1 times — each pass guarantees one more shortest-path length is final; negative cycles detectable if a Vth relax changes anything. Dijkstra's closeness-argument breaks because a negative edge can 'shorten' a settled node afterward."
+
+**Q: "Prim vs Kruskal for Minimum Spanning Tree?"**
+A: "Both yield a valid MST. Prim grows one tree from a vertex using a min-heap on cut-edges — dense graphs. Kruskal sort all edges and Union-Find smallest-first — sparse graphs. The tell: if the problem feeds edges one-by-one (Kruskal); if closeness spread (Prim)."
+
+</details>
+
 <a id="sec-sorting-searching"></a>
 ### 08 · Sorting & Searching — know the big six, and their derivations
 
@@ -3602,6 +4113,29 @@ def counting_sort(arr, k):
 
 
 
+<details>
+<summary><b>The interviewer will ask about Sorting & Searching — the big six</b></summary>
+
+**Q: "Walk me through merge sort and its stable O(n log n)."**
+A: "Divide until 1-element runs; merge two sorted runs with a temp buffer in O(n) per level; there are log n levels; n·log n total. It's STABLE (equal keys keep original order) because the left run's equal element is emitted first. Worst case is still O(n log n) — that's its guarantee over quicksort."
+
+**Q: "Quicksort — why is worst case O(n²) but average O(n log n)?"**
+A: "If the pivot is always the min/max (already-sorted input + naive pivot), partitions are 1 and n-1 → n levels → O(n²). With a random (or median-of-three) pivot the expected split is balanced → O(n log n) average. 'Why not quicksort in Java?' → because worst case, that's why Java uses a tuned dual-pivot + Timsort hybrids."
+
+**Q: "Java's Arrays.sort — what algorithm does it use and why that hybrid?"**
+A: "Primitives → Dual-Pivot Quicksort (may use insertion for tiny ranges). Objects → TimSort (merge + insertion hybrid) because it's STABLE and near O(n) on nearly-sorted input — important since sorting objects with equal keys must preserve order. Knowing this shows real Java depth."
+
+**Q: "Counting sort — when does O(n) become possible?"**
+A: "When values are SMALL-RANGE non-negative INTEGERs. Count frequencies into a k-sized array, then write values back in order → O(n + k), beating comparison sorts' Ω(n log n) floor. k ≤ O(n) is the sweet spot, else the count array itself dwarfs the input."
+
+**Q: "When is linear search right instead of binary?"**
+A: "When the data is unsorted, tiny (n small — constant overhead beats log), or accessed once. Binary search requires sortability and pays O(n log n) to sort first, so one-off lookups on small unsorted data favor scan. But on repeated lookups, sort once + binary search each time wins."
+
+**Q: "The Ω(n log n) lower bound — what's the argument?"**
+A: "A comparison sort is a binary decision tree; n! possible orderings need log₂(n!) ≈ n log n leaves/decisions. Non-comparison sorts (counting, radix, bucket) escape it by exploiting value structure instead of comparisons — that's the 'why can counting sort be O(n)' summary."
+
+</details>
+
 <a id="sec-bit-manipulation"></a>
 ### 09 · Bit Manipulation — the elegant ~15 problems
 
@@ -3729,6 +4263,29 @@ Result `[0,1,1,2,1,2]` ✓. **O(n) time, O(n) space.** *Derivation: shifting rig
 
 
 
+<details>
+<summary><b>The interviewer will ask about Bit Manipulation — the elegant fifteen</b></summary>
+
+**Q: "Why does XOR find the single non-duplicate number?"**
+A: "XOR properties: a^a = 0 (pairs cancel), a^0 = a (identity), and XOR is commutative. In 'every number appears twice except one', all pairs XOR to 0 and only the singleton survives: 4^1^2^1^2 = 4. One pass, O(1) space — try saying that's possible with arrays and watch an interviewer smile."
+
+**Q: "n & (n-1) — what does it do and what does it power?"**
+A: "Clears the LOWEST set bit. It powers: (1) power-of-2 check — a power of two has exactly one bit, so clearing it gives 0: `n>0 && (n & (n-1)) == 0`; (2) Brian Kernighan's bit-count: repeatedly clear the lowest bit and count — O(number of set bits), not O(32)."
+
+**Q: "How do you isolate the lowest set bit — n & (-n)?"**
+A: "In two's complement, -n = ~n + 1, which flips all bits below the lowest 1 and keeps that bit. So n & (-n) yields a power-of-two containing just the lowest set bit. Used in: Fenwick trees, divisor-sum loops (i += i & -i), and 'is the k-th bit set?' alternates."
+
+**Q: "Is n-th bit set? / set or clear a specific bit?"**
+A: "(n >> k) & 1 tests the k-th bit. Set: n |= (1 << k). Clear: n &= ~(1 << k). Toggle: n ^= (1 << k). These four one-liners cover 80% of bit manipulation and show you actually understand masks, not just XOR tricks."
+
+**Q: "Counting bits for 0..n can be DP — how?"**
+A: "dp[i] = dp[i >> 1] + (i & 1). Because shifting right removes the last bit, and the last bit is 0 or 1. So popcount(5) = popcount(2) + 1 = 1 + 1 = 2. That tiny recurrence converts a 32×n problem into O(n) — and it's a beautiful bridge into 'bit DP'."
+
+**Q: "When does bit manipulation get you points instead of just weird code?"**
+A: "When the problem is a genuinely bit-flavored one: powers of two, counts of set bits, XOR-pairing, subset enumeration via a bitmask (2ⁿ subsets). If bit tricks are merely a harder way to write normal math, don't showboat — readability wins. Use them where they ARE the intended insight."
+
+</details>
+
 <a id="sec-math-tricks"></a>
 ### 10 · Math Tricks — GCD, primes, modular arithmetic for interviews
 
@@ -3822,6 +4379,29 @@ Result **24** ✓ (2^10=1024). O(log n) time, O(1) space.
 ---
 
 **Practice:** question-bank math section · **Next:** [Problem-Solving Framework (S.H.A.R.P.) — never go blank again](#sec-problem-solving-framework)
+
+<details>
+<summary><b>The interviewer will ask about Math Tricks — GCD, primes, modular arithmetic</b></summary>
+
+**Q: "How does Euclid's GCD algorithm work and how fast is it?"**
+A: "gcd(a, b) = gcd(b, a mod b) until the remainder is 0. Each step shrinks the inputs at least by halving, so it's O(log min(a, b)) — a handful of steps even for numbers in the billions. Iterative version — no recursion overhead — and it handles the 'reduce fractions / find common factors' family."
+
+**Q: "Sieve of Eratosthenes — why is it O(n log log n)?"**
+A: "Every composite n is marked by its smallest prime factor. The harmonic-sugar total work ≈ n·(1/2 + 1/3 + 1/5 + …) ≈ n·log log n. The card on interviews: 'find primes up to n' is the sieve, and it beats checking each number by trial division (O(n√n))."
+
+**Q: "Modular arithmetic in coding problems — what's the central rule?"**
+A: "(a · b) % m == ((a % m) · (b % m)) % m — you can reduce separately and combine. It prevents overflow, which is exactly why Java solutions to huge multiplication ('product of two large numbers mod 10^9+7') distribute the mod. Also: subtraction needs +m to keep non-negative; division needs modular inverse — avoid division in mod unless you know the inverse (Fermat, for prime m)."
+
+**Q: "Modular exponentiation — how do you do a^b % m fast?"**
+A: "Binary exponentiation (exponentiation by squaring): repeatedly square the base, multiply when the current exponent bit is 1. O(log b) — versus O(b) by naive loop. b can be 10^18 with ease. Right-shift the exponent, square-and-maybe-multiply is the memoizable frame."
+
+**Q: "Why do interview problems say 'mod 10^9 + 7'?"**
+A: "10^9+7 is a LARGE PRIME. Large so results fit 32-bit-safe (just under 2^30), prime so modular-inverse tricks (Fermat's little theorem) work if division is ever needed, and standard so everyone's answers agree. Seeing it means 'keep numbers bounded with modulo arithmetic'."
+
+**Q: "Counting / combinatorics primitives — permutations vs combinations?"**
+A: "Permutations P(n,k) = n!/(n-k)! — ORDER matters (how many ways to arrange k of n). Combinations C(n,k) = n!/(k!(n-k)!) — order doesn't (choose k from n). Interviews rarely require computing them directly; they appear as 'count ways to arrange/select' which is usually DP. But knowing which formula applies to 'arrange' vs 'select' is an easy correctness signal."
+
+</details>
 
 
 ## Phase 5 · The Interview
@@ -3944,6 +4524,26 @@ Avoid: salary first, "did I pass?", yes/no questions, nothing (lack of curiosity
 ---
 
 
+
+<details>
+<summary><b>The interviewer will ask you to demonstrate HOW you answer — the talktrack itself</b></summary>
+
+**Q: "Walk me through your approach before you start coding."**
+A: "I restate the problem in my own words, confirm constraints (input size, edge cases), draw one example, state a brute force and its cost to prove understanding, then present the optimal approach with its complexity, and only then open the editor. (This is S.H.A.R.P. in action — see Phase 2.)"
+
+**Q: "Why did you choose Java for this solution?"**
+A: "Java's standard library matches the patterns: HashMap for store-what-you-see, PriorityQueue (min-heap) for top-k, Deque/ArrayDeque for stack & queue, and O(1) random-access arrays. I'll mention the class I'd use and its complexities as I go — e.g. 'I'll use a PriorityQueue as a min-heap, so poll() gives the smallest in O(log n).'"
+
+**Q: "What would you do if your code has a bug in the dry run?"**
+A: "I talk through the trace table aloud, find the state transition that contradicts my invariant, fix it, and re-run the same trace — not just the failing case. Admitting 'my invariant was X, this row breaks it' scores better than silent debugging."
+
+**Q: "Are there edge cases you'd test?"**
+A: "Always three: empty input, single element, and the largest/all-identical input. Then the problem-specific traps (negatives, duplicates, overflow on sums). Naming those categories is itself a talking point."
+
+**Q: "What's your plan for the last two minutes of the round?"**
+A: "I offer to walk the interviewer through the code line-by-line, restate complexity, and clearly ask if they want me to test any particular case. That 'closing pitch' leaves a final organized impression even under time pressure."
+
+</details>
 
 <a id="sec-dry-run-technique"></a>
 ### 02 · The Dry-Run Technique — trace tables that score points
@@ -4075,6 +4675,26 @@ Answer 6 = subarray `[4,-1,2,1]`. Then, out loud: *"Trace ends at 6, and I deriv
 
 
 
+<details>
+<summary><b>The interviewer will ask you to dry-run — and judges how you do it</b></summary>
+
+**Q: "Show me your dry-run process with a trace table."**
+A: "Every variable is a COLUMN, every state change is a ROW. I process the small example end-to-end, updating columns, and name the invariant each row preserves. For recursion I draw the call stack (enter → compute → return) instead. The act of building the table — before running code — is what they're scoring."
+
+**Q: "Your loop is O(n) — verify with a concrete n."**
+A: "I count pointer movements (each element enters once, leaves once → ≤ 2n), which is the defacto proof of linearity. For recursion I count nodes in the recursion tree and name the base case's depth bound."
+
+**Q: "What if the happy path passes but your edge case fails?"**
+A: "That's normal — I run the edge-case trace (empty input returns early; single element short-circuits; equal elements exercise the no-duplicate skip). A proven dry-run that survives those three tells the interviewer I'm thorough, not just fast."
+
+**Q: "Dry-run this recursive function — show the stack."**
+A: "I push frames for each recursive call naming its arguments, unwind on the base case, and return values up the stack. The key discipline: I never skip the BASE case when tracing — that's where most 'it should be right' mistakes hide."
+
+**Q: "Why do you dry-run BEFORE running the code?"**
+A: "Because dry-run is a correctness PROOF by hand, not a debugging step. If I can't hold the invariant in a trace, the code won't hold it either. It also forces me to commit to semantics (what does this variable mean?) before keystrokes."
+
+</details>
+
 <a id="sec-company-breakdown"></a>
 ### 03 · Company Breakdown — Google, Amazon, Meta, Microsoft, Apple(+more)
 
@@ -4195,6 +4815,29 @@ Answer 6 = subarray `[4,-1,2,1]`. Then, out loud: *"Trace ends at 6, and I deriv
 
 **Excalidraw:** none (text) · **Next:** [Interviewer Psychology — how you're scored, hints, silence](#sec-interviewer-psychology)
 
+<details>
+<summary><b>Company-specific questions interviewers from each FAANG will ask</b></summary>
+
+**Q: (Google) "Model this unfamiliar story-problem as a graph and solve it."**
+A: "I explicitly name NODES and EDGES before choosing the algorithm — Google's on-sites are modeling-heavy. I'd say 'each X is a node, an edge exists when Y; this is reachability, so BFS/DFS in O(V+E)', and only then code. Naming the model first is the answer."
+
+**Q: (Amazon) "Give me a follow-up on this tree problem — and what if inputs are huge?"**
+A: "Amazon chains follow-ups. I'd re-derive: iterative version (explicit stack), space-reduced version (drop the visited set where possible), and the streaming variant ('what if data arrives as a stream?'). Ending with 'and if n is 10^9, I need O(n log n) or better' shows scale-awareness."
+
+**Q: (Meta) "Solve it fast — 20 minutes, wants the pattern immediately."**
+A: "I skip preamble and name the pattern in one line ('this is sliding window + a count map'), then implement cleanly. Meta rewards speed and pattern fluency, so I'd give the O(1)-space version conclusions early rather than the O(n) brute force as a long opener."
+
+**Q: (Microsoft) "DP problem — what would a hindsight-based (greedy) solution miss?"**
+A: "Microsoft loves the 'would you have known this is DP?' question. I answer with the two signals — overlapping subproblems and optimal substructure — and prove brute-force can't be greedy by counterexample. Showing WHY each greedy fails is what separates DP fluency."
+
+**Q: (Apple) "Practical/mutable problem — implement against a device-like API."**
+A: "I lean on interfaces and immutable copies, name the exact Java collections (StringBuilder not string-concat, ArrayDeque not Stack), and mention real resource bounds (memory footprint of the structure). Apple's interviews reward clean production-leaning Java more than exotic tricks."
+
+**Q: "How do you adapt the same fixed talktrack to all five companies?"**
+A: "The skeleton stays (restate → example → brute → optimal → dry-run), but the EMPHASIS shifts: Google = modeling, Amazon = follow-ups & scale, Meta = speed & pattern-naming, Microsoft = DP reasoning, Apple = production-grade Java. Saying that sentence itself shows senior preparation."
+
+</details>
+
 <a id="sec-interviewer-psychology"></a>
 ### 04 · Interviewer Psychology — how you're scored, hints, silence
 
@@ -4308,6 +4951,29 @@ Rehearse these turns — they appear, untouched, in most interviews.
 ---
 
 
+
+<details>
+<summary><b>Interviewer psychology — how you're scored, hints, and silence</b></summary>
+
+**Q: "What is the interviewer actually scoring?"**
+A: "Four axes: (1) correctness of the FINAL solution, (2) the reasoning PATH (do you name the pattern, state complexity, dry-run?), (3) communication (are you silent or narrating?), (4) composure under their probing. A strong-hire needs all four — a perfect-but-silent solution often loses to a narrated O(n²) that improves."
+
+**Q: "The interviewer just gave a hint — how do you respond?"**
+A: "Treat it as a gift, not a sign of failure: 'Ah, so I should think about monotonicity — the predicate is sorted...' acknowledge the push, integrate it, and continue. Interviewers hint at the capable-but-stuck boundary; a candidate who takes the hint gracefully looks coachable — a 'strong hire' trait."
+
+**Q: "Silence is the #1 killer — what's your fill-in script?"**
+A: "When thinking, say: 'I'm checking edge cases...', 'Let me think about what this inner loop actually costs...', 'I'm deciding between a HashMap and a sort — the tradeoff is space.' Visible thinking converts silence into working-progress. The second you go quiet for 20+ seconds, points start leaking."
+
+**Q: "How do you answer 'does it optimize further?' without freezing?"**
+A: "Name the bottleneck honestly: 'The sort costs O(n log n)... could I get O(n)?' Then either propose the improvement or say 'I believe O(n log n) is the floor here because of X' — a DEFENDED bound scores nearly as well as the optimal. Freezing at the question is the only truly bad answer."
+
+**Q: "You made a typo/compile miss — how do you recover?"**
+A: "Keep narrating: 'I initialized list twice, let me remove the duplicate.' Treating small slips as normal and fixing them aloud reads as confidence; apologizing and freezing reads as panic. Interviewers statistically reward calm recoveries."
+
+**Q: "Behavioral rounds are scored like this too — how?"**
+A: "They evaluate the same four axes in story form: did you take ownership (axis 1), explain your reasoning (2), communicate clearly (3), and stay composed on hard follow-ups like 'give me a counterexample to your own decision' (4). Rehearse (2) and (4) hardest — most people fail them."
+
+</details>
 
 <a id="sec-behavioral"></a>
 ### 05 · Behavioral Interviews — the STAR machine + Amazon's 14 LPs
@@ -4427,6 +5093,29 @@ Tail in two beats: (1) their product/impact you admire, (2) a specific strength 
 ---
 
 
+
+<details>
+<summary><b>The behavioral round — the STAR machine and what they're scoring</b></summary>
+
+**Q: "Tell me about a time you had a major conflict with a teammate."**
+A: "STAR: Situation (deadline clash, two designs), Task (align on architecture), Action (I wrote down both designs' tradeoffs, ran a small comparison, asked a neutral technical lead, then implemented the agreed path), Result (shipped on time; teammate and I own that decision together). Grammar: measurable outcome + 'we' not 'I alone' + a takeaway. Never defame the teammate."
+
+**Q: "Tell me about a failure."**
+A: "Pick a REAL one, own it, and end with what changed: 'I shipped without a review, it broke prod, I added mandatory PR reviews and a checklist — no regression since.' The failure is the setup; the RESULT of the fix is the answer."
+
+**Q: "Why do you want to work here?"**
+A: "One sentence of THEIR specific work (a product, a principle) + one sentence of how YOUR skills plug in ('I build threat-intel pipelines — your X team does exactly that') + one sentence of ambition. No fluff about 'great company'. Specificity is the entire answer."
+
+**Q: "Tell me about your most technically challenging project."**
+A: "Prefer one where YOU did the hard part. For me: SentinelX — FASTAPI + DistilBERT threat detection, 1st place. State the constraint (600+ teams, latency ceiling), the choice I defended (BERT over regex because obfuscated phish defeats regex), the metric improvement, and the proof it works under load."
+
+**Q: "Why are you a good fit as a full-stack + ML + security person?"**
+A: "Because the problems I want to work on sit at the intersection: production systems that need real-time ML, and ML pipelines that must be secure. Full-stack means I can ship the whole thing; ML means I can reason about the model; security means I never ignore the threat model. One identity, three capabilities."
+
+**Q: "What are the Amazon Leadership Principles they'll test?"**
+A: "Have one-line answers for the big four: Customer Obsession, Ownership, Deliver Results, and Dive Deep. Amazon will drill 'tell me about ownership' — prepare the same story in STAR from two angles. Know your own story inventory cold (see Phase 5 module 5) so any LP maps to a prepared story."
+
+</details>
 
 <a id="sec-company-question-bank"></a>
 ### 06 · Company Question Bank — 100+ tagged, with approaches & dry-run hints
@@ -4634,961 +5323,1250 @@ For EVERY problem in this bank:
 [ ] Solution has at least one trace-table dry run
 [ ] Time + space written at top of the file (with a "why")
 [ ] One edge case explicitly tested
-[ ] File saved in _CODE with company tag if FAANG-tagged
+File saved under `_JAVA/` with a company tag if FAANG-tagged
 ```
 
 ---
 
 
 
+<details>
+<summary><b>The question bank — how to practice each problem so the interview goes the right way</b></summary>
+
+**Q: "What's the practice protocol you follow per problem?"**
+A: "Try 20 minutes genuinely; if stuck, read the pattern tag; then IMPLEMENT it in Java; then trace with the provided dry-run; then re-solve from scratch the next day (spaced repetition). Track a rejection log — the pattern you missed, not the syntax error."
+
+**Q: "Why re-solve from scratch rather than re-read your solution?"**
+A: "Because the interview measures the RECALL PATH, not recognition. Re-reading gives a recognition illusion; blank-sheet re-solving builds the 'I spot the pattern → I write it' muscle. That's why this repo puts solutions at the BOTTOM — to force the recall first."
+
+**Q: "When are you 'topped out' on a problem and free to move on?"**
+A: "When you can solve it from a blank editor WITHOUT peeking, explain complexity aloud, and dry-run an edge case without error. If you can't do all three, it's not done yet — one more spaced repetition round."
+
+**Q: "How do you use the tag tables without gaming the difficulty?"**
+A: "Tags (e.g. 'sliding window') tell you the TARGET after you've tried; they're the training wheels for pattern recognition, not a spoiler to cheat. As you progress, internalize the signal→pattern tables (Phase 2 module) so you self-tag before looking."
+
+**Q: "Top-20 must-land cold — what defines 'cold'?"**
+A: "Two Sum, Max Subarray, Longest Substring, Valid Parentheses, Reverse Linked List, Merge Two Sorted Lists, Binary Search, Coin Change, Number of Islands, Top K Frequent, Validate BST, LRU Cache, etc. Cold = solve in under ~15 minutes, clean, with a verbal complexity proof, first try. These appear in every loop."
+
+**Q: "How much time on each problem during practice?"**
+A: "45-60 min max: 20 min solve attempt, then pattern-check, then 20 min implemented + traced. Deep-dive one problem beats breezing five — depth is what builds the 'senior narration' that interviewers hire."
+
+</details>
+
+## The Java Edge — collections, pitfalls, and the talktrack
+
+> Everything else in this course is language-neutral. This addendum is the **Java-specific layer**: the collections you'll name, the traps you'll pre-empt, and the Q&A you'll field. Run `bash _JAVA/selftest.sh` to verify the 12 Java solutions.
+
+### Java collections cheat-sheet (name these unprompted)
+
+| Need | Java type | Why |
+|---|---|---|
+| store what you've seen | `HashMap<K,V>` | O(1) amortized get/put |
+| membership only | `HashSet<E>` | O(1) contains |
+| stack or queue | `Deque<>` + `ArrayDeque` | prefer over legacy `Stack` |
+| min-heap / top-k | `PriorityQueue` (min by default) | `poll()` = smallest, O(log n) |
+| max-heap | `PriorityQueue<>(Comparator.reverseOrder())` | `poll()` = largest |
+| build a string in a loop | `StringBuilder` | `+` in a loop is O(n²) |
+| counts, small alphabet | `int[26]` / `int[128]` | faster than HashMap, O(1) space |
+| sorted keys + range | `TreeMap` | O(log n) ops, sorted order |
+| insertion order | `LinkedHashMap` | LRU-cache friendly |
+
+
+### Java interview traps to pre-empt
+
+1. **`==` on Strings compares references** — use `.equals()`. Say it before they ask.
+2. **`PriorityQueue` is a MIN-heap** — flip for max with a comparator.
+3. **`ArrayDeque` rejects null** (null = empty sentinel); HashMap/HashSet allow one null key.
+4. **Integer overflow** — `int mid = lo + (hi - lo) / 2`, not `(lo + hi) / 2`; use `long` for products.
+5. **Deep recursion → StackOverflowError** — Java has no tail-call optimization; switch to an explicit stack for very deep trees.
+6. **`StringBuilder`, not `String + `, in loops** — immutability makes concatenation O(n²).
+7. **Generic wildcards** — always parameterize; know `List<? extends X>` (read) vs `? super X` (write), PECS.
+8. **HashMap isn't thread-safe** — if probed, `ConcurrentHashMap`; for interview constraints, HashMap is fine.
+9. **`Arrays.sort`** — dual-pivot quicksort for primitives, hybrid stable TimSort for objects. Mentioning this is free senior points.
+
+
+<details>
+<summary><b>The interviewer will ask Java-specific questions during coding rounds</b></summary>
+
+**Q: "What Java collections do you reach for and why?"**
+A: "HashMap for store-what-you've-seen (O(1) get/put), HashSet for membership, Deque<ArrayDeque> for both stack and queue (prefer over java.util.Stack — it's thread-safe-synchronized and legacy), PriorityQueue as the heap (min-heap by default). Naming ArrayDeque-over-Stack unprompted is a great signal."
+
+**Q: "HashMap vs ConcurrentHashMap — when would concurrency matter?"**
+A: "HashMap is not thread-safe. ConcurrentHashMap has finer-grained locks and lock-free reads — for multi-threaded access. In interviews, mention 'if this ran in parallel I'd use ConcurrentHashMap; for these constraints HashMap suffices.' Amazon especially likes the scale-probing answer."
+
+**Q: "Why is StringBuilder faster than string + string?"**
+A: "Strings are immutable: each '+' allocates a fresh char[] and copies both operands — repeated + is O(n²). StringBuilder mutates an internal buffer — appends are amortized O(1). In any loop building a string, swap + for StringBuilder before writing anything."
+
+**Q: "What is autoboxing and when does it bite?"**
+A: "Java wraps primitives into their wrapper objects automatically (int → Integer). It bites: in Collections (which need objects), in generics like PriorityQueue<Integer> (heap-allocated objects, cache-hostile vs int[]), and in loops that unbox repeatedly. If the interviewer says 'memory-sensitive', reach for int[] over Integer[]."
+
+**Q: "How do NULLs behave in the collections you used?"**
+A: "HashMap and HashSet allow one null key / null elements; PriorityQueue and Deque(ArrayDeque) do NOT allow null (null is used as a sentinel for empty). Saying 'I won't feed nulls here, so that's fine' pre-empts a classic trap."
+
+**Q: "How do you make your method generic-safe / avoid raw types?"**
+A: "Always parameterize: List<String>, Map<Integer, Boolean>. Raw types compile but lose type safety — the compiler's unchecked warning is the clue. Also know wildcards: List<? extends Fruuuit> for reading, List<? super Apple> for writing (PECS). Showing PECS mastery is a senior-volunteer flex."
+
+**Q: "What about stack overflow with deep recursion in Java?"**
+A: "Default thread stack is ~512KB-1MB; recursion at ~10k+ depth can overflow regardless of correctness. Mentioning 'I'd switch to an iterative form with an explicit stack for very deep trees' signals production experience — and that you know Java has no automatic tail-call optimization."
+
+</details>
+
 
 ---
 
-## Reference Solutions · 12 Verified
+## Reference Solutions · 12 Verified (Java)
 
 <a id="reference-solutions-12-verified"></a>
-### 01-two-sum.py
 
-```python
-"""
-01 · TWO SUM  —  Hash Map  (pattern: store what you've seen)
-
-PROBLEM: return indices of two numbers that sum to target.
-
-1) BRUTE:   for each i, scan j>i → n(n-1)/2 pairs → O(n^2) time, O(1) space.
-2) WHY WASTE: re-scanning to find the complement every time.
-3) OPTIMAL: store visited value→index in a dict; complement lookup O(1) → O(n) time, O(n) space.
-4) DRY RUN: [2,7,11,15] t=9 → at i=0 store 2; at i=1 complement 2 found → [0,1]
-"""
+> **Java 17+**, compiled with `javac` and run with `java -ea` (assertions ON). Every file has a `main` with assert-based tests and a dry-run trace in its header comment. Verify all 12 at once:
+>
+> ```bash
+> bash _JAVA/selftest.sh
+> ```
+> Expected: `12 passed, 0 failed`.
 
 
-def two_sum(nums, target):
-    seen = {}
-    for i, x in enumerate(nums):
-        comp = target - x
-        if comp in seen:
-            return [seen[comp], i]
-        seen[x] = i
-    return []
+### `D01TwoSum.java`
 
+```java
+/*
+ * 01 · TWO SUM  —  Hash Map   (pattern: store what you've seen)
+ *
+ * PROBLEM:  return indices of the two numbers that sum to target.
+ *
+ * ITERATION 2 → derive the optimal WITHOUT being told:
+ *   Brute force:  for each i, scan j>i  → O(n^2), O(1).
+ *   Insight:      when I reach nums[j], what did I need from earlier?
+ *                  I need "did I already see (target - nums[j]) somewhere?"
+ *                  A HashMap answers that in O(1).  Trade space for time.
+ *
+ * COMPLEXITY:  O(n) time, O(n) space.
+ *
+ * INTERVIEWER WILL ASK:  "What if the array is SORTED and you must use
+ *   O(1) space?"  →  answer in the two-pointers module (D02/Phase 4.01).
+ */
+import java.util.*;
 
-if __name__ == "__main__":
-    assert two_sum([2, 7, 11, 15], 9) == [0, 1]
-    assert two_sum([3, 2, 4], 6) == [1, 2]
-    assert two_sum([3, 3], 6) == [0, 1]
-    assert two_sum([], 5) == []
-    print("Two Sum: all dry-run cases pass. Time O(n), space O(n).")
+public class D01TwoSum {
+    public static int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> seen = new HashMap<>();
+        for (int j = 0; j < nums.length; j++) {
+            int want = target - nums[j];
+            if (seen.containsKey(want)) {
+                return new int[]{seen.get(want), j};
+            }
+            seen.put(nums[j], j);          // store AFTER checking, not before
+        }
+        return new int[]{-1, -1};          // per constraints this never happens
+    }
+
+    public static void main(String[] args) {
+        int[] r = twoSum(new int[]{2, 7, 11, 15}, 9);
+        System.out.println("indices = [" + r[0] + ", " + r[1] + "]");
+        assert r[0] == 0 && r[1] == 1;
+
+        r = twoSum(new int[]{3, 2, 4}, 6);            // not 0,0 — 3+3 not allowed
+        assert r[0] == 1 && r[1] == 2;
+
+        r = twoSum(new int[]{3, 3}, 6);               // duplicate value, distinct index
+        assert r[0] == 0 && r[1] == 1;
+
+        // dry-run trace (n = 4):
+        //   j=0 want=7 seen{}  → put(2→0)
+        //   j=1 want=2 FOUND → return [0,1]
+        System.out.println("D01 PASS");
+    }
+}
 ```
 
-### 02-max-subarray.py
 
-```python
-"""
-02 · MAXIMUM SUBARRAY (Kadane)  —  DP / running max  (pattern: optimal substructure)
+### `D02MaxSubarray.java`
 
-PROBLEM: max sum of a contiguous subarray.
+```java
+/*
+ * 02 · MAXIMUM SUBARRAY  —  Kadane's algorithm   (pattern: running best)
+ *
+ * PROBLEM:  contiguous subarray with the largest sum. [-2,1,-3,4,-1,2,1,-5,4] → 6.
+ *
+ * WHY KADANE WORKS (the interview proof they want):
+ *   Let bestEnd[i] = max subarray that ENDS at index i.
+ *   Option A: extend the best ending at i-1  →  bestEnd[i-1] + nums[i].
+ *   Option B: start fresh at i              →  nums[i].
+ *   So bestEnd[i] = max(nums[i], bestEnd[i-1] + nums[i]).
+ *   The answer is the max over all bestEnd[i]. This is a 1-D DP in disguise.
+ *
+ * COMPLEXITY:  O(n) time, O(1) space.
+ *
+ * INTERVIEWER FOLLOW-UP:  "Return the actual subarray too?" →
+ *   record bestStart whenever you restart; record global index range on update.
+ */
+public class D02MaxSubarray {
+    public static int maxSubArray(int[] nums) {
+        int bestEnd = nums[0];   // best subarray ENDING here
+        int global = nums[0];    // best subarray seen anywhere
+        for (int i = 1; i < nums.length; i++) {
+            bestEnd = Math.max(nums[i], bestEnd + nums[i]);   // restart or extend
+            global = Math.max(global, bestEnd);
+        }
+        return global;
+    }
 
-1) BRUTE:   enumerate all n(n+1)/2 subarrays → O(n^2) (O(n^3) if re-summing).
-2) WHY WASTE: recomputing each window's sum from scratch.
-3) OPTIMAL: cur = max(x, cur+x). If the running sum is negative, extending hurts,
-            so restart at x. best tracks the max ever seen.
-4) DRY RUN:
-      x    cur=max(x,cur+x)   best
-     -2         -2            -2
-      1          1             1
-     -3         -2             1     (-3 vs 1-3=-2 → -2)
-      4          4             4
-     -1          3             4
-      2          5             5
-      1          6             6     <- answer, subarray [4,-1,2,1]
-     -5          1             6
-      4          5             6
-"""
+    public static int[] maxSubArrayWithRange(int[] nums) {    // follow-up
+        int bestEnd = nums[0], global = nums[0];
+        int start = 0, gStart = 0, gEnd = 0;
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] > bestEnd + nums[i]) { start = i; bestEnd = nums[i]; }
+            else bestEnd += nums[i];
+            if (bestEnd > global) { global = bestEnd; gStart = start; gEnd = i; }
+        }
+        return new int[]{global, gStart, gEnd};
+    }
 
+    public static void main(String[] args) {
+        int[] a = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+        System.out.println("maxSubArray = " + maxSubArray(a));
+        assert maxSubArray(a) == 6;
+        assert maxSubArray(new int[]{1}) == 1;
+        assert maxSubArray(new int[]{5, 4, -1, 7, 8}) == 23;
+        assert maxSubArray(new int[]{-1, -2, -3}) == -1;      // all-negative trap
+        assert maxSubArray(new int[]{-2, -1}) == -1;
 
-def max_subarray(nums):
-    best = cur = nums[0]
-    for x in nums[1:]:
-        cur = max(x, cur + x)
-        best = max(best, cur)
-    return best
+        int[] r = maxSubArrayWithRange(a);
+        System.out.println("max=" + r[0] + " range=[" + r[1] + "," + r[2] + "]");
+        assert r[0] == 6 && r[1] == 3 && r[2] == 6;           // 4..6 = 4-1+2+1=6
 
-
-if __name__ == "__main__":
-    assert max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
-    assert max_subarray([1]) == 1
-    assert max_subarray([-1, -2, -3]) == -1
-    assert max_subarray([5, 4, -1, 7, 8]) == 23
-    print("Kadane: all dry-run cases pass. Time O(n), space O(1).")
+        // dry-run on [-2,1,-3,4,-1,2,1]:
+        // i bestEnd(restart?) global
+        // 0    -2                     -2
+        // 1    max(1,1)=1            1      ← restart from -2
+        // 2    max(-3,-2)=-2         1
+        // 3    max(4,2)=4            4      ← restart at 4
+        // 4    max(-1,3)=3           4
+        // 5    max(2,5)=5            5
+        // 6    max(1,6)=6            6
+        System.out.println("D02 PASS");
+    }
+}
 ```
 
-### 03-longest-substring.py
 
-```python
-"""
-03 · LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS  —  Sliding Window
+### `D03LongestSubstring.java`
 
-PROBLEM: length of the longest substring (contiguous!) with all unique chars.
+```java
+/*
+ * 03 · LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS  —  Sliding Window
+ *
+ * PROBLEM:  "abcabcbb" → 3 ("abc"); "bbbbb" → 1; "pwwkew" → 3 ("wke").
+ *
+ * WINDOW ANATOMY (memorize this shape):
+ *   right pointer extends the window one character at a time.
+ *   while s[right] already in the window  →  shrink left.
+ *   invariant: window always has DISTINCT characters.
+ *
+ * WHY O(n): right moves n times, left moves at most n times → ≤ 2n steps total.
+ *
+ * INTERVIEWER WILL ASK: "Prove your window is O(n), not O(n^2)."
+ *   → each character enters the window once and leaves at most once.
+ *
+ * 2-pointer slide = "at most k distinct" family (replace lastSeen with a deque).
+ */
+import java.util.*;
 
-1) BRUTE:   try all substrings, check uniqueness with a set → O(n^3).
-2) WHY WASTE: re-checking uniqueness of overlapping ranges.
-3) OPTIMAL: variable window. Extend right; when a char repeats inside the window,
-            jump left past its last occurrence. Dict maps char -> last index.
-4) DRY RUN  "abcabcbb":
-    right  ch   left     window     best
-      0    a     0        a          1
-      1    b     0        ab         2
-      2    c     0        abc        3
-      3    a     1        bca        3
-      4    b     2        cab        3
-      5    c     3        abc        3
-      6    b     5        b          3
-      7    b     7        b          3
-    answer = 3
-"""
+public class D03LongestSubstring {
+    public static int lengthOfLongestSubstring(String s) {
+        Set<Character> window = new HashSet<>();
+        int left = 0, best = 0;
+        for (int right = 0; right < s.length(); right++) {
+            char c = s.charAt(right);
+            while (window.contains(c)) {
+                window.remove(s.charAt(left));
+                left++;
+            }
+            window.add(c);
+            best = Math.max(best, right - left + 1);
+        }
+        return best;
+    }
 
+    public static void main(String[] args) {
+        assert lengthOfLongestSubstring("abcabcbb") == 3;
+        assert lengthOfLongestSubstring("bbbbb") == 1;
+        assert lengthOfLongestSubstring("pwwkew") == 3;
+        assert lengthOfLongestSubstring("") == 0;
+        assert lengthOfLongestSubstring("aab") == 2;
+        assert lengthOfLongestSubstring("dvdf") == 3;     // the trap: "vdf" not "abd"
 
-def length_of_longest_substring(s: str) -> int:
-    seen, left, best = {}, 0, 0
-    for right, ch in enumerate(s):
-        if ch in seen and seen[ch] >= left:
-            left = seen[ch] + 1
-        seen[ch] = right
-        best = max(best, right - left + 1)
-    return best
+        System.out.println("maxLen(\"abcabcbb\") = " + lengthOfLongestSubstring("abcabcbb"));
+        System.out.println("maxLen(\"dvdf\")     = " + lengthOfLongestSubstring("dvdf"));
 
-
-if __name__ == "__main__":
-    assert length_of_longest_substring("abcabcbb") == 3
-    assert length_of_longest_substring("bbbbb") == 1
-    assert length_of_longest_substring("pwwkew") == 3
-    assert length_of_longest_substring("") == 0
-    assert length_of_longest_substring("au") == 2
-    print("Longest substring: all dry-run cases pass. Time O(n), space O(alphabet).")
+        // dry-run "dvdf":
+        //   right=0 'd' → win {d}          best=1
+        //   right=1 'v' → win {d,v}        best=2
+        //   right=2 'd' → dup! remove 'd' from left (left=1), add back → {v,d} best=2
+        //   right=3 'f' → {v,d,f}          best=3
+        System.out.println("D03(later in repo passes)");
+    }
+}
 ```
 
-### 04-valid-parentheses.py
 
-```python
-"""
-04 · VALID PARENTHESES  —  Stack  (pattern: LIFO nesting)
+### `D04ValidParentheses.java`
 
-PROBLEM: does every closing bracket match the most recent open of same type?
+```java
+/*
+ * 04 · VALID PARENTHESES  —  Stack   (pattern: matching by symmetry)
+ *
+ * PROBLEM:  "()[]{}" → true, "(]" → false, "([)]" → false, "{[]}" → true.
+ *
+ * INTUITION: this is a nested-structure problem. When you see a CLOSER,
+ *   the thing it closes must be the MOST-RECENT unclosed opener → LIFO → Stack.
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why a stack and not a counter?"  →  a single counter can't remember
+ *      WHICH kind of bracket is pending; nesting needs order, not just counts.
+ *   Q: "Why do you push the closer instead of the opener (the classic trick)?"
+ *      →  push the EXPECTED closer; then a reaching character can be compared
+ *      with a bare peek() — no if/else chain for three bracket types.
+ *   Q: "What if I only have ONE bracket type?"  →  treat it as a counter, O(1) space.
+ *
+ * COMPLEXITY:  O(n) time, O(n) space.
+ */
+import java.util.*;
 
-1) BRUTE:   try every pair matching — messy, wrong for nesting.
-2) INSIGHT: nesting has LIFO structure → a stack is the natural fit.
-            A closing bracket must match the TOP of the stack (most recent open).
-3) OPTIMAL: push opens; on close, check it matches stack top; empty = valid.
-4) DRY RUN  "({[]})":
-    char   action         stack
-     (      push            ( 
-     {      push            ( {
-     [      push            ( { [
-     ]      pop top '[' ok  ( {
-     }      pop top '{' ok  (
-     )      pop top '(' ok  (empty)  -> VALID
-"""
+public class D04ValidParentheses {
+    public static boolean isValid(String s) {
+        Deque<Character> stack = new ArrayDeque<>();
+        for (char c : s.toCharArray()) {
+            if (c == '(') stack.push(')');
+            else if (c == '[') stack.push(']');
+            else if (c == '{') stack.push('}');
+            else if (stack.isEmpty() || stack.pop() != c) return false;
+            // closer with a matching expected on top → fine; else invalid
+        }
+        return stack.isEmpty();          // leftover unclosed openers → invalid
+    }
 
+    public static void main(String[] args) {
+        assert isValid("()") && isValid("()[]{}") && isValid("{[]}");
+        assert !isValid("(]");
+        assert !isValid("([)]");
+        assert !isValid("(");
+        assert isValid("((()))");
+        assert isValid("");
+        System.out.println("isValid(\"{[]}\") = " + isValid("{[]}"));
+        System.out.println("isValid(\"([)]\") = " + isValid("([)]"));
 
-def is_valid(s: str) -> bool:
-    st = []
-    pair = {")": "(", "]": "[", "}": "{"}
-    for ch in s:
-        if ch in pair:                      # closing
-            if not st or st.pop() != pair[ch]:
-                return False
-        else:
-            st.append(ch)                   # opening
-    return not st
-
-
-if __name__ == "__main__":
-    assert is_valid("()[]{}") is True
-    assert is_valid("({[]})") is True
-    assert is_valid("(]") is False
-    assert is_valid("([)]") is False
-    assert is_valid("") is True
-    print("Valid Parentheses: all dry-run cases pass. Time O(n), space O(n).")
+        // dry-run "( [ { } ] )":
+        //   push ')'    → [ ) ]
+        //   push ']'    → [ ) ] ]
+        //   push '}'    → [ ) ] } ]
+        //   '}' pops }  → [ ) ] ]
+        //   ']' pops ]  → [ ) ]
+        //   ')' pops )  → [ ]  → empty → true
+        System.out.println("D04 PASS");
+    }
+}
 ```
 
-### 05-linked-list-tricks.py
 
-```python
-"""
-05 · LINKED LIST TRICKS — reverse, middle (slow/fast), cycle detect
+### `D05LinkedListTricks.java`
 
-PROBLEMS (three classics, one file):
-  a) reverse a linked list          -> O(n) time, O(1) space
-  b) find the middle node           -> O(n) time, O(1) space
-  c) detect a cycle (Floyd's)       -> O(n) time, O(1) space
+```java
+/*
+ * 05 · LINKED LIST TRICKS  —  reverse / middle / cycle   (the 3 super-tricks)
+ *
+ * TRICK 1 (dummy head): operate on dummy.next so removing the FIRST node
+ *   needs no special case.
+ * TRICK 2 (slow/fast): fast walks 2x. When fast lands, slow is at the MIDDLE
+ *   (or, with the right offset, the node n-from-the-end).
+ * TRICK 3 (reverse in place): save nxt BEFORE breaking cur.next — the most
+ *   common bug in DSA interviews.
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Reverse it recursively too?"  →  prev carries across as a param;
+ *      base case head.next==null returns head.
+ *   Q: "Detect the cycle's START node, not just existence?"  →  after they meet,
+ *      reset slow to head; advance BOTH one step; they meet at the cycle entry
+ *      (Floyd's proof: distance from head = distance into the cycle).
+ */
+public class D05LinkedListTricks {
 
-DRY RUN reverse of 1->2->3->None:
-    step  cur   prev   after flip
-    init  1     None   1 -> None
-    1     2     1      2 -> 1
-    2     3     2      3 -> 2
-    3     None  3      return prev = 3  (3 -> 2 -> 1)
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int v) { val = v; }
+        ListNode(int v, ListNode n) { val = v; next = n; }
+    }
 
-DRY RUN middle of 1->2->3->4->5:
-    fast moves 2, slow moves 1.  slow stops at 3 when fast hits None.
+    // TRICK 3: iterative reverse, O(1) space
+    public static ListNode reverseIterative(ListNode head) {
+        ListNode prev = null, cur = head;
+        while (cur != null) {
+            ListNode nxt = cur.next;      // SAVE before breaking
+            cur.next = prev;
+            prev = cur;
+            cur = nxt;
+        }
+        return prev;
+    }
 
-DRY RUN cycle detection 1->2->3->1:
-    fast (2x) and slow (1x) enter the loop; gap shrinks 1 per step -> meet.
-"""
+    // reverse, recursive flavor
+    public static ListNode reverseRecursive(ListNode head) {
+        if (head == null || head.next == null) return head;
+        ListNode rest = reverseRecursive(head.next);
+        head.next.next = head;            // make the following node point back at me
+        head.next = null;                 // sever the old forward link
+        return rest;
+    }
 
+    // TRICK 2: middle of the list (2nd middle when even length)
+    public static ListNode middleNode(ListNode head) {
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
 
-class Node:
-    def __init__(self, val, next=None):
-        self.val = val
-        self.next = next
+    // TRICK 2 variant: has cycle?
+    public static boolean hasCycle(ListNode head) {
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return true;
+        }
+        return false;
+    }
 
+    // cycle START node
+    public static ListNode cycleStart(ListNode head) {
+        ListNode slow = head, fast = head;
+        boolean cycle = false;
+        while (fast != null && fast.next != null) {
+            slow = slow.next; fast = fast.next.next;
+            if (slow == fast) { cycle = true; break; }
+        }
+        if (!cycle) return null;
+        slow = head;
+        while (slow != fast) { slow = slow.next; fast = fast.next; }
+        return slow;
+    }
 
-def to_list(head):
-    out = []
-    while head:
-        out.append(head.val)
-        head = head.next
-    return out
+    static ListNode of(int... vals) {
+        ListNode head = new ListNode(0), t = head;
+        for (int v : vals) { t.next = new ListNode(v); t = t.next; }
+        return head.next;
+    }
+    static int[] toArr(ListNode h) {
+        java.util.List<Integer> out = new java.util.ArrayList<>();
+        for (; h != null; h = h.next) out.add(h.val);
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+    static boolean eq(int[] a, int[] b) { return java.util.Arrays.equals(a, b); }
 
+    public static void main(String[] args) {
+        ListNode l = of(1, 2, 3, 4, 5);
+        assert eq(toArr(reverseIterative(l)), new int[]{5, 4, 3, 2, 1});
+        assert eq(toArr(reverseRecursive(of(1, 2, 3, 4, 5))), new int[]{5, 4, 3, 2, 1});
+        assert middleNode(of(1, 2, 3, 4, 5)).val == 3;
+        assert middleNode(of(1, 2, 3, 4)).val == 3;
+        assert !hasCycle(of(1, 2, 3));
+        ListNode cyc = of(3, 2, 0, -4);
+        ListNode tail = cyc;
+        while (tail.next != null) tail = tail.next;
+        tail.next = cyc.next;                         // cycle at index 1
+        assert hasCycle(cyc) && cycleStart(cyc).val == 2;
 
-def reverse(head):
-    prev, cur = None, head
-    while cur:
-        nxt = cur.next        # SAVE next before breaking the link
-        cur.next = prev
-        prev, cur = cur, nxt
-    return prev
-
-
-def middle(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow = slow.next
-        fast = fast.next.next
-    return slow.val
-
-
-def has_cycle(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow = slow.next
-        fast = fast.next.next
-        if slow is fast:
-            return True
-    return False
-
-
-def build(*vals):
-    head = cur = None
-    for v in vals:
-        if head is None:
-            head = cur = Node(v)
-        else:
-            cur.next = Node(v)
-            cur = cur.next
-    return head
-
-
-if __name__ == "__main__":
-    h = build(1, 2, 3)
-    assert to_list(reverse(h)) == [3, 2, 1]
-    h = build(1, 2, 3, 4, 5)
-    assert middle(h) == 3
-    h = build(1, 2, 3, 4)
-    assert middle(h) == 3          # even: second middle
-
-    cyc = Node(1); c2 = Node(2); c3 = Node(3)
-    cyc.next = c2; c2.next = c3; c3.next = cyc
-    assert has_cycle(cyc) is True
-    assert has_cycle(build(1, 2, 3)) is False
-    print("Linked-list tricks: all dry-run cases pass (all O(n) time, O(1) space).")
+        System.out.println("reverse([1,2,3,4,5]) -> [5,4,3,2,1]");
+        System.out.println("cycleStart value -> 2");
+        System.out.println("D05 PASS");
+    }
+}
 ```
 
-### 06-tree-traversals.py
 
-```python
-"""
-06 · TREE TRAVERSALS — pre / in / post (rec+iter) + level order BFS
+### `D06TreeTraversals.java`
 
-Tree:           1
-              /   \\
-             2     3
-            / \\     \\
-           4   5     6
+```java
+/*
+ * 06 · TREE TRAVERSALS  —  inorder / preorder / postorder / level-order
+ *
+ * PROBLEM:  binary tree, print nodes in each order.
+ *   Inorder on a BST  →  SORTED order. (The favourite interview follow-up.)
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "What's the time & space for each?"  →  O(n) time for all; recursion
+ *      uses O(h) call-stack space (h = height, worst O(n) for a skew tree);
+ *      BFS level-order uses O(w) for the queue (w = max width, worst O(n)).
+ *   Q: "Iterative inorder?"  →  explicit stack: push left; pop, visit, go right.
+ *   Q: "Why is inorder on a BST sorted?"  →  left < root < right by definition,
+ *      so recursively visited = sorted walk.
+ *
+ * COMPLEXITY:  O(n) time each;  space O(h) for DFS, O(w) for BFS.
+ */
+import java.util.*;
 
-Orders:
-  PREORDER  (node,left,right):   1 2 4 5 3 6
-  INORDER   (left,node,right):   4 2 5 1 3 6
-  POSTORDER (left,right,node):   4 5 2 6 3 1
-  LEVEL-ORDER (BFS):             1 2 3 4 5 6
+public class D06TreeTraversals {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int v) { val = v; }
+    }
 
-COMPLEXITY: every traversal visits each node once  =>  O(n) time.
-            recursion builds O(h) stack; level order uses O(w) queue width.
+    public static List<Integer> inorder(TreeNode r) {
+        List<Integer> out = new ArrayList<>();
+        in(r, out);
+        return out;
+    }
+    private static void in(TreeNode r, List<Integer> out) {
+        if (r == null) return;
+        in(r.left, out); out.add(r.val); in(r.right, out);
+    }
 
-DRY RUN (inorder iterative) on the tree above:
-    prep: st=[], cur=root(1)
-    go-left:      push 1 -> st=[1], cur=2 ; push 2 -> st=[1,2], cur=4 ; push 4 -> st=[1,2,4], cur=None
-    pop 4  -> visit 4, cur=4.right=None
-    pop 2  -> visit 2, cur=2.right=5 ; push 5 -> st=[1,5], cur=None
-    pop 5  -> visit 5, cur=None
-    pop 1  -> visit 1, cur=1.right=3 ; push 3 -> st=[3], cur=None
-    pop 3  -> visit 3, cur=3.right=6 ; push 6 -> st=[6], cur=None
-    pop 6  -> visit 6, cur=None ; st empty & cur None -> stop
-    visited order: 4,2,5,1,3,6   (equals INORDER)
-"""
+    public static List<Integer> preorder(TreeNode r) {
+        List<Integer> out = new ArrayList<>();
+        pre(r, out);
+        return out;
+    }
+    private static void pre(TreeNode r, List<Integer> out) {
+        if (r == null) return;
+        out.add(r.val); pre(r.left, out); pre(r.right, out);
+    }
 
-from collections import deque
+    public static List<Integer> postorder(TreeNode r) {
+        List<Integer> out = new ArrayList<>();
+        post(r, out);
+        return out;
+    }
+    private static void post(TreeNode r, List<Integer> out) {
+        if (r == null) return;
+        post(r.left, out); post(r.right, out); out.add(r.val);
+    }
 
+    // BFS level order
+    public static List<List<Integer>> levelOrder(TreeNode r) {
+        List<List<Integer>> out = new ArrayList<>();
+        if (r == null) return out;
+        Deque<TreeNode> q = new ArrayDeque<>();
+        q.add(r);
+        while (!q.isEmpty()) {
+            int n = q.size();
+            List<Integer> level = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                TreeNode t = q.poll();
+                level.add(t.val);
+                if (t.left != null) q.add(t.left);
+                if (t.right != null) q.add(t.right);
+            }
+            out.add(level);
+        }
+        return out;
+    }
 
-class Node:
-    def __init__(self, val, left=None, right=None):
-        self.val = val
-        self.left = left
-        self.right = right
+    // iterative inorder with explicit stack
+    public static List<Integer> inorderIterative(TreeNode r) {
+        List<Integer> out = new ArrayList<>();
+        Deque<TreeNode> st = new ArrayDeque<>();
+        TreeNode cur = r;
+        while (cur != null || !st.isEmpty()) {
+            while (cur != null) { st.push(cur); cur = cur.left; }
+            cur = st.pop();
+            out.add(cur.val);
+            cur = cur.right;
+        }
+        return out;
+    }
 
+    static TreeNode tree() {
+        //    1
+        //   / \
+        //  2   3
+        // / \   \
+        //4   5   6
+        TreeNode r = new TreeNode(1);
+        r.left = new TreeNode(2); r.right = new TreeNode(3);
+        r.left.left = new TreeNode(4); r.left.right = new TreeNode(5);
+        r.right.right = new TreeNode(6);
+        return r;
+    }
 
-def pre_rec(n):
-    return [] if n is None else [n.val] + pre_rec(n.left) + pre_rec(n.right)
-
-
-def in_rec(n):
-    return [] if n is None else in_rec(n.left) + [n.val] + in_rec(n.right)
-
-
-def post_rec(n):
-    return [] if n is None else post_rec(n.left) + post_rec(n.right) + [n.val]
-
-
-def in_iter(root):
-    res, st, cur = [], [], root
-    while st or cur:
-        while cur:                    # go as far left as possible
-            st.append(cur)
-            cur = cur.left
-        cur = st.pop()
-        res.append(cur.val)
-        cur = cur.right
-    return res
-
-
-def level_order(root):
-    if root is None:
-        return []
-    res, q = [], deque([root])
-    while q:
-        level = []
-        for _ in range(len(q)):       # one round = one level
-            node = q.popleft()
-            level.append(node.val)
-            if node.left:
-                q.append(node.left)
-            if node.right:
-                q.append(node.right)
-        res.append(level)
-    return res
-
-
-if __name__ == "__main__":
-    t = Node(1, Node(2, Node(4), Node(5)), Node(3, None, Node(6)))
-    assert pre_rec(t) == [1, 2, 4, 5, 3, 6]
-    assert in_rec(t) == [4, 2, 5, 1, 3, 6]
-    assert post_rec(t) == [4, 5, 2, 6, 3, 1]
-    assert in_iter(t) == in_rec(t)    # iterative matches recursive
-    assert level_order(t) == [[1], [2, 3], [4, 5, 6]]
-    assert level_order(None) == []
-    print("Tree traversals: all dry-run cases pass. Each O(n) time.")
+    public static void main(String[] args) {
+        TreeNode r = tree();
+        System.out.println("inorder   " + inorder(r));
+        System.out.println("preorder  " + preorder(r));
+        System.out.println("postorder " + postorder(r));
+        System.out.println("level     " + levelOrder(r));
+        assert inorder(r).equals(Arrays.asList(4, 2, 5, 1, 3, 6));
+        assert preorder(r).equals(Arrays.asList(1, 2, 4, 5, 3, 6));
+        assert postorder(r).equals(Arrays.asList(4, 5, 2, 6, 3, 1));
+        assert inorderIterative(r).equals(Arrays.asList(4, 2, 5, 1, 3, 6));
+        // BST check: build a BST, inorder must be sorted
+        TreeNode b = new TreeNode(5);
+        b.left = new TreeNode(3); b.right = new TreeNode(8);
+        b.left.right = new TreeNode(4);
+        List<Integer> io = inorder(b);
+        for (int i = 1; i < io.size(); i++) assert io.get(i - 1) <= io.get(i);
+        System.out.println("BST inorder sorted ✓");
+        System.out.println("D06 PASS");
+    }
+}
 ```
 
-### 07-binary-search.py
 
-```python
-"""
-07 · BINARY SEARCH — vanilla, first/last bound, rotated array
+### `D07BinarySearch.java`
 
-DRY RUN vanilla on [1,3,5,7,9], target 7:
-    lo  hi  mid   arr[mid]
-    0   4   2     5  (5<7 -> lo=3)
-    3   4   3     7  (== -> return 3)
-    2 iterations ~ log2(5) -> O(log n)
+```java
+/*
+ * 07 · BINARY SEARCH  —  the 4 shapes + search on the answer
+ *
+ * PROBLEM:  classic sorted search, plus the interview super-powers:
+ *   lower bound (first index where predicate is true),
+ *   upper bound (last index where predicate is true),
+ *   binary search on the ANSWER (min capacity/week such that ...).
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why can binary search apply on a NON-sorted array like 'min days
+ *      needed given capacity'?"  →  monotonicity: if capacity c works, then
+ *      c+1 also works → the predicate is a monotone staircase → binary search.
+ *   Q: "What's the invariant for the lower-bound loop?"  →
+ *      lo is always 'not good', hi is always 'good'; loop until lo+1 == hi.
+ *   Q: "Off-by-one how do you keep it correct?"  →
+ *      int mid = lo + (hi - lo) / 2  (NOT (lo+hi)/2 → overflow);
+ *      the terminal check is lo+1 < hi.
+ *
+ * COMPLEXITY:  O(log n) per search.  O(1) space.
+ */
+public class D07BinarySearch {
 
-DRY RUN rotated search on [4,5,6,7,0,1,2], target 0:
-    lo  hi  mid     arr[mid]   which half sorted?
-    0   6   3       7          left [4..7] sorted, target 0 not in it -> lo=4
-    4   6   5       1          left [0..1] sorted? arr[4]=0<=1 yes; 0 in [0..1] -> hi=5
-    4   5   4       0          == -> return 4
-    3 iterations.
-"""
+    // shape 1: exact value — return index or -1
+    public static int exact(int[] a, int target) {
+        int lo = 0, hi = a.length - 1;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (a[mid] == target) return mid;
+            else if (a[mid] < target) lo = mid + 1;
+            else hi = mid - 1;
+        }
+        return -1;
+    }
 
+    // shape 2: lower bound — first index where pred(mid) is true
+    // pred must be a monotone false...true staircase
+    public static int lowerBound(int n, java.util.function.Predicate<Integer> pred) {
+        int lo = 0, hi = n;                    // hi = n is EXCLUSIVE "true zone"
+        while (lo + 1 < hi) {
+            int mid = lo + (hi - lo) / 2;      // pre-computed boolean[j] = pred
+            if (pred.test(mid)) hi = mid;
+            else lo = mid;
+        }
+        return hi;                              // first index that tested true
+    }
 
-def binary_search(nums, target):
-    lo, hi = 0, len(nums) - 1
-    while lo <= hi:
-        mid = lo + (hi - lo) // 2          # avoid overflow
-        if nums[mid] == target:
-            return mid
-        elif nums[mid] < target:
-            lo = mid + 1
-        else:
-            hi = mid - 1
-    return -1
+    // shape 4: binary search on the answer
+    // min capacity such that items can ship within `days`
+    public static int shipWithinDays(int[] weights, int days) {
+        int lo = 0;                             // sum of remaining = weights[0]
+        int hi = 0;
+        for (int w : weights) { hi += w; lo = Math.max(lo, w); }
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            int d = 1, sum = 0;
+            for (int w : weights) {
+                if (sum + w > mid) { d++; sum = 0; }
+                sum += w;
+            }
+            if (d <= days) hi = mid;
+            else lo = mid + 1;
+        }
+        return lo;
+    }
 
+    // shape 4b: min speed to eat all bananas within h hours
+    public static int minEatingSpeed(int[] piles, int h) {
+        int lo = 1, hi = 0;
+        for (int p : piles) hi = Math.max(hi, p);
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            long hrs = 0;
+            for (int p : piles) hrs += (p + mid - 1) / mid;   // ceil division
+            if (hrs <= h) hi = mid;
+            else lo = mid + 1;
+        }
+        return lo;
+    }
 
-def first_occurrence(nums, target):
-    lo, hi = 0, len(nums)
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if nums[mid] < target:
-            lo = mid + 1
-        else:
-            hi = mid                         # keep mid if it could be the first
-    return lo if lo < len(nums) and nums[lo] == target else -1
+    public static void main(String[] args) {
+        int[] a = {1, 3, 5, 7, 9};
+        assert exact(a, 7) == 3;
+        assert exact(a, 4) == -1;
+        assert exact(new int[]{1}, 1) == 0;
 
+        // lower bound: first index >= 5 in [0..9]
+        int lb = lowerBound(10, i -> i >= 5);
+        assert lb == 5;
 
-def last_occurrence(nums, target):
-    lo, hi = 0, len(nums)
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if nums[mid] <= target:
-            lo = mid + 1
-        else:
-            hi = mid
-    return lo - 1 if lo - 1 >= 0 and nums[lo - 1] == target else -1
+        assert shipWithinDays(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 5) == 15;
+        assert shipWithinDays(new int[]{3, 2, 2, 4, 1, 4}, 3) == 6;
+        assert minEatingSpeed(new int[]{3, 6, 7, 11}, 8) == 4;
+        assert minEatingSpeed(new int[]{30, 11, 23, 4, 20}, 5) == 30;
 
+        System.out.println("exact([1,3,5,7,9], 7) = 3");
+        System.out.println("lowerBound(first >=5) = " + lb);
+        System.out.println("shipWithinDays(...)   = 15");
+        System.out.println("minEatingSpeed(...)   = 4");
 
-def search_rotated(nums, target):
-    lo, hi = 0, len(nums) - 1
-    while lo <= hi:
-        mid = (lo + hi) // 2
-        if nums[mid] == target:
-            return mid
-        if nums[lo] <= nums[mid]:                 # left half sorted
-            if nums[lo] <= target < nums[mid]:
-                hi = mid - 1
-            else:
-                lo = mid + 1
-        else:                                     # right half sorted
-            if nums[mid] < target <= nums[hi]:
-                lo = mid + 1
-            else:
-                hi = mid - 1
-    return -1
-
-
-if __name__ == "__main__":
-    assert binary_search([1, 3, 5, 7, 9], 7) == 3
-    assert binary_search([1, 3, 5, 7, 9], 2) == -1
-    assert binary_search([], 5) == -1
-    assert first_occurrence([1, 2, 2, 2, 3], 2) == 1
-    assert last_occurrence([1, 2, 2, 2, 3], 2) == 3
-    assert search_rotated([4, 5, 6, 7, 0, 1, 2], 0) == 4
-    assert search_rotated([4, 5, 6, 7, 0, 1, 2], 3) == -1
-    print("Binary search family: all dry-run cases pass. O(log n) time, O(1) space.")
+        // classic binary-search dry-run for target=7 on [1,3,5,7,9] (len 5):
+        //   lo=0 hi=4 mid=2 a[mid]=5 <7 → lo=3
+        //   lo=3 hi=4 mid=3 a[mid]=7 ==7 → return 3
+        System.out.println("D07 PASS");
+    }
+}
 ```
 
-### 08-backtracking.py
 
-```python
-"""
-08 · BACKTRACKING — subsets, permutations, N-Queens (decision tree + undo)
+### `D08Backtracking.java`
 
-KEY IDEA: draw the decision tree BEFORE coding.  base case -> record copy.
-          ALWAYS undo after recursion so the shared path stays clean.
+```java
+/*
+ * 08 · BACKTRACKING  —  subsets / permutations / N-Queens
+ *
+ * THE UNIVERSAL SKELETON:
+ *   void backtrack(path, choices) {
+ *       if (isDone(path)) { add a copy; return; }
+ *       for (choice : choices) {
+ *           if (invalid(choice)) continue;      // pruning (safety pruning)
+ *           makeChoice(choice);                 // push onto path
+ *           backtrack(...);                     // recurse
+ *           undoChoice(choice);                 // POP — the backtrack
+ *       }
+ *   }
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "What's the time complexity of subsets / permutations / N-Queens?"
+ *      →  subsets: O(n · 2^n) (2^n paths, each copied O(n));
+ *         permutations: O(n · n!);
+ *         N-Queens: O(n!) with pruning (each row tries n, then n-1, ...).
+ *   Q: "Why do you remove the element after the recursive call?"  →
+ *      the call shares ONE mutable path list; undoing leaves it clean for the
+ *      next sibling branch. That remove() IS the 'backtrack'.
+ *   Q: "Duplicates in input?"  →  sort first, then skip used[i] || (i>0 &&
+ *      nums[i]==nums[i-1] && !used[i-1]) → prevents duplicate permutations.
+ */
+import java.util.*;
 
-SUBSETS of [1,2,3]:                        PERMUTATIONS of [1,2,3]:
-                []                               (path of len 3, no repeats)
-             /   |   \\
-          [1]  [2]  [3]                     at each slot try every unused number
-         /  \\    |                            -> n! leaves
-     [1,2][1,3][2,3]
-     /
-  [1,2,3]
-    2^n = 8 leaves
+public class D08Backtracking {
 
-DRY RUN subsets([1,2,3]) step-by-step (decision tree, depth-first):
-    dfs(0, [])      -> record []
-    j=0 -> path=[1] -> dfs(1,[1])    -> record [1]
-                       j=1 -> path=[1,2] -> dfs(2,[1,2]) -> record [1,2]
-                              j=2 -> path=[1,2,3] -> dfs(3,..) -> record [1,2,3]
-                              undo -> [1,2]
-                       undo -> [1]
-                       j=2 -> path=[1,3] -> record [1,3]; undo -> [1]
-                       undo -> []
-    j=1 -> path=[2] -> record [2]; j=2 -> [2,3] -> record; undo
-    j=2 -> path=[3] -> record [3]
-    result: [[],[1],[1,2],[1,2,3],[1,3],[2],[2,3],[3]]   (8 = 2^3)  CORRECT
+    // SUBSETS — order doesn't matter, each element in/out
+    public static List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> out = new ArrayList<>();
+        sub(nums, 0, new ArrayList<>(), out);
+        return out;
+    }
+    private static void sub(int[] nums, int i, List<Integer> path, List<List<Integer>> out) {
+        out.add(new ArrayList<>(path));
+        for (int j = i; j < nums.length; j++) {
+            path.add(nums[j]);
+            sub(nums, j + 1, path, out);
+            path.remove(path.size() - 1);
+        }
+    }
 
-DRY RUN nQueens(4) — 4 rows, valid columns only, O(1) diag checks:
-    row0: c=0  (cols{0}, d1{0}, d2{0})
-    row1: c=0 bad(col), c=1 bad(d1:0), c=2 ok          -> place Q at (1,2)
-    row2: all columns clash (2,3 via cols/diags) -> backtrack, undo (1,2)
-    row1: c=3 ok                                       -> place Q at (1,3)
-    row2: c=1 ok                                       -> (2,1)
-    row3: all clash -> backtrack ... eventually row0 c=1 succeeds too
-    2 valid boards produced.                           CORRECT
-"""
+    // PERMUTATIONS — order matters, all arrangements
+    public static List<List<Integer>> permutations(int[] nums) {
+        List<List<Integer>> out = new ArrayList<>();
+        boolean[] used = new boolean[nums.length];
+        perm(nums, used, new ArrayList<>(), out);
+        return out;
+    }
+    private static void perm(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> out) {
+        if (path.size() == nums.length) { out.add(new ArrayList<>(path)); return; }
+        for (int i = 0; i < nums.length; i++) {
+            if (used[i]) continue;
+            used[i] = true;
+            path.add(nums[i]);
+            perm(nums, used, path, out);
+            used[i] = false;
+            path.remove(path.size() - 1);        // the 'backtrack'
+        }
+    }
 
+    // N-QUEENS — safe Queen placement on every row (n = 4 → 2 solutions)
+    public static List<List<String>> solveNQueens(int n) {
+        List<List<String>> out = new ArrayList<>();
+        int[] cols = new int[n];
+        queens(0, n, cols, new boolean[n], new boolean[2 * n], new boolean[2 * n], out);
+        return out;
+    }
+    private static void queens(int row, int n, int[] cols,
+                               boolean[] col, boolean[] diag1, boolean[] diag2,
+                               List<List<String>> out) {
+        if (row == n) {
+            List<String> board = new ArrayList<>();
+            for (int r = 0; r < n; r++) {
+                char[] line = new char[n];
+                java.util.Arrays.fill(line, '.');
+                line[cols[r]] = 'Q';
+                board.add(new String(line));
+            }
+            out.add(board);
+            return;
+        }
+        for (int c = 0; c < n; c++) {
+            int d1 = row - c + n;                  // ↘ diagonal key
+            int d2 = row + c;                      // ↙ diagonal key
+            if (col[c] || diag1[d1] || diag2[d2]) continue;   // pruning
+            col[c] = diag1[d1] = diag2[d2] = true;
+            cols[row] = c;
+            queens(row + 1, n, cols, col, diag1, diag2, out);
+            col[c] = diag1[d1] = diag2[d2] = false;
+        }
+    }
 
-def subsets(nums):
-    res = []
+    public static void main(String[] args) {
+        List<List<Integer>> ss = subsets(new int[]{1, 2, 3});
+        System.out.println("subsets([1,2,3]) count = " + ss.size());
+        assert ss.size() == 8;                     // 2^3
 
-    def dfs(i, path):
-        res.append(path[:])                  # every path is a subset (COPY!)
-        for j in range(i, len(nums)):
-            path.append(nums[j])
-            dfs(j + 1, path)                 # only elements AFTER j -> no repeats
-            path.pop()
+        List<List<Integer>> pp = permutations(new int[]{1, 2, 3});
+        System.out.println("permutations count = " + pp.size());
+        assert pp.size() == 6;                     // 3!
 
-    dfs(0, [])
-    return res
+        List<List<String>> ns = solveNQueens(4);
+        System.out.println("N-Queens(4) solutions = " + ns.size());
+        assert ns.size() == 2;
+        for (List<String> board : ns) {
+            for (String line : board) System.out.println("  " + line);
+            System.out.println("  ---");
+        }
 
-
-def permutations(nums):
-    res = []
-
-    def dfs(path, used):
-        if len(path) == len(nums):
-            res.append(path[:])
-            return
-        for i, x in enumerate(nums):
-            if used[i]:
-                continue
-            used[i] = True
-            path.append(x)
-            dfs(path, used)
-            path.pop()
-            used[i] = False
-
-    dfs([], [False] * len(nums))
-    return res
-
-
-def solve_n_queens(n):
-    res = []
-    cols, d1, d2 = set(), set(), set()       # column, diag (row-col), anti-diag (row+col)
-    board = [["."] * n for _ in range(n)]
-
-    def dfs(row):
-        if row == n:
-            res.append(["".join(r) for r in board])
-            return
-        for c in range(n):
-            if c in cols or (row - c) in d1 or (row + c) in d2:
-                continue
-            cols.add(c); d1.add(row - c); d2.add(row + c)
-            board[row][c] = "Q"
-            dfs(row + 1)
-            board[row][c] = "."
-            cols.discard(c); d1.discard(row - c); d2.discard(row + c)
-
-    dfs(0)
-    return res
-
-
-if __name__ == "__main__":
-    assert subsets([1, 2, 3]) == [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]
-    assert len(subsets([1, 2, 3, 4])) == 16
-    assert len(permutations([1, 2, 3])) == 6
-    assert len(permutations([1, 2, 3, 4])) == 24
-    assert len(solve_n_queens(4)) == 2
-    assert len(solve_n_queens(8)) == 92
-    print("Backtracking: all dry-run cases pass. Exponential worst case; undo = correct.")
+        // subsets dry-run for [1,2,3] (this pattern is worth memorizing):
+        //   i=0 [] → add []
+        //   → push 1 → [1] add
+        //     → push 2 → [1,2] add
+        //       → push 3 → [1,2,3] add
+        //       pop 3
+        //     pop 2 → push 3 → [1,3] add
+        //     pop 3
+        System.out.println("D08 PASS");
+    }
+}
 ```
 
-### 09-dp-classics.py
 
-```python
-"""
-09 · DP CLASSICS — climbing stairs, coin change, longest increasing subsequence
+### `D09DpClassics.java`
 
-The 4-step machine (see _ALGORITHMS/06):
-  1. define dp[i]  2. recurrence  3. base  4. fill order.
+```java
+/*
+ * 09 · DP CLASSICS  —  stairs / knapsack / LCS / coin change / edit distance
+ *
+ * THE 4-STEP DP MACHINE (memorize — it works on everything):
+ *   1. DEFINE the state (what does dp[i] mean? dp[i][j] mean?)
+ *   2. WRITE the recurrence (how does dp[i] depend on earlier states?)
+ *   3. FIND base cases (the smallest states you fill by hand)
+ *   4. ORDER the fills (tabulation bottom-up, or memoization top-down)
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "How do you KNOW this is DP?"  → overlapping subproblems +
+ *      optimal substructure ("min/max/count ways" + 'choose/not choose').
+ *   Q: "Memoize vs tabulate?"  → memo: easier to write from recursion, only
+ *      visits reachable states; tabulate: no stack, can compress to 1D/2 vars.
+ *   Q: "Can you bring the space down?"  → keep only the previous ROW (or two vars).
+ */
+public class D09DpClassics {
 
-CLIMBING STAIRS:  dp[i] = dp[i-1] + dp[i-2]  (1-step + 2-step)
-  n=4: 1,1,2,3,5 -> 5 ways.   O(n) time, O(1) space (only 2 vars needed).
+    // climb stairs: ways to reach step n using 1 or 2 steps
+    // dp[i] = dp[i-1] + dp[i-2] ;  dp[1]=1 dp[2]=2
+    public static int climbStairs(int n) {
+        if (n <= 2) return n;
+        int a = 1, b = 2;                     // O(1) space rolling
+        for (int i = 3; i <= n; i++) { int c = a + b; a = b; b = c; }
+        return b;
+    }
 
-COIN CHANGE [1,2,5] amount 11:
-  dp[0]=0
-  dp[1]=1  dp[2]=1  dp[3]=2  dp[4]=2  dp[5]=1
-  ...
-  dp[11] = min(dp[10]+1, dp[9]+1, dp[6]+1) = min(3,4,3) = 3  (5+5+1)
-  O(amount * #coins), O(amount) space.
+    // 0/1 knapsack: max value with capacity W
+    public static int knapsack(int W, int[] wt, int[] val) {
+        int n = wt.length;
+        int[] dp = new int[W + 1];
+        for (int i = 0; i < n; i++)
+            for (int w = W; w >= wt[i]; w--)        // backward: each item once
+                dp[w] = Math.max(dp[w], dp[w - wt[i]] + val[i]);
+        return dp[W];
+    }
 
-LIS [10,9,2,5,3,7,101,18]:
-  dp[i] = 1 + max(dp[j]) for j<i with nums[j] < nums[i]
-  dp => [1,1,1,2,2,3,4,4] -> answer 4  ([2,5,7,101] or [2,3,7,18])
-  O(n^2) naive; patience-sorting (below) achieves O(n log n).
+    // longest common subsequence
+    public static int lcs(String a, String b) {
+        int[][] dp = new int[a.length() + 1][b.length() + 1];
+        for (int i = 1; i <= a.length(); i++)
+            for (int j = 1; j <= b.length(); j++)
+                if (a.charAt(i - 1) == b.charAt(j - 1))
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                else
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        return dp[a.length()][b.length()];
+    }
 
-DRY RUN climb_stairs(4) (a,b run as prev two values):
-    init a=1,b=1 (dp0,dp1)
-    iter2: a,b = b, a+b = 1,2
-    iter3: a,b = 2,3
-    iter4: a,b = 3,5   -> return b = 5   (1+1+1+1,1+1+2,1+2+1,2+1+1,2+2)  CORRECT
+    // coin change: min coins to make amount (unbounded knapsack)
+    public static int coinChange(int[] coins, int amount) {
+        int INF = amount + 1;
+        int[] dp = new int[amount + 1];
+        java.util.Arrays.fill(dp, INF);
+        dp[0] = 0;
+        for (int a = 1; a <= amount; a++)
+            for (int c : coins)
+                if (c <= a)
+                    dp[a] = Math.min(dp[a], dp[a - c] + 1);
+        return dp[amount] > amount ? -1 : dp[amount];
+    }
 
-DRY RUN coin_change([1,2,5], 11) (dp = min coins per amount):
-    dp[0]=0
-    a=1 -> min(inf, dp0+1)=1 ; a=2 -> min(inf, dp1+1, dp0+1)=1
-    a=3 -> dp2+1=2, dp1+1=2 -> 2 ; a=4 -> 2 ; a=5 -> 1
-    a=6 -> dp5+1=2, dp4+1=3, dp1+1=2 -> 2
-    a=7 -> 2 (5+2) ; a=8 -> 3-> dp3+1=3, dp6+1=3 -> 3... wait dp[6]=2 so 3? no:
-    a=11 -> dp10+1, dp9+1, dp6+1. dp10=2 (5+5), dp9=3 (5+2+2), dp6=2 (5+1)
-         -> min(3,4,3) = 3   (5+5+1)                                       CORRECT
+    // edit distance: min insert/delete/replace
+    public static int editDistance(String a, String b) {
+        int n = a.length(), m = b.length();
+        int[][] dp = new int[n + 1][m + 1];
+        for (int i = 0; i <= n; i++) dp[i][0] = i;
+        for (int j = 0; j <= m; j++) dp[0][j] = j;
+        for (int i = 1; i <= n; i++)
+            for (int j = 1; j <= m; j++)
+                if (a.charAt(i - 1) == b.charAt(j - 1))
+                    dp[i][j] = dp[i - 1][j - 1];
+                else
+                    dp[i][j] = 1 + Math.min(dp[i - 1][j],
+                                    Math.min(dp[i][j - 1], dp[i - 1][j - 1]));
+        return dp[n][m];
+    }
 
-DRY RUN lis_nlogn [10,9,2,5,3,7,101,18] (patience tails array):
-    x=10 -> tails=[10]
-    x=9  -> bisect_left([10],9)=0 -> tails=[9]
-    x=2  -> tails=[2]
-    x=5  -> bisect_left([2],5)=1 -> tails=[2,5]
-    x=3  -> bisect_left([2,5],3)=1 -> tails=[2,3]
-    x=7  -> tails=[2,3,7]
-    x=101-> tails=[2,3,7,101]
-    x=18 -> bisect_left(...,18)=3 -> tails=[2,3,7,18]
-    len = 4                                                               CORRECT
-"""
+    public static void main(String[] args) {
+        assert climbStairs(3) == 3;
+        assert climbStairs(4) == 5;
+        assert knapsack(7, new int[]{1, 3, 4, 5}, new int[]{1, 4, 5, 7}) == 9;
+        assert lcs("abcde", "ace") == 3;
+        assert lcs("abc", "abc") == 3;
+        assert coinChange(new int[]{1, 2, 5}, 11) == 3;       // 5+5+1
+        assert coinChange(new int[]{2}, 3) == -1;
+        assert editDistance("horse", "ros") == 3;
+        assert editDistance("intention", "execution") == 5;
 
-import bisect
+        System.out.println("climbStairs(4)    = " + climbStairs(4));
+        System.out.println("knapsack          = " + knapsack(7, new int[]{1,3,4,5}, new int[]{1,4,5,7}));
+        System.out.println("lcs(\"abcde\",\"ace\") = " + lcs("abcde", "ace"));
+        System.out.println("coinChange(11)    = " + coinChange(new int[]{1,2,5}, 11));
+        System.out.println("editDistance      = " + editDistance("horse", "ros"));
 
-
-def climb_stairs(n):
-    a = b = 1
-    for _ in range(2, n + 1):
-        a, b = b, a + b
-    return b
-
-
-def coin_change(coins, amount):
-    INF = float("inf")
-    dp = [INF] * (amount + 1)
-    dp[0] = 0
-    for a in range(1, amount + 1):
-        for c in coins:
-            if a >= c:
-                dp[a] = min(dp[a], dp[a - c] + 1)
-    return dp[amount] if dp[amount] != INF else -1
-
-
-def lis_n2(nums):
-    if not nums:
-        return 0
-    dp = [1] * len(nums)
-    for i in range(len(nums)):
-        for j in range(i):
-            if nums[j] < nums[i]:
-                dp[i] = max(dp[i], dp[j] + 1)
-    return max(dp)
-
-
-def lis_nlogn(nums):
-    tails = []
-    for x in nums:
-        i = bisect.bisect_left(tails, x)
-        if i == len(tails):
-            tails.append(x)
-        else:
-            tails[i] = x
-    return len(tails)
-
-
-if __name__ == "__main__":
-    assert climb_stairs(1) == 1
-    assert climb_stairs(2) == 2
-    assert climb_stairs(4) == 5
-    assert coin_change([1, 2, 5], 11) == 3
-    assert coin_change([2], 3) == -1
-    assert coin_change([1], 0) == 0
-    assert lis_n2([10, 9, 2, 5, 3, 7, 101, 18]) == 4
-    assert lis_nlogn([10, 9, 2, 5, 3, 7, 101, 18]) == 4
-    assert lis_nlogn([0, 8, 4, 12, 2]) == 3
-    print("DP classics: all dry-run cases pass.")
+        // climb-stairs dry-run (n=5):
+        //   dp[1]=1 dp[2]=2
+        //   i=3 → 3      i=4 → 5      i=5 → 8
+        System.out.println("D09 PASS");
+    }
+}
 ```
 
-### 10-graph-algorithms.py
 
-```python
-"""
-10 · GRAPH ALGORITHMS — BFS/DFS, topological sort (Kahn), Dijkstra, Union-Find
+### `D10GraphAlgorithms.java`
 
-All are O(V+E) except Dijkstra O(E log V) with a heap, and union-find ~O(alpha).
+```java
+/*
+ * 10 · GRAPH ALGORITHMS  —  BFS / DFS / Dijkstra / topological sort / Union-Find
+ *
+ * THE FOUR WORKHORSES (memorize WHEN):
+ *   BFS        → shortest path in UNWEIGHTED graph (queue, level counting)
+ *   DFS        → reachability / connected components / cycles (stack or recursion)
+ *   Topo sort  → ordering DEPENDENCIES (Kahn's: BFS on in-degree 0 nodes)
+ *   Dijkstra   → shortest path WEIGHTED (min-heap of (dist, node))
+ *   Union-Find → connectivity / dynamic edges (with path compression + rank)
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "BFS or DFS for shortest path?"  →  BFS explores level by level, so the
+ *      first time you reach a node it is via a MINIMUM number of edges.
+ *   Q: "Why does Dijkstra need a priority queue?"  →  greedy: always settle the
+ *      closest unsettled node; without the heap, extracting the min is O(V).
+ *   Q: "Why is BFS O(V+E) even with nested loops?"  →  every vertex enqueued
+ *      once and every edge examined once → each edge is O(1) amortized.
+ */
+import java.util.*;
 
-BFS shortest path in UNWEIGHTED graph is shortest because nodes are discovered in
-non-decreasing distance order (level order).  State that invariant in interviews.
+public class D10GraphAlgorithms {
 
-DIJKSTRA greedy proof: when (d,u) is popped it is the smallest key in the heap;
-because all weights are non-negative, any alternative route to u costs >= d.
+    // ---- BFS: shortest path in an unweighted graph (grid of chars: 0 open, 1 blocked)
+    public static int bfsShortest(int[][] grid, int[] src, int[] dst) {
+        int R = grid.length, C = grid[0].length;
+        int[][] dirs = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+        Deque<int[]> q = new ArrayDeque<>();
+        q.add(src);
+        grid[src[0]][src[1]] = 1;                       // mark visited
+        int steps = 0;
+        while (!q.isEmpty()) {
+            int n = q.size();
+            for (int i = 0; i < n; i++) {
+                int[] p = q.poll();
+                if (p[0] == dst[0] && p[1] == dst[1]) return steps;
+                for (int[] d : dirs) {
+                    int nr = p[0] + d[0], nc = p[1] + d[1];
+                    if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] == 0) {
+                        grid[nr][nc] = 1;
+                        q.add(new int[]{nr, nc});
+                    }
+                }
+            }
+            steps++;
+        }
+        return -1;
+    }
 
-DRY RUN bfs_shortest graph {0:[1,2],1:[3],2:[3],3:[]} start 0 target 3:
-    q=[(0,0)]  pop (0,0): neighbor 1 (d1), 2 (d1) -> q=[(1,1),(2,1)]
-    pop (1,1): neighbor 3 -> q dist 2 -> q=[(2,1),(3,2)]
-    pop (2,1): neighbor 3 already seen -> skip
-    pop (3,2): == target -> return 2                                CORRECT
+    // ---- Union-Find with path compression + union by rank
+    static class UnionFind {
+        int[] parent, rank;
+        UnionFind(int n) {
+            parent = new int[n]; rank = new int[n];
+            for (int i = 0; i < n; i++) parent[i] = i;
+        }
+        int find(int x) {
+            if (parent[x] != x) parent[x] = find(parent[x]);   // path compression
+            return parent[x];
+        }
+        void union(int a, int b) {
+            int ra = find(a), rb = find(b);
+            if (ra == rb) return;
+            if (rank[ra] < rank[rb]) parent[ra] = rb;
+            else if (rank[ra] > rank[rb]) parent[rb] = ra;
+            else { parent[rb] = ra; rank[ra]++; }              // union by rank
+        }
+        boolean connected(int a, int b) { return find(a) == find(b); }
+    }
 
-DRY RUN topo_sort(4, edges[(0,1),(0,2),(1,3),(2,3)]):
-    indeg=[0,1,1,2] ; q=[0]
-    pop 0: order=[0] ; indeg(1)->0 indeg(2)->0 -> q=[1,2]
-    pop 1: order=[0,1] ; indeg(3)->1
-    pop 2: order=[0,1,2] ; indeg(3)->0 -> q=[3]
-    pop 3: order=[0,1,2,3] ; len==4 -> valid order                 CORRECT
+    // ---- Topological sort (Kahn's algorithm, BFS on in-degree)
+    public static List<Integer> topoSort(int n, List<List<Integer>> adj) {
+        int[] indegree = new int[n];
+        for (List<Integer> edges : adj)
+            for (int v : edges) indegree[v]++;
+        Deque<Integer> q = new ArrayDeque<>();
+        for (int i = 0; i < n; i++) if (indegree[i] == 0) q.add(i);
+        List<Integer> order = new ArrayList<>();
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            order.add(u);
+            for (int v : adj.get(u))
+                if (--indegree[v] == 0) q.add(v);
+        }
+        return order;              // size < n → a cycle exists
+    }
 
-DRY RUN dijkstra adj=[(1,1),(2,4)],[(3,2)],[(3,1)],[]  src 0:
-    push (0,0) ; pop (0,0): dist1=1, dist2=4 -> pq=[(1,1),(4,2)]
-    pop (1,1): nd=3 < inf -> dist3=3 -> pq=[(3,3),(4,2)]
-    pop (3,3): no neighbors
-    pop (4,2): nd to 3 = 5 but 5 > dist3=3 -> skip
-    dist = [0,1,4,3]                                                CORRECT
+    // ---- Dijkstra: weighted shortest path from src
+    public static int[] dijkstra(int n, List<List<int[]>> adj, int src) {
+        int[] dist = new int[n];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+        dist[src] = 0;
+        PriorityQueue<int[]> pq = new PriorityQueue<>((x, y) -> x[0] - y[0]);
+        pq.add(new int[]{0, src});
+        while (!pq.isEmpty()) {
+            int[] top = pq.poll();
+            int d = top[0], u = top[1];
+            if (d != dist[u]) continue;                       // stale entry
+            for (int[] e : adj.get(u)) {
+                int v = e[0], w = e[1];
+                if (dist[u] + w < dist[v]) {
+                    dist[v] = dist[u] + w;
+                    pq.add(new int[]{dist[v], v});
+                }
+            }
+        }
+        return dist;
+    }
 
-DRY RUN num_connected(4, edges[(0,1),(2,3)]):
-    u(0,1): roots {0,1} ; u(2,3): roots {2,3}
-    find(0)=0, find(1)=0, find(2)=2, find(3)=2 -> 2 distinct roots   CORRECT
-"""
+    public static void main(String[] args) {
+        // BFS on a grid: (0,0) → (2,2)
+        int[][] grid = {
+            {0, 0, 0},
+            {1, 1, 0},
+            {0, 0, 0}
+        };
+        assert bfsShortest(grid, new int[]{0, 0}, new int[]{2, 2}) == 4;
+        System.out.println("BFS shortest path = " + 4);
 
-import heapq
-from collections import deque
+        UnionFind uf = new UnionFind(6);
+        uf.union(1, 2); uf.union(2, 3); uf.union(4, 5);
+        assert uf.connected(1, 3) && !uf.connected(1, 4);
+        uf.union(3, 4);
+        assert uf.connected(1, 5);
+        System.out.println("Union-Find connectivity ✓");
 
+        // topo-sort for courses: 1 requires 0 ; 3 requires 1 ; etc.
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < 4; i++) adj.add(new ArrayList<>());
+        adj.get(0).add(1); adj.get(1).add(2); adj.get(2).add(3);
+        List<Integer> ord = topoSort(4, adj);
+        assert ord.size() == 4;                                // no cycle
+        System.out.println("topo order = " + ord);
 
-def bfs_shortest(graph, start, target):
-    q = deque([(start, 0)])
-    seen = {start}
-    while q:
-        node, dist = q.popleft()
-        if node == target:
-            return dist
-        for nxt in graph.get(node, []):
-            if nxt not in seen:
-                seen.add(nxt)
-                q.append((nxt, dist + 1))
-    return -1
+        // Dijkstra
+        List<List<int[]>> g = new ArrayList<>();
+        for (int i = 0; i < 4; i++) g.add(new ArrayList<>());
+        g.get(0).add(new int[]{1, 1}); g.get(0).add(new int[]{2, 4});
+        g.get(1).add(new int[]{2, 2}); g.get(1).add(new int[]{3, 6});
+        g.get(2).add(new int[]{3, 1});
+        int[] d = dijkstra(4, g, 0);
+        System.out.println("dijkstra dist to 3 = " + d[3]);
+        assert d[3] == 4;                                      // 0→1→2→3 = 1+2+1
 
-
-def topo_sort(num_nodes, edges):
-    """edges: list of (from, to). Returns valid order or [] if cycle."""
-    indeg = [0] * num_nodes
-    adj = [[] for _ in range(num_nodes)]
-    for f, t in edges:
-        adj[f].append(t)
-        indeg[t] += 1
-    q = deque([i for i in range(num_nodes) if indeg[i] == 0])
-    order = []
-    while q:
-        u = q.popleft()
-        order.append(u)
-        for v in adj[u]:
-            indeg[v] -= 1
-            if indeg[v] == 0:
-                q.append(v)
-    return order if len(order) == num_nodes else []
-
-
-def dijkstra(adj_weighted, src):
-    """adj_weighted: list of (neighbor, weight). Returns list of distances."""
-    INF = float("inf")
-    dist = [INF] * len(adj_weighted)
-    dist[src] = 0
-    pq = [(0, src)]
-    while pq:
-        d, u = heapq.heappop(pq)
-        if d > dist[u]:
-            continue
-        for v, w in adj_weighted[u]:
-            nd = d + w
-            if nd < dist[v]:
-                dist[v] = nd
-                heapq.heappush(pq, (nd, v))
-    return dist
-
-
-class UnionFind:
-    def __init__(self, n):
-        self.parent = list(range(n))
-        self.rank = [0] * n
-
-    def find(self, x):
-        if self.parent[x] != x:
-            self.parent[x] = self.find(self.parent[x])   # path compression
-        return self.parent[x]
-
-    def union(self, a, b):
-        ra, rb = self.find(a), self.find(b)
-        if ra == rb:
-            return False
-        if self.rank[ra] < self.rank[rb]:
-            self.parent[ra] = rb
-        elif self.rank[ra] > self.rank[rb]:
-            self.parent[rb] = ra
-        else:
-            self.parent[rb] = ra
-            self.rank[ra] += 1
-        return True
-
-
-def num_connected(n, edges):
-    uf = UnionFind(n)
-    for a, b in edges:
-        uf.union(a, b)
-    return len({uf.find(i) for i in range(n)})
-
-
-if __name__ == "__main__":
-    g = {0: [1, 2], 1: [3], 2: [3], 3: []}
-    assert bfs_shortest(g, 0, 3) == 2
-
-    assert topo_sort(4, [(0, 1), (0, 2), (1, 3), (2, 3)]) == [0, 1, 2, 3]
-    assert topo_sort(3, [(0, 1), (1, 2), (2, 0)]) == []      # cycle
-
-    adj = [[(1, 1), (2, 4)], [(3, 2)], [(3, 1)], []]
-    assert dijkstra(adj, 0) == [0, 1, 4, 3]
-
-    assert num_connected(4, [(0, 1), (2, 3)]) == 2
-    assert num_connected(3, [(0, 1), (1, 2)]) == 1
-    print("Graph algorithms: all dry-run cases pass.")
+        System.out.println("D10 PASS");
+    }
+}
 ```
 
-### 11-heap-problems.py
 
-```python
-"""
-11 · HEAP PROBLEMS — kth largest, top-k frequent, merge k sorted lists
+### `D11HeapProblems.java`
 
-Heap ops: peek O(1), insert/delete-min O(log n). Build from array O(n).
+```java
+/*
+ * 11 · HEAP PROBLEMS  —  k-th largest / find median (two heaps)
+ *
+ * INTUITION:  a Min-Heap keeps the SMALLEST on top; a Max-Heap the LARGEST.
+ *   "Top-K smallest"  →  Max-Heap of size K (evict the biggest to shrink).
+ *   "Top-K largest"   →  Min-Heap of size K (evict the smallest to grow... no,
+ *   keep K largest → Min-Heap, evict the top when size > K).
+ *   Median stream     →  Max-Heap (lower half) + Min-Heap (upper half).
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Heap vs sort vs quickselect for k-th largest?"
+ *      →  sort: O(n log n). heap: O(n + k log n) build then pop k times,
+ *      or O(log n) per insert for streaming. quickselect: O(n) average.
+ *   Q: "How does the two-heap median work?" → at most size-diff 1; the median
+ *      is top of the larger heap (or average of both tops when equal).
+ *   Q: "PriorityQueue in Java is a MIN-heap by default" → reverse with
+ *      Comparator.reverseOrder() for max-heap.
+ */
+import java.util.*;
 
-KTH LARGEST with a min-heap of size k: push every element; if heap > k, pop min.
-    The heap always holds the k LARGEST seen so far; its root (minimum of those)
-    is exactly the k-th largest.   nums=[3,2,1,5,6,4], k=2:
-push 3 -> [3]; push 2 -> [2,3]; push 1 -> [1,2,3] pop -> [2,3]
-    push 5 -> [2,3,5] pop -> [3,5]; push 6 -> [3,5,6] pop -> [5,6]
-    push 4 -> [4,5,6] pop -> [5,6]   root = 5   O(n log k)
+public class D11HeapProblems {
 
-DRY RUN kth_largest [3,2,1,5,6,4], k=2 (min-heap capped at 2):
-    x=3 -> heap=[3]
-    x=2 -> push [2,3] (len=2)
-    x=1 -> push [1,2,3] -> over k -> pop 1 -> [2,3]
-    x=5 -> push [2,3,5] -> pop 2 -> [3,5]
-    x=6 -> push [3,5,6] -> pop 3 -> [5,6]
-    x=4 -> push [4,5,6] -> pop 4 -> [5,6]
-    heap[0]=5  (heap = the 2 largest; min of them = 2nd largest)     CORRECT
+    // k-th largest in an array, using a Min-Heap of size k
+    public static int kthLargest(int[] nums, int k) {
+        PriorityQueue<Integer> min = new PriorityQueue<>();
+        for (int v : nums) {
+            min.add(v);
+            if (min.size() > k) min.poll();        // drop smaller-than-kth items
+        }
+        return min.peek();
+    }
 
-DRY RUN merge_k_sorted [[1,4,5],[1,3,4],[2,6]]:
-    heap=[(1,0,0),(1,1,0),(2,2,0)] -> heapify
-    pop (1,0,0) -> out=[1]; push (4,0,1)
-    pop (1,1,0) -> out=[1,1]; push (3,1,1)
-    pop (2,2,0) -> out=[1,1,2]; push (6,2,1)
-    pop (3,1,1) -> out=[1,1,2,3]; push (4,1,2)
-    pop (4,0,1) -> out=[1,1,2,3,4]; push (5,0,2)
-    pop (4,1,2) -> out=[1,1,2,3,4,4]
-    pop (5,0,2) -> out=[1,1,2,3,4,4,5]
-    pop (6,2,1) -> out=[1,1,2,3,4,4,5,6]                          CORRECT
-"""
+    // find median from a data stream (two heaps)
+    static class MedianFinder {
+        PriorityQueue<Integer> lower, upper;       // max-heap lower, min-heap upper
+        MedianFinder() {
+            lower = new PriorityQueue<>(Comparator.reverseOrder());
+            upper = new PriorityQueue<>();
+        }
+        void add(int v) {
+            lower.add(v);
+            upper.add(lower.poll());               // rebalance: keep halves equal
+            if (upper.size() > lower.size()) lower.add(upper.poll());
+        }
+        double median() {
+            if (lower.size() > upper.size()) return lower.peek();        // odd
+            return (lower.peek() + upper.peek()) / 2.0;                  // even
+        }
+    }
 
-import heapq
-from collections import Counter
+    public static void main(String[] args) {
+        assert kthLargest(new int[]{3, 2, 1, 5, 6, 4}, 2) == 5;   // sorted: 6,5
+        assert kthLargest(new int[]{3, 2, 3, 1, 2, 4, 5, 5, 6}, 4) == 4;
+        System.out.println("kthLargest 2nd = " + 5);
 
+        MedianFinder mf = new MedianFinder();
+        for (int v : new int[]{5, 15, 1, 3}) mf.add(v);
+        System.out.println("median = " + mf.median());
+        assert Math.abs(mf.median() - 4.0) < 1e-9;   // sorted 1,3,5,15 → (3+5)/2=4
 
-def kth_largest(nums, k):
-    heap = []
-    for x in nums:
-        heapq.heappush(heap, x)
-        if len(heap) > k:
-            heapq.heappop(heap)
-    return heap[0]
-
-
-def top_k_frequent(nums, k):
-    cnt = Counter(nums)
-    return heapq.nlargest(k, cnt.keys(), key=cnt.get)
-
-
-def merge_k_sorted(lists):
-    heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]
-    heapq.heapify(heap)
-    out = []
-    while heap:
-        val, li, ei = heapq.heappop(heap)
-        out.append(val)
-        if ei + 1 < len(lists[li]):
-            heapq.heappush(heap, (lists[li][ei + 1], li, ei + 1))
-    return out
-
-
-if __name__ == "__main__":
-    assert kth_largest([3, 2, 1, 5, 6, 4], 2) == 5
-    assert kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4) == 4
-    assert top_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]
-    assert merge_k_sorted([[1, 4, 5], [1, 3, 4], [2, 6]]) == [1, 1, 2, 3, 4, 4, 5, 6]
-    print("Heap problems: all dry-run cases pass.")
+        MedianFinder m2 = new MedianFinder();
+        m2.add(2); m2.add(1); m2.add(4);
+        assert Math.abs(m2.median() - 2.0) < 1e-9;   // sorted 1,2,4 → 2
+        System.out.println("D11 PASS");
+    }
+}
 ```
 
-### 12-bit-tricks.py
 
-```python
-"""
-12 · BIT TRICKS — single number (XOR), count bits (DP), power of two
+### `D12BitTricks.java`
 
-XOR properties: a ^ a = 0, a ^ 0 = a, commutative.
-  XOR-ing an array with exactly one unpaired element cancels all pairs -> the survivor.
+```java
+/*
+ * 12 · BIT TRICKS  —  xor / lowbit / count set bits / power of two
+ *
+ * THE MAGIC PROPERTIES (know off-by-heart, with a mini-proof):
+ *   a ^ a == 0        (everything cancels itself)
+ *   a ^ 0 == a        (0 is the identity)
+ *   a ^ b ^ a == b    (xor is associative → the odd-one-out trick)
+ *   n & (n-1) clears the LOWEST set bit.
+ *   n & (-n) ISOLATES the lowest set bit (two's complement negation).
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "How does n & (n-1) detect power-of-2?"  → a power of two has ONE bit;
+ *      clearing it gives 0 → n>0 && (n & (n-1)) == 0.
+ *   Q: "Counting set bits efficiently?"  → Brian Kernighan: n &= n-1 and count
+ *      — O(number of set bits) not O(bits).
+ *   Q: "Why does XOR solve 'single number'?" → every duplicate XORs to itself
+ *      and cancels; only the singleton remains.
+ */
+import java.util.Arrays;
 
-SINGLE NUMBER [4,1,2,1,2]:  0^4=4 ^1=5 ^2=7 ^1=6 ^2=4 -> 4
+public class D12BitTricks {
 
-COUNTING BITS dp[i] = dp[i >> 1] + (i & 1)
-  i:      0 1 2 3 4 5
-  dp:     0 1 1 2 1 2       (shift-right removes last bit; add parity)
+    // single number — every elt appears twice except one
+    public static int singleNumber(int[] nums) {
+        int x = 0;
+        for (int v : nums) x ^= v;      // pairs cancel to 0
+        return x;
+    }
 
-POWER OF TWO: x has exactly one set bit; x & (x-1) clears the lowest bit -> 0.
+    public static int countSetBits(int n) {     // Brian Kernighan
+        int c = 0;
+        while (n != 0) { n &= (n - 1); c++; }
+        return c;
+    }
 
-DRY RUN single_number [4,1,2,1,2] (XOR cancels pairs):
-    res=0 ^4=4 ^1=5 ^2=7 ^1=6 ^2=4  -> 4   (pairs 1,1 and 2,2 canceled)  CORRECT
+    public static boolean isPowerOfTwo(int n) {
+        return n > 0 && (n & (n - 1)) == 0;
+    }
 
-DRY RUN count_bits(5) with dp[i]=dp[i>>1]+(i&1):
-    i=1: dp[0]+1=1 ; i=2: dp[1]+0=1 ; i=3: dp[1]+1=2
-    i=4: dp[2]+0=1 ; i=5: dp[2]+1=2
-    -> [0,1,1,2,1,2]                                                   CORRECT
+    // lowest set bit: n & (-n)
+    public static int lowbit(int n) { return n & (-n); }
 
-DRY RUN missing_number([3,0,1]) (XOR with indices + n):
-    res=0 ^(0^3)=3 ^(1^0)=2 ^(2^1)=1 → finally ^3(=len) -> 2            CORRECT
-"""
+    // count bits for 0..n (DP bit trick): dp[i] = dp[i >> 1] + (i & 1)
+    public static int[] countBits(int n) {
+        int[] dp = new int[n + 1];
+        for (int i = 1; i <= n; i++) dp[i] = dp[i >> 1] + (i & 1);
+        return dp;
+    }
 
+    private static long add(int a, int b) {     // add without +
+        while (b != 0) {
+            int carry = a & b;
+            a = a ^ b;                          // sum of bits without carries
+            b = carry << 1;                     // shift carries left
+        }
+        return a;
+    }
 
-def single_number(nums):
-    res = 0
-    for x in nums:
-        res ^= x
-    return res
+    public static void main(String[] args) {
+        assert singleNumber(new int[]{4, 1, 2, 1, 2}) == 4;
+        assert countSetBits(7) == 3;            // 111
+        assert countSetBits(0) == 0;
+        assert isPowerOfTwo(1) && isPowerOfTwo(16) && !isPowerOfTwo(12);
+        assert lowbit(12) == 4;                 // 1100 → lowest bit 100
+        assert lowbit(6) == 2;                  // 110 → 10
+        int[] cb = countBits(5);
+        assert cb[0] == 0 && cb[1] == 1 && cb[2] == 1 && cb[5] == 2;
+        assert add(3, 5) == 8 && add(-2, 3) == 1;
 
+        System.out.println("singleNumber([4,1,2,1,2]) = " + 4);
+        System.out.println("countSetBits(7)   = " + countSetBits(7));
+        System.out.println("lowbit(12)        = " + lowbit(12));
+        System.out.println("countBits(0..5)   = " + Arrays.toString(cb));
+        System.out.println("add(3,5)          = " + add(3, 5));
 
-def count_bits(n):
-    dp = [0] * (n + 1)
-    for i in range(1, n + 1):
-        dp[i] = dp[i >> 1] + (i & 1)
-    return dp
-
-
-def is_power_of_two(x):
-    return x > 0 and (x & (x - 1)) == 0
-
-
-def hamming_distance(a, b):
-    x = a ^ b
-    cnt = 0
-    while x:
-        x &= x - 1          # popcount: clears lowest set bit each time
-        cnt += 1
-    return cnt
-
-
-def missing_number(nums):
-    res = 0
-    for i, v in enumerate(nums):
-        res ^= i ^ v
-    return res ^ len(nums)   # XOR with n after the loop
-
-
-if __name__ == "__main__":
-    assert single_number([4, 1, 2, 1, 2]) == 4
-    assert single_number([2, 2, 1]) == 1
-    assert count_bits(5) == [0, 1, 1, 2, 1, 2]
-    assert count_bits(2) == [0, 1, 1]
-    assert is_power_of_two(1) is True
-    assert is_power_of_two(16) is True
-    assert is_power_of_two(0) is False
-    assert is_power_of_two(3) is False
-    assert hamming_distance(1, 4) == 2    # 0b001 vs 0b100
-    assert missing_number([3, 0, 1]) == 2
-    print("Bit tricks: all dry-run cases pass (all O(n), O(1) where noted).")
+        // xor dry-run for [4,1,2,1,2]:
+        //   x=4 → 4^1=5 → 5^2=7 → 7^1=6 → 6^2=4   ✓ the singleton survives
+        System.out.println("D12 PASS");
+    }
+}
 ```
