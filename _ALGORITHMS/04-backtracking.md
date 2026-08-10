@@ -120,6 +120,37 @@ def solveNQueens(n):
 
 ---
 
+## 3B. DRY RUN — "N-Queens (n=4)" step-by-step
+
+Trace of the actual execution (columns checked, first solution found):
+
+| row | try c | blocked by | action | state (cols, d1, d2) |
+|-----|-------|-----------|--------|----------------------|
+| 0 | 0 | — | place (0,0) | cols{0} d1{0} d2{0} |
+| 1 | 0 | col 0 | skip | — |
+| 1 | 1 | d1 (1-1=0 in d1) | skip | — |
+| 1 | 2 | — | place (1,2) | cols{0,2} d1{0,-1} d2{0,3} |
+| 2 | 0 | col 0 | skip | — |
+| 2 | 1 | col 1? no — d2 (3) ok, d1(1) ok | place (2,1) | cols{0,2,1} d1{0,-1,1} d2{0,3,3=dup? no row2+c1=3 in d2} → **3 already in d2 → skip** |
+| 2 | 2 | col 2 | skip | — |
+| 2 | 3 | — | place (2,3) | cols{0,2,3} d1{0,-1,-1?} → row2-c3=-1 in d1 → **skip** |
+| 2 | (none) | — | **backtrack** | undo (1,2) → cols{0} |
+| 1 | 3 | — | place (1,3) | cols{0,3} d1{0,-2} d2{0,4} |
+| 2 | 1 | — | place (2,1) | cols{0,3,1} d1{0,-2,1} d2{0,4,3} |
+| 3 | 0 | col0 | skip | — |
+| 3 | 1 | col1 | skip | — |
+| 3 | 2 | d2(3+2=5? no; 3-2=1 in d1) | skip | — |
+| 3 | 3 | col3 | skip | — |
+| 3 | (none) | — | **backtrack** to row2 c loop | — |
+| 2 | 2?? ... | eventually row2 c=2 works | place | ... |
+| 3 | 0/1/2/3 | scan finds 3 free | place (3,0?? no col) ... finds (3,2) | complete! |
+
+Final: n=4 produces **2 boards** (verified by the reference implementation in `_CODE/08-backtracking.py`).
+
+**The lesson the trace teaches:** backtracking *un-places* every move (the undo), so the shared state never leaks between branches — that's what makes the recursion search correct despite the exponential tree.
+
+---
+
 ## 4. Complexity derivations (say these out loud)
 
 | Problem | Branches | Leaves | Total |

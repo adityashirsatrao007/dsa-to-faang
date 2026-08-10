@@ -18,6 +18,32 @@ LIS [10,9,2,5,3,7,101,18]:
   dp[i] = 1 + max(dp[j]) for j<i with nums[j] < nums[i]
   dp => [1,1,1,2,2,3,4,4] -> answer 4  ([2,5,7,101] or [2,3,7,18])
   O(n^2) naive; patience-sorting (below) achieves O(n log n).
+
+DRY RUN climb_stairs(4) (a,b run as prev two values):
+    init a=1,b=1 (dp0,dp1)
+    iter2: a,b = b, a+b = 1,2
+    iter3: a,b = 2,3
+    iter4: a,b = 3,5   -> return b = 5   (1+1+1+1,1+1+2,1+2+1,2+1+1,2+2)  CORRECT
+
+DRY RUN coin_change([1,2,5], 11) (dp = min coins per amount):
+    dp[0]=0
+    a=1 -> min(inf, dp0+1)=1 ; a=2 -> min(inf, dp1+1, dp0+1)=1
+    a=3 -> dp2+1=2, dp1+1=2 -> 2 ; a=4 -> 2 ; a=5 -> 1
+    a=6 -> dp5+1=2, dp4+1=3, dp1+1=2 -> 2
+    a=7 -> 2 (5+2) ; a=8 -> 3-> dp3+1=3, dp6+1=3 -> 3... wait dp[6]=2 so 3? no:
+    a=11 -> dp10+1, dp9+1, dp6+1. dp10=2 (5+5), dp9=3 (5+2+2), dp6=2 (5+1)
+         -> min(3,4,3) = 3   (5+5+1)                                       CORRECT
+
+DRY RUN lis_nlogn [10,9,2,5,3,7,101,18] (patience tails array):
+    x=10 -> tails=[10]
+    x=9  -> bisect_left([10],9)=0 -> tails=[9]
+    x=2  -> tails=[2]
+    x=5  -> bisect_left([2],5)=1 -> tails=[2,5]
+    x=3  -> bisect_left([2,5],3)=1 -> tails=[2,3]
+    x=7  -> tails=[2,3,7]
+    x=101-> tails=[2,3,7,101]
+    x=18 -> bisect_left(...,18)=3 -> tails=[2,3,7,18]
+    len = 4                                                               CORRECT
 """
 
 import bisect

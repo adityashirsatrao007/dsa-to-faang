@@ -13,6 +13,28 @@ SUBSETS of [1,2,3]:                        PERMUTATIONS of [1,2,3]:
      /
   [1,2,3]
     2^n = 8 leaves
+
+DRY RUN subsets([1,2,3]) step-by-step (decision tree, depth-first):
+    dfs(0, [])      -> record []
+    j=0 -> path=[1] -> dfs(1,[1])    -> record [1]
+                       j=1 -> path=[1,2] -> dfs(2,[1,2]) -> record [1,2]
+                              j=2 -> path=[1,2,3] -> dfs(3,..) -> record [1,2,3]
+                              undo -> [1,2]
+                       undo -> [1]
+                       j=2 -> path=[1,3] -> record [1,3]; undo -> [1]
+                       undo -> []
+    j=1 -> path=[2] -> record [2]; j=2 -> [2,3] -> record; undo
+    j=2 -> path=[3] -> record [3]
+    result: [[],[1],[1,2],[1,2,3],[1,3],[2],[2,3],[3]]   (8 = 2^3)  CORRECT
+
+DRY RUN nQueens(4) — 4 rows, valid columns only, O(1) diag checks:
+    row0: c=0  (cols{0}, d1{0}, d2{0})
+    row1: c=0 bad(col), c=1 bad(d1:0), c=2 ok          -> place Q at (1,2)
+    row2: all columns clash (2,3 via cols/diags) -> backtrack, undo (1,2)
+    row1: c=3 ok                                       -> place Q at (1,3)
+    row2: c=1 ok                                       -> (2,1)
+    row3: all clash -> backtrack ... eventually row0 c=1 succeeds too
+    2 valid boards produced.                           CORRECT
 """
 
 

@@ -15,6 +15,17 @@ Orders:
 
 COMPLEXITY: every traversal visits each node once  =>  O(n) time.
             recursion builds O(h) stack; level order uses O(w) queue width.
+
+DRY RUN (inorder iterative) on the tree above:
+    prep: st=[], cur=root(1)
+    go-left:      push 1 -> st=[1], cur=2 ; push 2 -> st=[1,2], cur=4 ; push 4 -> st=[1,2,4], cur=None
+    pop 4  -> visit 4, cur=4.right=None
+    pop 2  -> visit 2, cur=2.right=5 ; push 5 -> st=[1,5], cur=None
+    pop 5  -> visit 5, cur=None
+    pop 1  -> visit 1, cur=1.right=3 ; push 3 -> st=[3], cur=None
+    pop 3  -> visit 3, cur=3.right=6 ; push 6 -> st=[6], cur=None
+    pop 6  -> visit 6, cur=None ; st empty & cur None -> stop
+    visited order: 4,2,5,1,3,6   (equals INORDER)
 """
 
 from collections import deque

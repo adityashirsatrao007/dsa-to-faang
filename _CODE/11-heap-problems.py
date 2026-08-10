@@ -6,9 +6,29 @@ Heap ops: peek O(1), insert/delete-min O(log n). Build from array O(n).
 KTH LARGEST with a min-heap of size k: push every element; if heap > k, pop min.
     The heap always holds the k LARGEST seen so far; its root (minimum of those)
     is exactly the k-th largest.   nums=[3,2,1,5,6,4], k=2:
-        push 3 -> [3]; push 2 -> [2,3]; push 1 -> [1,2,3] pop -> [2,3]
-        push 5 -> [2,3,5] pop -> [3,5]; push 6 -> [3,5,6] pop -> [5,6]
-        push 4 -> [4,5,6] pop -> [5,6]   root = 5   O(n log k)
+push 3 -> [3]; push 2 -> [2,3]; push 1 -> [1,2,3] pop -> [2,3]
+    push 5 -> [2,3,5] pop -> [3,5]; push 6 -> [3,5,6] pop -> [5,6]
+    push 4 -> [4,5,6] pop -> [5,6]   root = 5   O(n log k)
+
+DRY RUN kth_largest [3,2,1,5,6,4], k=2 (min-heap capped at 2):
+    x=3 -> heap=[3]
+    x=2 -> push [2,3] (len=2)
+    x=1 -> push [1,2,3] -> over k -> pop 1 -> [2,3]
+    x=5 -> push [2,3,5] -> pop 2 -> [3,5]
+    x=6 -> push [3,5,6] -> pop 3 -> [5,6]
+    x=4 -> push [4,5,6] -> pop 4 -> [5,6]
+    heap[0]=5  (heap = the 2 largest; min of them = 2nd largest)     CORRECT
+
+DRY RUN merge_k_sorted [[1,4,5],[1,3,4],[2,6]]:
+    heap=[(1,0,0),(1,1,0),(2,2,0)] -> heapify
+    pop (1,0,0) -> out=[1]; push (4,0,1)
+    pop (1,1,0) -> out=[1,1]; push (3,1,1)
+    pop (2,2,0) -> out=[1,1,2]; push (6,2,1)
+    pop (3,1,1) -> out=[1,1,2,3]; push (4,1,2)
+    pop (4,0,1) -> out=[1,1,2,3,4]; push (5,0,2)
+    pop (4,1,2) -> out=[1,1,2,3,4,4]
+    pop (5,0,2) -> out=[1,1,2,3,4,4,5]
+    pop (6,2,1) -> out=[1,1,2,3,4,4,5,6]                          CORRECT
 """
 
 import heapq
