@@ -2,11 +2,11 @@
 
 <a id="dsa-to-faang-course"></a>
 
-**From zero to FAANG interview readiness in one self-contained document — in Java.** Foundations → thinking → data structures → algorithms → interview craft → question bank → **12 verified Java reference solutions**.
+**From zero to FAANG interview readiness in one self-contained document — in Java.** Foundations → thinking → data structures → algorithms → interview craft → question bank → **15 verified Java reference solutions**.
 
 Every diagram is rendered inline as hand-drawn-style SVG (the Excalidraw pastel+hachure look). Every module ends with a **🗣️ interviewer Q&A** box — the exact questions interviewers ask and the model answers. Every Java solution runs under `java -ea` assertions via `bash _JAVA/selftest.sh`.
 
-> **Reading order is the order of this document — everything lives here.** The repo keeps only two support folders: `_JAVA/` (12 verified, runnable solutions + `selftest.sh`) and `_DIAGRAMS/` (hand-drawn Excalidraw sources + the inline SVGs above). There are no other content folders — this file is the complete course.
+> **Reading order is the order of this document — everything lives here.** The repo keeps only two support folders: `_JAVA/` (15 verified, runnable solutions + `selftest.sh`) and `_DIAGRAMS/` (hand-drawn Excalidraw sources + the inline SVGs above). There are no other content folders — this file is the complete course.
 >
 > **How to use:** read top-to-bottom twice. First pass — get the shape. Second pass — implement each data structure and algorithm yourself in Java before opening the reference solution at the bottom. Then drill the question bank and, per problem, the 🗣️ Q&A.
 
@@ -1761,6 +1761,30 @@ All ops O(1) time, O(n) space. The trick = **"state at each moment carried along
 Stack A holds "push" order; on pop, if stack B empty, pour all of A into B (reverses), then pop from B top = oldest.
 - **Amortized cost:** each element moves between stacks once → O(1) amortized per op, O(n) space.
 - *Talk: "Each element is inserted once, moved at most once, popped once — 3 O(1) ops, so amortized O(1)."* This is the amortized-analysis conversation rehearsed.
+
+##### 3.4 Longest Valid Parentheses — the "index-anchored stack" (the hard follow-up)
+
+**Problem:** length of the longest substring of *valid* balanced `()` from a string like `)()())` → 4.
+
+**Why the naive validator fails it:** the simple push/pop check only answers "is this the whole thing valid?" For the *longest run* you must also remember **where each unmatched `(` sat** — and **seed the stack with a sentinel index `-1`** so there's always a base under the current run:
+
+```
+stack = [-1]                 # sentinel: index BEFORE the current run
+best = 0
+for i, c in enumerate(s):
+    if c == '(':
+        stack.append(i)      # remember this '(' position
+    else:
+        stack.pop()          # matched — or pops the sentinel
+        if not stack:
+            stack.append(i)  # unmatched ')' → new baseline (run restarts)
+        else:
+            best = max(best, i - stack[-1])
+```
+
+**Why it works:** `stack[-1]` is always the index of the **last unmatched** character, so `i - stack[-1]` is the length of the valid run *ending at i*. After an unmatched `)`, the new baseline restarts the run — `))` gives 0, `)()())` gives 4, `(()` gives 2, `())(()()` gives 4. This "**index-anchored stack + sentinel base**" pattern is what separates LVP from a memorized `isValid`.
+
+**O(1)-space alternative (the follow-up):** the left-to-right / right-to-left counting trick — count `(` `and` `)`, and on a mismatch **reset** the counter; do it in both directions to handle both imbalances. O(n) time, O(1) space. Answer with the index-anchored stack first, then offer the counting trick as the space optimization — being able to produce both is what reads as "senior."
 
 ---
 
@@ -3577,6 +3601,14 @@ return count
 ```
 **O(n log n)** (sort dominates) + O(n) scan → O(n log n), O(1) space.
 
+##### 4.2 Insert Interval — the "three-zone" trick (Merge's harder cousin)
+**Problem:** intervals are *non-overlapping + sorted* already; insert `newInterval` and merge overlaps. Ban the naive "append + re-merge (O(n log n))" — do it in **one O(n) pass**:
+1. **Before:** copy every interval ending *before* `newInterval.start` as-is.
+2. **Overlap:** absorb every interval whose `start <= newInterval.end`, merging `new.start = min(start)` → `new.end = max(end)`. Since intervals are sorted, this contiguous middle zone consumes all overlaps.
+3. **After:** append `newInterval` (fully merged), then copy everything remaining.
+
+**Talk track:** *"There are only three zones: everything that ends before my interval starts, everything that overlaps (a contiguous run), and everything after. I merge the middle run because sorted input means overlaps can't be interleaved with gaps. One pass, no re-sorting."* Complexity: O(n), O(1) extra space. The two-pointer variant (`i<n && intervals[i].end < new.start` → skip, then merge while `intervals[i].start <= new.end`) is the version interviewers expect. This is the #1 interval problem that appears *after* candidates "know" Merge Intervals — the reviewer checks you don't just append-and-sort.
+
 ##### 4.2 Jump Game I & II
 **I (can you reach the end?):**
 ```python
@@ -3785,7 +3817,18 @@ Answer **12** (houses 7+3+1? no — 2+9+1=12). O(n), O(1).
 - Recurse: if equal chars → `dp[i-1][j-1]`; else `1 + min(insert(dp[i][j-1]), delete(dp[i-1][j]), replace(dp[i-1][j-1]))`.
 - Answer `dp[m][n]`. Time O(mn).
 
-##### 5.4 Longest Increasing Subsequence (two flavors)
+##### 5.4 Regular Expression Matching (`*` matches ≥0 of the preceding char; `.` matches any) — the "* ·" 2D DP
+- State: `dp[i][j]` = does pattern `p[:j]` match text `s[:i]`? (`dp[0][0]=true`)
+- Recurse, scanning the **pattern**:
+  - If `p[j-1]` is a normal char or `.`: `dp[i][j] = dp[i-1][j-1]` **and** `match(s[i-1], p[j-1])`.
+  - If `p[j-1] == '*'` (always follows a char `c = p[j-2]`): **two ways** —
+    - *Skip* `c*` entirely (match zero times): `dp[i][j] = dp[i][j-2]`.
+    - *Use* it (one or more): `dp[i][j] |= dp[i-1][j]` **and** `match(s[i-1], c)`.
+- Answer `dp[m][n]`. Time O(mn), space O(mn) (compress to O(n) row by row).
+- **The three traps that kill most candidates:** (1) the row/col for the *empty* prefix — `p = "a*b*"` must match `""` because each `*` can skip; (2) `*` *never appears alone*, always as `c*` with its own char; (3) matching uses the char *before* the `*`, so a `pattern = "c*"` can match `"ccccc"` by repeatedly traveling `dp[i-1][j]`. `.` matches *any single char* (including `'.' != '*'`). Wildcard Matching (LeetCode 44) is the sibling problem with `?`=any-one and `*`=any-sequence — a *different*, simpler recurrence; don't conflate the two.
+- **Recognition:** "does a string match a pattern with `*` and `.`" + the word "match" + two strings → the LCS-family 2D table. You WILL be asked the follow-up "why can't you do this greedily in one pass?" — answer: *the `*` can be skipped or consumed, so the decision at each `*` changes future states; that "choose 0..∞ copies" branching is exactly overlap, fixed by remembering `dp[i][j]` once.*
+
+##### 5.5 Longest Increasing Subsequence (two flavors)
 - O(n²) DP: `dp[i] = 1 + max(dp[j]) for j<i with nums[j]<nums[i]`.
 - O(n log n) greedy + binary search: patience sorting — keep `tails` array; binary search for insertion point. **(The upgrade they ask for.)**
 
@@ -5367,6 +5410,8 @@ A: "Have one-line answers for the big four: Customer Obsession, Ownership, Deliv
 | 20 | `[E]` Add Binary | string math | carry logic |
 | 21 | `[H]` Burst Balloons | interval DP (advanced) | dp[i][j] with last balloon |
 | 22 | `[M]` Longest String Chain | sort + DP | dp[w] after sorting by len |
+| 23 | `[H]` Longest Valid Parentheses | index-anchored stack | sentinel `-1` baseline |
+| 24 | `[H]` Regular Expression Matching | 2D DP (see DP §5.4) | skip `c*` or consume; empty prefixes = T |
 
 ---
 
@@ -5403,6 +5448,7 @@ A: "Have one-line answers for the big four: Customer Obsession, Ownership, Deliv
 | 25 | Netflix | `[E]` Valid Anagram | count array | compare [26] |
 | 26 | Salesforce | `[M]` Vertical Order Traversal | BFS + col + sort | (col,row,val) tuples |
 | 27 | Cisco | `[M]` Binary Tree Right Side View | BFS | last per level |
+| 28 | Bloomberg | `[M]` Insert Interval | interval three-zone | sorted; merge middle run in one pass |
 
 ---
 
@@ -5432,6 +5478,8 @@ These are the 20 that appear *everywhere*. Cold = solve in 20 min, talk-track + 
 19. House Robber
 20. Word Break
 ```
+
+**Plus the three "senior-gate" problems to have *in your back pocket* (medium-frequent but high-signal):** `Insert Interval`, `Longest Valid Parentheses`, `Regular Expression Matching` — all three now have a worked section in Phases 3/4 with a bank row above, so when a reviewer "escalates" after the easy one, you don't freeze.
 
 ---
 
@@ -5477,7 +5525,7 @@ A: "45-60 min max: 20 min solve attempt, then pattern-check, then 20 min impleme
 
 ## The Java Edge — collections, pitfalls, and the talktrack
 
-> Everything else in this course is language-neutral. This addendum is the **Java-specific layer**: the collections you'll name, the traps you'll pre-empt, and the Q&A you'll field. Run `bash _JAVA/selftest.sh` to verify the 12 Java solutions.
+> Everything else in this course is language-neutral. This addendum is the **Java-specific layer**: the collections you'll name, the traps you'll pre-empt, and the Q&A you'll field. Run `bash _JAVA/selftest.sh` to verify the 15 Java solutions.
 
 ### Java collections cheat-sheet (name these unprompted)
 
@@ -6689,6 +6737,245 @@ public class D12BitTricks {
         // xor dry-run for [4,1,2,1,2]:
         //   x=4 → 4^1=5 → 5^2=7 → 7^1=6 → 6^2=4   ✓ the singleton survives
         System.out.println("D12 PASS");
+    }
+}
+```
+
+### `D13InsertInterval.java`
+
+```java
+/*
+ * 13 · INSERT INTERVAL  —  the O(n) three-zone sweep
+ *
+ * Input is ALREADY sorted + non-overlapping. Insert newInterval and merge:
+ *   1) BEFORE — copy intervals ending before new.start   (no overlap)
+ *   2) MERGE  — absorb every interval whose start <= new.end
+ *              new = [min(..., start), max(..., end)]
+ *   3) AFTER  — append the merged interval, then the rest.
+ *
+ * KEY INSIGHT to state out loud: because intervals are sorted and disjoint,
+ * the overlaps form ONE contiguous run — no interleaving possible. So a
+ * single linear pass over the three zones is O(n); do NOT append+re-merge
+ * (that's O(n log n) and shows you didn't exploit the sorted invariant).
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why can't overlaps be split into two runs?"  → if X overlaps new,
+ *      and new overlaps Y, continuity forces X and Y adjacent in sorted
+ *      order; a gap between them would contradict non-overlap.
+ *   Q: "Why compare intervals[i].end < new.start (strict) not <="?  →
+ *      touching intervals [1,2],[3,5] are NOT overlapping; merge only when
+ *      intervals[i].start <= new.end.
+ */
+import java.util.ArrayList;
+import java.util.List;
+
+public class D13InsertInterval {
+
+    public static int[][] insert(int[][] intervals, int[] newI) {
+        List<int[]> res = new ArrayList<>();
+        int i = 0, n = intervals.length, s = newI[0], e = newI[1];
+
+        while (i < n && intervals[i][1] < s) res.add(intervals[i++]);   // BEFORE
+
+        while (i < n && intervals[i][0] <= e) {                         // MERGE run
+            s = Math.min(s, intervals[i][0]);
+            e = Math.max(e, intervals[i][1]);
+            i++;
+        }
+        res.add(new int[]{s, e});                                       // the merged blob
+
+        while (i < n) res.add(intervals[i++]);                          // AFTER
+
+        return res.toArray(new int[0][]);
+    }
+
+    public static void main(String[] args) {
+        int[][] g1 = insert(new int[][]{{1,3},{6,9}}, new int[]{2,5});
+        assert g1.length == 2 && g1[0][0] == 1 && g1[0][1] == 5 && g1[1][0] == 6 && g1[1][1] == 9;
+
+        int[][] g2 = insert(new int[][]{{1,2},{3,5},{6,7},{8,10},{12,16}}, new int[]{4,8});
+        // merge [3,5],[4,8],[6,7],[8,10] → [3,10]; keep [1,2],[12,16]
+        assert g2.length == 3 && g2[0][0] == 1 && g2[0][1] == 2
+            && g2[1][0] == 3 && g2[1][1] == 10 && g2[2][0] == 12 && g2[2][1] == 16;
+
+        int[][] g3 = insert(new int[][]{}, new int[]{5,7});             // empty input
+        assert g3.length == 1 && g3[0][0] == 5 && g3[0][1] == 7;
+
+        int[][] g4 = insert(new int[][]{{1,5}}, new int[]{0,0});        // insert before
+        assert g4.length == 2 && g4[0][0] == 0 && g4[0][1] == 0 && g4[1][0] == 1 && g4[1][1] == 5;
+
+        int[][] g5 = insert(new int[][]{{1,5}}, new int[]{6,9});        // insert after
+        assert g5.length == 2 && g5[0][0] == 1 && g5[0][1] == 5 && g5[1][0] == 6 && g5[1][1] == 9;
+
+        System.out.println("insert([1,3],[6,9] + [2,5]) = [1,5][6,9]");
+        System.out.println("insert([[1,2],[3,5],[6,7],[8,10],[12,16]] + [4,8]) = [1,2][3,10][12,16]");
+        System.out.println("D13 PASS");
+    }
+}
+```
+
+### `D14LongestValidParentheses.java`
+
+```java
+/*
+ * 14 · LONGEST VALID PARENTHESES  —  index-anchored stack + sentinel base
+ *
+ * Classic "isValid" pushes '(' and pops on ')'. For the LONGEST valid
+ * substring we must also know WHERE each unmatched char sat. Seed the stack
+ * with sentinel -1 so there is ALWAYS a baseline beneath the current run:
+ *
+ *   for i, c: '(' → push i        ')' → pop
+ *       after pop: if stack empty → push i (new baseline)
+ *                  else best = max(best, i - stack.peek())
+ *
+ *   stack.peek() is the index of the LAST UNMATCHED char, so
+ *   i - stack.peek() = length of the valid run ending at i.
+ *
+ *   )()()) : s=-1
+ *     i0 ')' pop(empty) → push 0 (base)        best 0
+ *     i1 '(' push 1                            [0,1]
+ *     i2 ')' pop 1 → base still 0 → best=2     [0]
+ *     i3 '(' push 3                            [0,3]
+ *     i4 ')' pop 3 → base 0 → best=4           [0]
+ *     i5 ')' pop 0(empty) → push 5             best 4 ✓
+ *
+ * FOLLOW-UP (offer it): O(1)-space left-right counting — count '(' / ')';
+ * reset both on a mismatch; do both directions to catch both imbalances.
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why sentinel -1?"  → it's the index BEFORE position 0, so a match
+ *      ending at i measures i - (-1) = i+1 (a full early run).
+ *   Q: "Why index-anchored instead of char stack?" → after matching we need
+ *      a REMOTE anchor (where the run last broke), not just the matched char.
+ */
+public class D14LongestValidParentheses {
+
+    public static int longestValidParentheses(String s) {
+        java.util.ArrayDeque<Integer> st = new java.util.ArrayDeque<>();
+        st.push(-1);                                   // sentinel base
+        int best = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') st.push(i);
+            else {
+                st.pop();                              // match — or pops sentinel
+                if (st.isEmpty()) st.push(i);          // unmatched ')' → new base
+                else best = Math.max(best, i - st.peek());
+            }
+        }
+        return best;
+    }
+
+    // O(1) space variant: two passes, reset on imbalance.
+    public static int longestValidParenthesesO1(String s) {
+        int left = 0, right = 0, best = 0;
+        for (int i = 0; i < s.length(); i++) {         // left → right
+            if (s.charAt(i) == '(') left++; else right++;
+            if (left == right) best = Math.max(best, 2 * right);
+            else if (right > left) { left = 0; right = 0; }
+        }
+        left = right = 0;
+        for (int i = s.length() - 1; i >= 0; i--) {    // right → left catches "(()"
+            if (s.charAt(i) == '(') left++; else right++;
+            if (left == right) best = Math.max(best, 2 * left);
+            else if (left > right) { left = 0; right = 0; }
+        }
+        return best;
+    }
+
+    public static void main(String[] args) {
+        assert longestValidParentheses("(())") == 4;
+        assert longestValidParentheses(")()())") == 4;     // the LeetCode classic
+        assert longestValidParentheses("(()") == 2;        // left-imbalanced
+        assert longestValidParentheses(")(") == 0;
+        assert longestValidParentheses("()(()") == 2;      // embedded valid run
+        assert longestValidParentheses("") == 0;
+
+        assert longestValidParenthesesO1("(()") == 2;      // the pass that catches this
+        assert longestValidParenthesesO1(")()())") == 4;
+        assert longestValidParenthesesO1("((()))") == 6;
+
+        System.out.println("longestValidParentheses(\"(()\")  = " + 2);
+        System.out.println("longestValidParentheses(\")()())\") = " + 4);
+        System.out.println("longestValidParentheses(\"((()))\") = " + 6);
+        System.out.println("D14 PASS");
+    }
+}
+```
+
+### `D15RegexMatching.java`
+
+```java
+/*
+ * 15 · REGULAR EXPRESSION MATCHING  —  the "* ·" 2D DP (LeetCode 10)
+ *
+ * dp[i][j] = does text s[:i] match pattern p[:j]?  (dp[0][0] = true)
+ * Scan the PATTERN (j is the driving axis):
+ *
+ *   if p[j-1] is a letter or '.'  → dp[i][j] = dp[i-1][j-1] && match(s[i-1], p[j-1])
+ *   if p[j-1] == '*'  (preceded by c = p[j-2]):
+ *        zero times:  dp[i][j]  |= dp[i][j-2]                       (skip c*)
+ *        ≥1 times:    dp[i][j]  |= dp[i-1][j] && match(s[i-1], c)
+ *
+ * THE THREE TRAPS:
+ *   1) empty prefixes — "a*b*" matches "" because each * can skip → dp[0][j]
+ *      must be fillable; base row dp[0][0] = T only.
+ *   2) '*' never leads a pairing — it always follows c, so j-2 is safe.
+ *   3) the ≥1-times rule uses dp[i-1][j] (SAME column), stretching c* across
+ *      many text chars — that's why "c*" matches "ccccc".
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why not greedy single-pass?"  → the * can either skip or consume;
+ *      the choice at each * affects every later state → overlapping
+ *      subproblems → memoize the (i,j) state.
+ *   Q: "Space optimize?"  → 1D row [j] recomputed each i (O(n)); note '*' needs
+ *      dp[i-1][j] and dp[i][j-2], both reachable in one row pass.
+ */
+public class D15RegexMatching {
+
+    public static boolean isMatch(String s, String p) {
+        int m = s.length(), n = p.length();
+        boolean[][] dp = new boolean[m + 1][n + 1];
+        dp[0][0] = true;
+
+        // empty-text base row: "a*b*" state fills via the j-2 skip rule
+        for (int j = 2; j <= n; j++)
+            if (p.charAt(j - 1) == '*') dp[0][j] = dp[0][j - 2];
+
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                char pc = p.charAt(j - 1);
+                if (pc == '*') {
+                    char c = p.charAt(j - 2);                      // char before *
+                    // zero times (skip)   OR   one+ times (stretch)
+                    dp[i][j] = dp[i][j - 2]
+                            || (boolMatch(s.charAt(i - 1), c) && dp[i - 1][j]);
+                } else {
+                    dp[i][j] = boolMatch(s.charAt(i - 1), pc) && dp[i - 1][j - 1];
+                }
+            }
+        }
+        return dp[m][n];
+    }
+
+    private static boolean boolMatch(char sc, char pc) {   // '.' = any single char
+        return pc == '.' || sc == pc;
+    }
+
+    public static void main(String[] args) {
+        assert !isMatch("aa", "a");            // a doesn't cover aa
+        assert isMatch("aa", "a*");            // one a* covers both
+        assert isMatch("ab", ".*");            // .* = any run
+        assert isMatch("aab", "c*a*b");        // c* zero, a*b
+        assert isMatch("mississippi", "mis*is*p*.") == false;
+        assert isMatch("mississippi", "mis*is*ip*.");
+        assert isMatch("", "a*b*");            // empty text, both star-skip
+        assert isMatch("", "");
+
+        System.out.println("isMatch(\"aa\", \"a*\")     = true");
+        System.out.println("isMatch(\"ab\", \".*\")     = true");
+        System.out.println("isMatch(\"aab\", \"c*a*b\") = true");
+        System.out.println("isMatch(\"xaabyc\", \"xa*b.c\") = " + isMatch("xaabyc", "xa*b.c"));
+        System.out.println("D15 PASS");
     }
 }
 ```
