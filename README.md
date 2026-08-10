@@ -17,7 +17,7 @@ Every diagram is rendered inline as hand-drawn-style SVG (the Excalidraw pastel+
 1. [Roadmap · Build Sequence](#roadmap--build-sequence)
 2. [Phase 1 · Foundations](#phase-1--foundations) — Complexity ✅, Complexity Mastery ✅, Recursion ✅ *(each + 🗣️ Q&A)*
 3. [Phase 2 · How to Think](#phase-2--how-to-think) — S.H.A.R.P. ✅, Pattern Recognition ✅
-4. [Phase 3 · Data Structures](#phase-3--data-structures) — Arrays, Strings, Hash Maps, Linked Lists, Stacks & Queues, Heaps, Trees, Graphs, Trie, Union-Find
+4. [Phase 3 · Data Structures](#phase-3--data-structures) — Arrays, Strings, Hash Maps, Linked Lists, Stacks & Queues, Heaps, Trees, Graphs, Trie, Union-Find, Matrix/2D Traversal
 5. [Phase 4 · Algorithms](#phase-4--algorithms) — Two Pointers, Sliding Window, Binary Search, Backtracking, Greedy, DP, Graph Algorithms, Sorting & Searching, Bit Manipulation, Math Tricks
 6. [Phase 5 · The Interview](#phase-5--the-interview) — How to Answer, Dry-Run, Company Breakdown, Interviewer Psychology, Behavioral, Question Bank, **The Java Edge**
 7. [Reference Solutions · 12 Verified (Java)](#reference-solutions-12-verified)
@@ -914,7 +914,9 @@ flowchart TD
     Q1 -- "yes" --> W["Sliding Window / Prefix Sum"]
     Q1 -- "no" --> Q2{"Pair or triplet sums + order?"}
     Q2 -- "yes" --> T["Two Pointers or Hash Map"]
-    Q2 -- "no" --> Q3{"Minimum X such that f(X)?"}
+    Q2 -- "no" --> Q2B{"2D grid / matrix?"}
+    Q2B -- "yes" --> MT["Matrix traversal (see Matrix module)"]
+    Q2B -- "no" --> Q3{"Minimum X such that f(X)?"}
     Q3 -- "yes" --> B["Binary Search on Answer"]
     Q3 -- "no" --> Q4{"Generate ALL possibilities?"}
     Q4 -- "yes" --> BT["Backtracking"]
@@ -970,6 +972,11 @@ flowchart TD
 | You see | Reach for |
 |---------|-----------|
 | "connected", "prerequisites/order", "shortest path", "islands", "reachable", "dependency", "courses", "transformation (word ladder)" | BFS / DFS / topo / Dijkstra / union-find |
+
+##### Matrix / 2D array
+| You see | Reach for |
+|---------|-----------|
+| "rotate / shift grid", "spiral", "valid sudoku / board", "matrix zeroes", "grid with direction changes", "walk the board", "row/col sorted" | [Matrix module](#sec-matrix): transpose, layer peel, flags, dir pointers |
 
 ---
 
@@ -2683,6 +2690,103 @@ A: "Only the root of the smaller tree points to the root of the bigger one. You 
 A: "BFS counts components in O(V+E) but needs the full adjacency built first — expensive when edges arrive dynamically. Union-Find adds edges one at a time and queries connectivity instantly, which mirrors how these problems actually present (pairwise relationships)."
 
 </details>
+
+
+<a id="sec-matrix"></a>
+### 11 · Matrix / 2D-Array Traversal — rotate, spiral, walking grids
+
+> Matrices are **arrays of arrays with a coordinate system**, and most interviewers treat them as a distinct pattern family: *"rotate/shift in place"*, *"read in a spiral"*, *"walk the grid with direction changes"*, *"check row/col/box rules"*. The pattern is the **row × col index math** — learn it once and Rotate Image, Spiral Matrix, Set Matrix Zeroes, and Valid Sudoku become mechanical.
+
+---
+
+#### 1. INTUITION — a grid is just 2D indexing
+
+A matrix `M` of `R` rows × `C` cols is `M[r][c]`. The two moves you'll reuse everywhere:
+
+```
+right (+c)   down (+r)   left (-c)   up (-r)
+(R,C)= (r,    c+1)   (r+1, c)   (r, c-1)   (r-1, c)
+```
+
+**The transpose trick:** `M[r][c] ↔ M[c][r]` (swap across the main diagonal) is the engine behind **Rotate Image** — rotate 90° clockwise = *transpose, then reverse each row*. Rotate 270° = *transpose, then reverse each column*. Rotate 180° = *reverse rows then reverse cols*.
+
+**The "layer" trick:** spiral reads = peel the **outer ring** (top row → right col → bottom row reversed → left col reversed), then recurse into the inner ring. Same rings appear in rotating a matrix by 90° with O(1) extra space (swap the 4 cells of each ring).
+
+---
+
+#### 2. Complexities — and the derivation you'll give
+
+- **Access** `M[r][c]`: O(1) — in Java it's an `int[][]` (one pointer to `R` arrays, each an allocation); row-major order means consecutive columns are cache-adjacent.
+- **Traverse all cells:** O(R·C) — you MUST touch every cell to read a matrix.
+- **In-place transforms:** O(R·C) time, O(1) extra space *when* you can do ring/cell swaps (rotate, transpose). Anything needing a visited set or output matrix is O(R·C) space.
+
+**Talk track:** *"A matrix problem is O(R·C) — I have to visit every cell. The trick is making the passes structured so each cell is touched a constant number of times (one pass = count, two passes = prefix sums) and the transform is in-place."*
+
+---
+
+#### 3. THE SIGNAL TABLE (problem → approach)
+
+| Problem | Signal | Approach |
+|---------|--------|----------|
+| Rotate Image (48) | "rotate 90° in place" | transpose + reverse rows (ring swaps for O(1) space) |
+| Spiral Matrix (54) | "spiral order" | peel layers / direction pointers `[0,1,0,-1]` + `[1,0,-1,0]` |
+| Set Matrix Zeroes (73) | "if cell is 0 → its row+col become 0" | use first row/col as flags, then mark in reverse |
+| Valid Sudoku (36) | "no dupes in row/col/box" | 3 hash-sets / box index `(r/3)*3 + c/3` |
+| Search a 2D Matrix (74) | "sorted rows, sorted cols / row-first" | treat as 1D sorted array of length R·C (binary search) |
+| Word Search (79) | "find word on board" | DFS + backtracking on grid (see backtracking module) |
+| Number of Islands (200) | "connected 1s" | BFS/DFS flood fill on grid |
+| Rotting Oranges (994) | "spread to neighbors" | BFS multi-source from all rotten cells |
+| Diagonal Traverse (498) | "read along diagonals / zigzag" | walk r,c with direction flips at edges |
+
+---
+
+#### 4. The spiral walk — the canonical "direction flips" pattern
+
+Keep `top, bottom, left, right` as the **living boundaries**; after finishing a side, shrink it. When pointers cross, you're done.
+
+```
+top  → → → → → →
+     ↑1        ↓2        layer 1: top row [left→right], right col [top+1→bottom],
+     ↑         ↓                  bottom row [right-1→left], left col [bottom-1→top+1]
+top' (inner) ...
+```
+
+**Talk track:** *"I hold four boundaries. I sweep the top row left→right and move `top` down; sweep the right column top→bottom and move `right` left; sweep the bottom row; sweep the left column; repeat. The guard is: after each shrink, ensure the boundaries haven't crossed."*
+
+---
+
+#### 5. Set Matrix Zeroes — the "first row/col as flags" pattern
+
+**Problem:** if `M[r][c] == 0`, zero out the *entire* row `r` and column `c`. In-place, O(1) extra memory.
+
+**Why O(1) works:** instead of an O(R·C) flag array, use **row 0 and col 0 as the flag storage** for every other row/col. First pass: if `M[r][c]==0`, set `M[r][0]=0` and `M[0][c]=0`. Second pass (bottom-right → top-left, so you don't clobber the flags): zero the flagged rows/cols. Handle the real `M[0][0]` cell and its row/col separately — that's the trap interviewers watch for.
+
+**Dry run** on a 3×3:
+```
+1 1 1        1 0 1        flags: row1 & col1 are zero
+1 0 1   →    0 0 0        then zero row/col from flags, preserving row0/col0
+1 1 1        1 0 1
+```
+Reserve flags happen BEFORE the zero-fill pass. This "borrow storage from the input" trick also powers in-place transpose.
+
+---
+
+#### 6. Matrix pitfalls (interview-real)
+
+- **Bounds-check every cell** — `0 <= r < R && 0 <= c < C` before each neighbor move; grid-BFS/DFS crashes without it.
+- **Transpose ≠ rotate** — rotating 90° needs transpose **AND** reverse-per-row; forgetting half is a classic partial answer.
+- **Marker collisions** — when using sentinel values (e.g. `-1` to mark visited) make sure the sentinel can't be a legit input (use a boolean `visit` grid, or mark with a value that changes meaning).
+- **Row vs column-major mental slips** — `M[r][c]` is row-then-col; a "move down" is `r+1`, "move right" is `c+1`. Swapping these is the #1 off-by-one in matrix loops.
+
+---
+
+#### 7. Interview talk-track
+
+> "A matrix is just an array of arrays — the coordinate math is the same every time. For Rotate Image I'll transpose then reverse each row: each cell moves `[r][c] → [c][n-1-r]`. For Set Matrix Zeroes I need O(1) space, so I'll flag the first row and first column, then fill backwards so I never overwrite my own flags. Bounds-check every neighbor, and every cell is touched O(1) times, so it's O(R·C)."
+
+---
+
+**Next:** [Two Pointers — pairing, searching, and in-place in sorted space](#sec-two-pointers)
 
 
 ## Phase 4 · Algorithms
@@ -5166,6 +5270,9 @@ A: "Have one-line answers for the big four: Customer Obsession, Ownership, Deliv
 | 20 | `[H]` Median of Two Sorted Arrays | binary search on partition | cut in both arrays; O(log min) |
 | 21 | `[H]` Trapping Rain Water | two pointers / stack | water = min(maxL,maxR) - h |
 | 22 | `[H]` Edit Distance | DP 2D | insert/delete/replace |
+| 23 | `[M]` Rotate Image | matrix transpose + reverse rows | in-place ring swaps, O(1) space |
+| 24 | `[M]` Spiral Matrix | matrix layer peel / direction flips | shrink top/bottom/left/right, stop when crossed |
+| 25 | `[M]` Valid Sudoku | matrix row/col/box check | box index `(r/3)*3 + c/3` |
 
 ---
 
@@ -5199,6 +5306,7 @@ A: "Have one-line answers for the big four: Customer Obsession, Ownership, Deliv
 | 24 | `[M]` Number of Provinces | union-find | union on edges |
 | 25 | `[M]` Accounts Merge | union-find emails | union accounts sharing email |
 | 26 | `[M]` Find All Anagrams in a String | sliding-window freq | array[26] counts equal |
+| 27 | `[M]` Set Matrix Zeroes | matrix first-row/col flags | mark flags backward pass |
 
 ---
 
