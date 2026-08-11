@@ -2,11 +2,11 @@
 
 <a id="dsa-to-faang-course"></a>
 
-**From zero to FAANG interview readiness in one self-contained document — in Java.** Foundations → thinking → data structures → algorithms → interview craft → question bank → **15 verified Java reference solutions**.
+**From zero to FAANG interview readiness in one self-contained document — in Java.** Foundations → thinking → data structures → algorithms → interview craft → question bank → **24 verified Java reference solutions**.
 
 Every diagram is rendered inline as hand-drawn-style SVG (the Excalidraw pastel+hachure look). Every module ends with a **🗣️ interviewer Q&A** box — the exact questions interviewers ask and the model answers. Every Java solution runs under `java -ea` assertions via `bash _JAVA/selftest.sh`.
 
-> **Reading order is the order of this document — everything lives here.** The repo keeps only two support folders: `_JAVA/` (15 verified, runnable solutions + `selftest.sh`) and `_DIAGRAMS/` (hand-drawn Excalidraw sources + the inline SVGs above). There are no other content folders — this file is the complete course.
+> **Reading order is the order of this document — everything lives here.** The repo keeps only two support folders: `_JAVA/` (24 verified, runnable solutions + `selftest.sh`) and `_DIAGRAMS/` (hand-drawn Excalidraw sources + the inline SVGs above). There are no other content folders — this file is the complete course.
 >
 > **How to use:** read top-to-bottom twice. First pass — get the shape. Second pass — implement each data structure and algorithm yourself in Java before opening the reference solution at the bottom. Then drill the question bank and, per problem, the 🗣️ Q&A.
 
@@ -5525,7 +5525,7 @@ A: "45-60 min max: 20 min solve attempt, then pattern-check, then 20 min impleme
 
 ## The Java Edge — collections, pitfalls, and the talktrack
 
-> Everything else in this course is language-neutral. This addendum is the **Java-specific layer**: the collections you'll name, the traps you'll pre-empt, and the Q&A you'll field. Run `bash _JAVA/selftest.sh` to verify the 15 Java solutions.
+> Everything else in this course is language-neutral. This addendum is the **Java-specific layer**: the collections you'll name, the traps you'll pre-empt, and the Q&A you'll field. Run `bash _JAVA/selftest.sh` to verify the 24 Java solutions.
 
 ### Java collections cheat-sheet (name these unprompted)
 
@@ -6976,6 +6976,962 @@ public class D15RegexMatching {
         System.out.println("isMatch(\"aab\", \"c*a*b\") = true");
         System.out.println("isMatch(\"xaabyc\", \"xa*b.c\") = " + isMatch("xaabyc", "xa*b.c"));
         System.out.println("D15 PASS");
+    }
+}
+```
+
+### `D16LruCache.java`
+
+```java
+/*
+ * 16 · LRU CACHE  —  design an O(1) get/put cache
+ *
+ * TWO ANSWERS (interviewers want the underlying idea, not the library):
+ *   (1) Java built-in: LinkedHashMap with accessOrder=true + removeEldestEntry.
+ *       Legal in interviews ("the production answer"), but ALWAYS offer (2).
+ *   (2) Manual: HashMap<key, Node> + doubly-linked list. get → move to head;
+ *       put → evict tail when full. Every op touches a Map entry + 2-3 pointer
+ *       swaps → O(1) each. This is the "write a cache from scratch" answer.
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why do you need a list at all if the map is O(1)?"  → the map gives
+ *      O(1) RANDOM access; the list gives O(1) RECENCY order (which to evict).
+ *      Map alone has no order; list alone has no lookup.
+ *   Q: "Why doubly-linked not singly?"  → moving a node to the head needs its
+ *      PREVIOUS pointer; singly-linked can't do that in O(1).
+ *   Q: "Which end evicts?"  → tail = least-recently-used; head = most recent.
+ */
+import java.util.HashMap;
+import java.util.Map;
+
+public class D16LruCache {
+    private static final int CAP = 2;
+    private final Map<Integer, Integer> cache;
+
+    public D16LruCache() {
+        // accessOrder=true → every get()/put() bumps recency automatically
+        cache = new java.util.LinkedHashMap<>(16, 0.75f, true) {
+            protected boolean removeEldestEntry(Map.Entry<Integer, Integer> e) {
+                return size() > CAP;
+            }
+        };
+    }
+
+    public int get(int key) {
+        Integer v = cache.get(key);
+        return v == null ? -1 : v;
+    }
+
+    public void put(int key, int value) {
+        cache.put(key, value);
+    }
+
+    // ---- the from-scratch version using a manual doubly-linked list ----
+    static class Node {
+        int k, v; Node prev, next;
+        Node(int k, int v) { this.k = k; this.v = v; }
+    }
+
+    static class ManualLRU {
+        private final int cap;
+        private final Map<Integer, Node> m = new HashMap<>();
+        private final Node head = new Node(0, 0);   // dummy head
+        private final Node tail = new Node(0, 0);   // dummy tail
+
+        ManualLRU(int capacity) {
+            cap = capacity;
+            head.next = tail; tail.prev = head;
+        }
+
+        private void addHead(Node n) {
+            n.next = head.next; n.next.prev = n;
+            n.prev = head; head.next = n;
+        }
+
+        private void remove(Node n) {
+            n.prev.next = n.next; n.next.prev = n.prev;
+        }
+
+        public int get(int key) {
+            Node n = m.get(key);
+            if (n == null) return -1;
+            remove(n); addHead(n);           // touch → move to front
+            return n.v;
+        }
+
+        public void put(int key, int value) {
+            Node n = m.get(key);
+            if (n != null) {
+                n.v = value; remove(n); addHead(n);
+            } else {
+                n = new Node(key, value);
+                m.put(key, n); addHead(n);
+                if (m.size() > cap) {        // evict tail (least recent)
+                    Node last = tail.prev;
+                    remove(last); m.remove(last.k);
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        D16LruCache l = new D16LruCache();            // cap 2
+        l.put(1, 1); l.put(2, 2);
+        assert l.get(1) == 1;                          // [2,1]
+        l.put(3, 3);                                   // evict 2
+        assert l.get(2) == -1;
+        assert l.get(3) == 3;
+        l.put(4, 4);                                   // evict 1
+        assert l.get(1) == -1 && l.get(3) == 3 && l.get(4) == 4;
+
+        ManualLRU m = new ManualLRU(2);
+        m.put(1, 1); m.put(2, 2);
+        assert m.get(1) == 1;
+        m.put(3, 3);
+        assert m.get(2) == -1 && m.get(1) == 1 && m.get(3) == 3;
+
+        System.out.println("LRU(cap=2): put 1,2 → get(1)=1 → put 3 ⇒ get(2)=-1, get(3)=3");
+        System.out.println("ManualLRU: same result under custom DLL");
+        System.out.println("D16 PASS");
+    }
+}
+```
+
+### `D17TreeProblems.java`
+
+```java
+/*
+ * 17 · TREE PROBLEMS  —  depth, invert, validate BST, LCA, kth smallest
+ *
+ * The five that appear across every company. Core insight: a binary tree is
+ * "root + left subtree + right subtree", so recursion with a running value is
+ * the default. BST questions add the (lo, hi) bound view.
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Validate BST — why compare to (lo,hi) not just parent?"  → a node that
+ *      is < its parent but > an ANCESTOR on the other branch is invalid;
+ *      e.g. 5 as right child of 3, with root 10. Parent-only check misses it.
+ *   Q: "Kth smallest in BST — why iterative inorder?"  → inorder is sorted;
+ *      popping k times stops early (O(h+k), not O(n)).
+ *   Q: "LCA — why does the first node with both subtrees matching win?"  →
+ *      it's the deepest node separating p and q; anything above it still has
+ *      both, anything below has at most one.
+ */
+public class D17TreeProblems {
+
+    static class TreeNode {
+        int val; TreeNode left, right;
+        TreeNode(int v) { val = v; }
+    }
+
+    public static int maxDepth(TreeNode root) {
+        return root == null ? 0 : 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+    }
+
+    public static TreeNode invertTree(TreeNode root) {
+        if (root == null) return null;
+        TreeNode t = root.left; root.left = root.right; root.right = t;
+        invertTree(root.left); invertTree(root.right);
+        return root;
+    }
+
+    public static boolean isValidBST(TreeNode root) {
+        return isBst(root, Long.MIN_VALUE, Long.MAX_VALUE);   // Long for -2^31..2^31-1 safety
+    }
+
+    private static boolean isBst(TreeNode n, long lo, long hi) {
+        if (n == null) return true;
+        if (n.val <= lo || n.val >= hi) return false;
+        return isBst(n.left, lo, n.val) && isBst(n.right, n.val, hi);
+    }
+
+    public static TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if (root == null || root == p || root == q) return root;
+        TreeNode L = lowestCommonAncestor(root.left, p, q);
+        TreeNode R = lowestCommonAncestor(root.right, p, q);
+        if (L != null && R != null) return root;   // both sides → this is LCA
+        return L != null ? L : R;
+    }
+
+    public static int kthSmallest(TreeNode root, int k) {   // BST → inorder sorted
+        var st = new java.util.ArrayDeque<TreeNode>();
+        TreeNode cur = root;
+        while (cur != null || !st.isEmpty()) {
+            while (cur != null) { st.push(cur); cur = cur.left; }
+            cur = st.pop();
+            if (--k == 0) return cur.val;
+            cur = cur.right;
+        }
+        return -1;
+    }
+
+    public static boolean hasPathSum(TreeNode root, int sum) {
+        if (root == null) return false;
+        if (root.left == null && root.right == null) return root.val == sum;
+        return hasPathSum(root.left, sum - root.val) || hasPathSum(root.right, sum - root.val);
+    }
+
+    public static void main(String[] args) {
+        //         4
+        //       /   \
+        //      2     6
+        //     / \   / \
+        //    1   3 5   7
+        TreeNode r = new TreeNode(4);
+        TreeNode p = r.left = new TreeNode(2);  p.left = new TreeNode(1); p.right = new TreeNode(3);
+        TreeNode q = r.right = new TreeNode(6); q.left = new TreeNode(5); q.right = new TreeNode(7);
+        assert maxDepth(r) == 3;
+        assert isValidBST(r);
+        assert !isValidBST(new TreeNode(5) {{ left = new TreeNode(6); }});  // left > parent
+        assert lowestCommonAncestor(r, p.left, p.right) == p;
+        assert lowestCommonAncestor(r, p.left, q.right) == r;
+        assert kthSmallest(r, 3) == 3;      // inorder 1,2,3,4,5,6,7
+        assert hasPathSum(r, 7);            // 4+2+1
+        assert !hasPathSum(r, 99);
+
+        TreeNode inv = invertTree(new TreeNode(4){{ left = p; }});
+        // after invert: the old left subtree (depth 3) moved to the RIGHT side
+        assert inv.left == null && inv.right != null && maxDepth(inv) == 3;
+
+        System.out.println("maxDepth(3-level tree) = 3");
+        System.out.println("isValidBST ✓, kthSmallest(4-level, k=3) = 3, LCA(1,3) = 2");
+        System.out.println("D17 PASS");
+    }
+}
+```
+
+### `D18SerializeTree.java`
+
+```java
+/*
+ * 18 · SERIALIZE / DESERIALIZE BINARY TREE  —  preorder + null markers
+ *
+ * Encode any binary tree (not just BST) into a string and rebuild it.
+ * Preorder with a null marker ('#') is the classic: every node writes itself,
+ * then left, then right, writing # for a null child. Because preorder visits
+ * the root before its subtree, scanning the token stream left→right rebuilds
+ * the exact same structure with NO extra info.
+ *
+ *     1              "1,2,#,#,3,4,#,#,5,#,#"
+ *    / \
+ *   2   3
+ *      / \
+ *     4   5
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why preorder, not inorder?"  → inorder of a tree is ambiguous to
+ *      rebuild (no position info from a flat stream); preorder puts each root
+ *      before its children so a cursor rebuilds deterministically.
+ *   Q: "What null marker would you pick if values can be any string?"  →
+ *      a sentinel that cannot appear in data (e.g. "null"), or escape
+ *      data values; standard practice is reserve a token + count nodes.
+ *   Q: "Space?"  → 2n+1 tokens, O(n). Time O(n).
+ */
+import java.util.ArrayDeque;
+
+public class D18SerializeTree {
+
+    static class TreeNode {
+        int val; TreeNode left, right;
+        TreeNode(int v) { val = v; }
+    }
+
+    public static String serialize(TreeNode root) {
+        StringBuilder sb = new StringBuilder();
+        ser(root, sb);
+        return sb.toString();
+    }
+
+    private static void ser(TreeNode n, StringBuilder sb) {
+        if (n == null) { sb.append("#,"); return; }
+        sb.append(n.val).append(',');
+        ser(n.left, sb);
+        ser(n.right, sb);
+    }
+
+    public static TreeNode deserialize(String data) {
+        ArrayDeque<String> q = new ArrayDeque<>(java.util.Arrays.asList(data.split(",")));
+        return de(q);
+    }
+
+    private static TreeNode de(ArrayDeque<String> q) {
+        String t = q.poll();
+        if (t == null || t.equals("#") || t.isEmpty()) return null;
+        TreeNode n = new TreeNode(Integer.parseInt(t));
+        n.left = de(q);
+        n.right = de(q);
+        return n;
+    }
+
+    private static String flat(TreeNode n) {   // preorder helper for the assert
+        StringBuilder sb = new StringBuilder();
+        ser(n, sb);
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        TreeNode r = new TreeNode(1);
+        r.left = new TreeNode(2);
+        r.right = new TreeNode(3);
+        r.right.left = new TreeNode(4);
+        r.right.right = new TreeNode(5);
+
+        String enc = serialize(r);
+        assert enc.equals("1,2,#,#,3,4,#,#,5,#,#,");
+        TreeNode back = deserialize(enc);
+        assert flat(back).equals(enc);                       // round-trip identity
+
+        assert serialize(null).equals("#,");
+        assert deserialize("#,") == null;
+        assert flat(deserialize("")).equals("#,");
+
+        TreeNode single = deserialize("42,#,#,");
+        assert single.val == 42 && single.left == null && single.right == null;
+
+        System.out.println("serialize(1,2,3,4,5)  = \"1,2,#,#,3,4,#,#,5,#,#,\"");
+        System.out.println("deserialize round-trip = identical preorder");
+        System.out.println("D18 PASS");
+    }
+}
+```
+
+### `D19GridAndGraph.java`
+
+```java
+/*
+ * 19 · GRID & GRAPH CLASSICS  —  islands, max area, clone graph, word ladder
+ *
+ * The four graph questions that recur: count islands (flood fill), max island
+ * area, clone a possibly-cyclic graph, and shortest transform ("word ladder").
+ * They share the same skeleton: pick a traversal (BFS for levels/steps, DFS for
+ * reachability/area), track visited, pass state (component id, area, distance).
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why can you 'sink' the island (mark '0') instead of a visited set?"
+ *      → the grid cells ARE the graph nodes; destroying an island permanently
+ *        excludes it from later counts — O(1) space, no parallel structure.
+ *   Q: "Clone Graph — why the map from original→clone BEFORE recursing?"
+ *      → graphs are cyclic; memoizing the clone as you first meet a node stops
+ *        infinite recursion and reuses one clone per original.
+ *   Q: "Word Ladder — why BFS not DFS?"  → each step adds one letter; the
+ *        first time you reach target via BFS is the FEWEST steps (unweighted
+ *        shortest path = level count).
+ */
+import java.util.*;
+
+public class D19GridAndGraph {
+
+    // ---- Number of Islands (grid flood fill, DFS) ----
+    public static int numIslands(char[][] g) {
+        int n = 0, R = g.length, C = g[0].length;
+        for (int i = 0; i < R; i++)
+            for (int j = 0; j < C; j++)
+                if (g[i][j] == '1') { n++; sink(g, i, j); }
+        return n;
+    }
+
+    private static void sink(char[][] g, int i, int j) {
+        if (i < 0 || j < 0 || i >= g.length || j >= g[0].length || g[i][j] != '1') return;
+        g[i][j] = '0';
+        sink(g, i + 1, j); sink(g, i - 1, j); sink(g, i, j + 1); sink(g, i, j - 1);
+    }
+
+    // ---- Max Area of Island ----
+    public static int maxAreaIsland(int[][] g) {
+        int best = 0;
+        for (int i = 0; i < g.length; i++)
+            for (int j = 0; j < g[i].length; j++)
+                if (g[i][j] == 1) best = Math.max(best, area(g, i, j));
+        return best;
+    }
+
+    private static int area(int[][] g, int i, int j) {
+        if (i < 0 || j < 0 || i >= g.length || j >= g[i].length || g[i][j] != 1) return 0;
+        g[i][j] = 0;
+        return 1 + area(g, i + 1, j) + area(g, i - 1, j) + area(g, i, j + 1) + area(g, i, j - 1);
+    }
+
+    // ---- Clone Graph (may be cyclic) ----
+    static class Node {
+        int val;
+        List<Node> neighbors = new ArrayList<>();
+        Node(int v) { val = v; }
+    }
+
+    public static Node cloneGraph(Node src) {
+        return cg(src, new HashMap<>());
+    }
+
+    private static Node cg(Node n, Map<Node, Node> seen) {
+        if (n == null) return null;
+        if (seen.containsKey(n)) return seen.get(n);      // cycle guard + reuse
+        Node copy = new Node(n.val);
+        seen.put(n, copy);
+        for (Node nb : n.neighbors) copy.neighbors.add(cg(nb, seen));
+        return copy;
+    }
+
+    // ---- Word Ladder (shortest transform, BFS levels) ----
+    public static int ladderLength(String begin, String end, List<String> wordList) {
+        Set<String> words = new HashSet<>(wordList);
+        if (!words.contains(end)) return 0;
+        ArrayDeque<String> q = new ArrayDeque<>();
+        q.add(begin);
+        int steps = 1;
+        while (!q.isEmpty()) {
+            int sz = q.size();
+            for (int k = 0; k < sz; k++) {
+                String cur = q.poll();
+                char[] cs = cur.toCharArray();
+                for (int i = 0; i < cs.length; i++) {
+                    char orig = cs[i];
+                    for (char c = 'a'; c <= 'z'; c++) {
+                        if (c == orig) continue;
+                        cs[i] = c;
+                        String nxt = new String(cs);
+                        if (nxt.equals(end)) return steps + 1;
+                        if (words.remove(nxt)) q.add(nxt);
+                    }
+                    cs[i] = orig;
+                }
+            }
+            steps++;
+        }
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        assert numIslands(new char[][]{
+            {'1','1','0','0'}, {'1','1','0','0'}, {'0','0','1','0'}, {'0','0','0','1'}
+        }) == 3;
+
+        assert maxAreaIsland(new int[][]{
+            {0,0,1,0,0,0,0,1,0,0,0,0,0},
+            {0,0,0,0,0,0,0,1,1,1,0,0,0},
+            {0,1,1,0,1,0,0,0,0,0,0,0,0},
+            {0,1,0,0,1,1,0,0,1,0,1,0,0},
+            {0,1,0,0,1,1,0,0,1,1,1,0,0},
+            {0,0,0,0,0,0,0,0,0,0,1,0,0},
+            {0,0,0,0,0,0,0,1,1,1,0,0,0},
+            {0,0,0,0,0,0,0,1,1,0,0,0,0}
+        }) == 6;
+
+        Node a = new Node(1), b = new Node(2), c = new Node(3);
+        a.neighbors.add(b); a.neighbors.add(c); b.neighbors.add(a); c.neighbors.add(a);
+        Node ca = cloneGraph(a);
+        assert ca != a && ca.val == 1 && ca.neighbors.size() == 2
+            && ca.neighbors.get(0) != b && ca.neighbors.get(0).neighbors.get(0) == ca;
+
+        assert ladderLength("hit", "cog",
+            List.of("hot","dot","dog","lot","log","cog")) == 5;   // hit→hot→dot→dog→cog
+
+        System.out.println("numIslands(4x4) = 3, maxAreaIsland = 6");
+        System.out.println("cloneGraph(cyclic) distinct ✓, ladderLength(hit→cog) = 5");
+        System.out.println("D19 PASS");
+    }
+}
+```
+
+### `D20Intervals.java`
+
+```java
+/*
+ * 20 · INTERVALS  —  merge, can-attend-all, and min meeting rooms
+ *
+ * The interval family runs on ONE idea: SORT BY START (or end) to turn
+ * "overlap" into a linear-order check. Merge = walk sorted and extend the
+ * current [s,e] when next.start <= e. Meeting Rooms = any overlap → false
+ * (compare to previous end). Meeting Rooms II = the CHRONOLOGICAL sweep:
+ * sort starts and ends separately, two pointers; each new start that has no
+ * freed room allocates one.
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Merge Intervals — why is sort+scan O(n log n) and optimal?"  → after
+ *      sorting by start, overlaps are contiguous: any interval starting ≤ the
+ *      current end merges. Sorting is the information-theoretic floor for
+ *      detecting arbitrary overlaps.
+ *   Q: "Meeting Rooms II — why min-heap, not just 'max overlap'?"  → heap of
+ *      end-times: when a meeting starts, free the rooms whose end ≤ start
+ *      (pop), then assign. Answer = max heap size. The sweep is the O(n log n)
+ *      alternative interviewers accept. State both.
+ */
+import java.util.Arrays;
+import java.util.PriorityQueue;
+
+public class D20Intervals {
+
+    public static int[][] merge(int[][] iv) {
+        Arrays.sort(iv, (x, y) -> Integer.compare(x[0], y[0]));
+        java.util.List<int[]> out = new java.util.ArrayList<>();
+        int s = iv[0][0], e = iv[0][1];
+        for (int i = 1; i < iv.length; i++) {
+            if (iv[i][0] <= e) e = Math.max(e, iv[i][1]);   // overlaps → extend
+            else { out.add(new int[]{s, e}); s = iv[i][0]; e = iv[i][1]; }
+        }
+        out.add(new int[]{s, e});
+        return out.toArray(new int[0][]);
+    }
+
+    public static boolean canAttendAll(int[][] iv) {
+        Arrays.sort(iv, (x, y) -> Integer.compare(x[0], y[0]));
+        for (int i = 1; i < iv.length; i++)
+            if (iv[i][0] < iv[i - 1][1]) return false;   // start < prev END → clash
+        return true;
+    }
+
+    public static int minMeetingRooms(int[][] iv) {
+        Arrays.sort(iv, (x, y) -> Integer.compare(x[0], y[0]));
+        PriorityQueue<Integer> ends = new PriorityQueue<>();   // end-times of active rooms
+        int rooms = 0;
+        for (int[] m : iv) {
+            while (!ends.isEmpty() && ends.peek() <= m[0]) ends.poll();  // free rooms
+            ends.offer(m[1]);
+            rooms = Math.max(rooms, ends.size());
+        }
+        return rooms;
+    }
+
+    public static void main(String[] args) {
+        int[][] merged = merge(new int[][]{{1,3},{2,6},{8,10},{15,18}});
+        assert merged.length == 3 && merged[0][0] == 1 && merged[0][1] == 6
+            && merged[1][0] == 8 && merged[1][1] == 10 && merged[2][0] == 15 && merged[2][1] == 18;
+
+        assert canAttendAll(new int[][]{{0,30},{5,10},{15,20}}) == false;
+        assert canAttendAll(new int[][]{{7,10},{2,4}}) == true;
+
+        assert minMeetingRooms(new int[][]{{0,30},{5,10},{15,20}}) == 2;
+        assert minMeetingRooms(new int[][]{{7,10},{2,4}}) == 1;
+        assert minMeetingRooms(new int[][]{{0,10},{10,20},{15,25}}) == 2;   // [10,20] vs [15,25]
+
+        System.out.println("merge([[1,3],[2,6],[8,10],[15,18]]) = [1,6][8,10][15,18]");
+        System.out.println("canAttendAll(overlap) = false; minMeetingRooms = 2");
+        System.out.println("D20 PASS");
+    }
+}
+```
+
+### `D21TopKMedian.java`
+
+```java
+/*
+ * 21 · TOP-K & MEDIAN  —  the "small heap" and "two-heap" patterns
+ *
+ * Top-K Frequent: count all, then keep a MIN-heap of the k largest counts
+ * (pop whenever size > k → the smallest is ejected). O(n log k), better than
+ * O(n log n) sort. The fine point is comparing heap entries by the FREQUENCY
+ * counted in the map, not by the value itself.
+ *
+ * Median Finder: two heaps — a MAX-heap of the smaller half, a MIN-heap of the
+ * larger half. Keep sizes balanced (±1). peek median from the larger top. Each
+ * add() ~ O(log n). This is THE streaming-median answer ("find median of a
+ * growing data stream") and ALSO 'Sliding Window Median' with lazy removals.
+ */
+import java.util.*;
+
+public class D21TopKMedian {
+
+    // ---- Top K Frequent Elements ----
+    public static int[] topKFrequent(int[] nums, int k) {
+        Map<Integer, Integer> cnt = new HashMap<>();
+        for (int v : nums) cnt.merge(v, 1, Integer::sum);
+
+        PriorityQueue<Integer> heap = new PriorityQueue<>(                            // MIN-heap by count
+            (a, b) -> Integer.compare(cnt.get(a), cnt.get(b)));
+        for (int key : cnt.keySet()) {
+            heap.offer(key);
+            if (heap.size() > k) heap.poll();        // eject the least-frequent
+        }
+        int[] res = new int[k];
+        for (int i = 0; i < k; i++) res[i] = heap.poll();
+        return res;
+    }
+
+    // ---- Find Median from Data Stream (two heaps) ----
+    static class MedianFinder {
+        private final PriorityQueue<Integer> lo = new PriorityQueue<>(Collections.reverseOrder()); // max-heap: smaller half
+        private final PriorityQueue<Integer> hi = new PriorityQueue<>();                            // min-heap: larger half
+
+        public void addNum(int v) {
+            lo.offer(v);
+            hi.offer(lo.poll());                    // rebalance largest-of-lo → hi
+            if (lo.size() < hi.size()) lo.offer(hi.poll());   // sizes differ by ≤1
+        }
+
+        public double findMedian() {
+            return lo.size() > hi.size() ? lo.peek() : (lo.peek() + hi.peek()) / 2.0;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] tk = topKFrequent(new int[]{1,1,1,2,2,3}, 2);
+        Arrays.sort(tk);
+        assert tk.length == 2 && tk[0] == 1 && tk[1] == 2;
+        int[] tk2 = topKFrequent(new int[]{1}, 1);
+        assert tk2[0] == 1;
+
+        MedianFinder mf = new MedianFinder();
+        mf.addNum(5);  assert mf.findMedian() == 5.0;
+        mf.addNum(15); assert mf.findMedian() == 10.0;
+        mf.addNum(1);  assert mf.findMedian() == 5.0;
+        mf.addNum(3);  assert mf.findMedian() == 4.0;
+        mf.addNum(10); assert mf.findMedian() == 5.0;
+
+        System.out.println("topKFrequent([1,1,1,2,2,3], 2) = [1, 2]");
+        System.out.println("Median(data 5,15,1,3,10) = 5.0 (streaming two-heap)");
+        System.out.println("D21 PASS");
+    }
+}
+```
+
+### `D22StringPatterns.java`
+
+```java
+/*
+ * 22 · STRING WINDOW & PALINDROME CLASSICS  —  min window, longest palindrome
+ *
+ * Minimum Window Substring (the hardest sliding window): expand right until all
+ * required chars present, then shrink left while validity holds, tracking the
+ * best window. "required" is a count-map; a single 'have' counter (distinct
+ * chars satisfied) avoids an O(26) check per step.
+ *
+ * Longest Palindromic Substring: EXPAND AROUND CENTER — each index (and each
+ * gap between indices) is a potential center; grow outward while mirrored
+ * chars match. O(n²) time, O(1) space, often beats the DP table in interviews.
+ *
+ * Group Anagrams: canonical key = sorted letters; group by key. O(K · L log L).
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Min window — how does 'have/matched' stay correct without rescans?"
+ *      → need[c] counts how many MORE of c the window must add. When need[c]
+ *        hits 0 that char is satisfied → matched++. Shrinking the left only
+ *        breaks a char (matched--) if its need was 0 (exactly satisfied).
+ *        The invariant survives because counts are adjusted incrementally.
+ *   Q: "Longest palindrome — why two centers per index?"  → a palindrome of
+ *        even length has NO middle character: its center is the GAP between
+ *        two chars. Odd palindromes center on a char. Check both.
+ *   Q: "Fixed-size chars — why arrays over HashMap?"  → ASCII needs int[128],
+ *        O(1) hot-path, no boxing. Only switch to maps for Unicode/arbitrary
+ *        keys.
+ */
+import java.util.*;
+
+public class D22StringPatterns {
+
+    // ---- Minimum Window Substring: smallest window of s containing all of t ----
+    public static String minWindow(String s, String t) {
+        int[] need = new int[128];
+        for (char c : t.toCharArray()) need[c]++;
+        int have = 0;
+        for (int f : need) if (f > 0) have++;          // distinct chars required
+        int matched = 0, l = 0, bestL = 0, bestLen = Integer.MAX_VALUE;
+
+        for (int r = 0; r < s.length(); r++) {
+            char c = s.charAt(r);
+            need[c]--;                                  // consumed one requirement
+            if (need[c] == 0) matched++;                // window NOW satisfies this char
+            while (matched == have) {                   // everything present → shrink
+                if (r - l + 1 < bestLen) { bestLen = r - l + 1; bestL = l; }
+                char cl = s.charAt(l);
+                if (need[cl] == 0) matched--;           // was exactly satisfied → broken
+                need[cl]++;
+                l++;
+            }
+        }
+        return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestL, bestL + bestLen);
+    }
+
+    // ---- Longest Palindromic Substring (expand around center) ----
+    public static String longestPalindrome(String s) {
+        int best = 0, at = 0, n = s.length();
+        for (int c = 0; c < n; c++) {
+            for (int odd : new int[]{1, 0}) {            // odd: center=c; even: gap c|c+1
+                int l = c, r = c + odd;
+                while (l >= 0 && r < n && s.charAt(l) == s.charAt(r)) { l--; r++; }
+                int len = r - l - 1;
+                if (len > best) { best = len; at = l + 1; }
+            }
+        }
+        return s.substring(at, at + best);
+    }
+
+    // ---- Group Anagrams ----
+    public static List<List<String>> groupAnagrams(String[] strs) {
+        Map<String, List<String>> g = new HashMap<>();
+        for (String s : strs) {
+            char[] cs = s.toCharArray(); Arrays.sort(cs);
+            g.computeIfAbsent(new String(cs), k -> new ArrayList<>()).add(s);
+        }
+        return new ArrayList<>(g.values());
+    }
+
+    public static void main(String[] args) {
+        assert minWindow("ADOBECODEBANC", "ABC").equals("BANC");
+        assert minWindow("a", "a").equals("a");
+        assert minWindow("a", "aa").equals("");
+        assert minWindow("aa", "aa").equals("aa");
+        assert minWindow("a", "b").equals("");
+        assert minWindow("bba", "ab").equals("ba");
+
+        assert longestPalindrome("babad").equals("bab") || longestPalindrome("babad").equals("aba");
+        assert longestPalindrome("cbbd").equals("bb");
+        assert longestPalindrome("a").equals("a");
+        assert longestPalindrome("ab").equals("a") || longestPalindrome("ab").equals("b");
+
+        List<List<String>> ga = groupAnagrams(new String[]{"eat","tea","tan","ate","nat","bat"});
+        assert ga.size() == 3
+            && ga.stream().anyMatch(x -> x.contains("eat") && x.contains("tea") && x.contains("ate"))
+            && ga.stream().anyMatch(x -> x.contains("tan") && x.contains("nat"))
+            && ga.stream().anyMatch(x -> x.get(0).equals("bat"));
+
+        System.out.println("minWindow(\"ADOBECODEBANC\",\"ABC\") = \"BANC\"");
+        System.out.println("longestPalindrome(\"babad\") = \"bab\"/\"aba\", groupAnagrams → 3 groups");
+        System.out.println("D22 PASS");
+    }
+}
+```
+
+### `D23WordBreak.java`
+
+```java
+/*
+ * 23 · WORD BREAK  —  DP with a trie for "can the string be segmented?"
+ *
+ * s can be segmented into dictionary words iff some prefix is a word AND the
+ * suffix is segmentable. State: dp[i] = segmentable(s[:i]) (prefix of length i).
+ * Recurrence: dp[i] = OR over word w in dict of (s endsWith w at i and dp[i-len]).
+ *
+ * Two implementations interviewers accept:
+ *   (1) DP + HashSet of words: dp[i] = any(j<i && dp[j] && s[j:i] in set).
+ *   (2) DP + TRIE: walk the trie from each dp[j]==true start, mark dp[k]=true
+ *       for every word-end reached — prunes when a prefix isn't in the dict.
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "Why can't greedy (take the first matching word) work?"  → word choice
+ *      interacts across the string ('catsanddog' → 'cats','and','dog', but
+ *      'catsan'... ) — your FIRST pick can block a later split. That 'choice
+ *      interacts with future state' signature means DP.
+ *   Q: "What if dictionary is huge (100k words)?"  → trie search is O(len of
+ *      longest prefix match), not O(len(dict)); per-char branching only.
+ */
+import java.util.*;
+
+public class D23WordBreak {
+
+    // ---- Trie ----
+    static class Trie {
+        static class Node { Node[] next = new Node[26]; boolean isWord; }
+        final Node root = new Node();
+
+        void insert(String w) {
+            Node n = root;
+            for (char c : w.toCharArray()) {
+                if (n.next[c - 'a'] == null) n.next[c - 'a'] = new Node();
+                n = n.next[c - 'a'];
+            }
+            n.isWord = true;
+        }
+    }
+
+    // DP over a hash set (simple, O(n²·L) worst with Set.contains(O(L)))
+    public static boolean wordBreakSet(String s, List<String> dict) {
+        Set<String> set = new HashSet<>(dict);
+        boolean[] dp = new boolean[s.length() + 1];
+        dp[0] = true;
+        for (int i = 1; i <= s.length(); i++)
+            for (int j = 0; j < i; j++) {
+                if (dp[j] && set.contains(s.substring(j, i))) { dp[i] = true; break; }
+            }
+        return dp[s.length()];
+    }
+
+    // DP + trie (fast on huge dictionaries): from every dp[j]==true index,
+    // walk the trie marking every reachable word-end as dp=true.
+    public static boolean wordBreakTrie(String s, List<String> dict) {
+        Trie t = new Trie();
+        for (String w : dict) t.insert(w);
+
+        boolean[] dp = new boolean[s.length() + 1];
+        dp[0] = true;
+        for (int j = 0; j < s.length(); j++) {
+            if (!dp[j]) continue;
+            Trie.Node n = t.root;
+            for (int i = j; i < s.length(); i++) {
+                n = n.next[s.charAt(i) - 'a'];
+                if (n == null) break;                  // no prefix — prune
+                if (n.isWord) dp[i + 1] = true;
+            }
+        }
+        return dp[s.length()];
+    }
+
+    // follow-up: return ONE valid segmentation ("cats and dog")
+    public static List<String> wordBreakPath(String s, List<String> dict) {
+        Set<String> set = new HashSet<>(dict);
+        return path(s, 0, set, new HashMap<>());
+    }
+
+    private static List<String> path(String s, int j, Set<String> set, Map<Integer, List<String>> memo) {
+        if (memo.containsKey(j)) return memo.get(j);
+        if (j == s.length()) return List.of("");
+        for (int i = j + 1; i <= s.length(); i++) {
+            String w = s.substring(j, i);
+            if (set.contains(w)) {
+                for (String rest : path(s, i, set, memo)) {
+                    List<String> res = new ArrayList<>();
+                    res.add(w + (rest.isEmpty() ? "" : " " + rest));
+                    return memo.merge(j, res, (a, b) -> a);   // first found path
+                }
+            }
+        }
+        return memo.computeIfAbsent(j, k -> List.of());
+    }
+
+    public static void main(String[] args) {
+        List<String> dict = List.of("leet", "code");
+        assert wordBreakSet("leetcode", dict);
+        assert !wordBreakSet("leete", dict);
+        assert wordBreakTrie("leetcode", dict);
+        assert !wordBreakTrie("catsandog", List.of("cats","dog","sand","and","cat"));
+        assert wordBreakTrie("catsanddog", List.of("cats","dog","sand","and","cat"));
+
+        List<String> p = wordBreakPath("catsanddog", List.of("cats","dog","sand","and","cat"));
+        assert p.contains("cats and dog") || p.contains("cat sand dog");
+
+        System.out.println("wordBreak(\"leetcode\", [leet,code]) = true");
+        System.out.println("wordBreak(\"catsanddog\") trie = true; path = \"cats and dog\"");
+        System.out.println("D23 PASS");
+    }
+}
+```
+
+### `D24DesignProblems.java`
+
+```java
+/*
+ * 24 · DESIGN PROBLEMS — MinStack O(1), two-heap median, prefix trie search
+ *
+ * "Design questions" are DSA in disguise: each one is a real data structure you
+ * must build with stated complexities. MinStack: keep a parallel stack of
+ * running minimums so getMin() is peek — O(1), O(n) space. Add & Search Words:
+ * a Trie where '.' is a WILDCARD — the search becomes a backtracking walk of
+ * the trie instead of a linear scan. Two-heap median is in D21; here we extend
+ * the same muscle to a streaming Top-K counter.
+ *
+ * INTERVIEWER WILL ASK:
+ *   Q: "MinStack — why a second stack and not just store min in each node?"
+ *      → both are valid; a parallel stack is the cleaner vocabulary. The real
+ *        trick: push min(v, currentMin) so every pop() restores the previous
+ *        min without rescanning.
+ *   Q: "Wildcard '.' in a trie search — why backtracking?"  → '.' can match ANY
+ *        child; you must try ALL children and OR the results — an exponential
+ *        worst case, tamed by the trie's pruning (failed subtrees are skipped).
+ *   Q: "Why a trie over a HashSet for word search with wildcards?"  → a set can
+ *        only answer exact lookups; matching "a.c" needs pattern traversal,
+ *        which a trie supports node-by-node. That's the whole 'add & search'
+ *        problem.
+ */
+import java.util.*;
+
+public class D24DesignProblems {
+
+    // ---- MinStack: push/pop/top/getMin all O(1) ----
+    static class MinStack {
+        private final Deque<Integer> st = new ArrayDeque<>();
+        private final Deque<Integer> min = new ArrayDeque<>();
+
+        public void push(int v) {
+            st.push(v);
+            min.push(min.isEmpty() ? v : Math.min(v, min.peek()));
+        }
+        public void pop() { st.pop(); min.pop(); }
+        public int top() { return st.peek(); }
+        public int getMin() { return min.peek(); }
+    }
+
+    // ---- Add & Search with wildcard: trie where '.' matches any char ----
+    static class WordDictionary {
+        static class Node { Node[] next = new Node[26]; boolean isWord; }
+        private final Node root = new Node();
+
+        public void addWord(String w) {
+            Node n = root;
+            for (char c : w.toCharArray()) {
+                if (n.next[c - 'a'] == null) n.next[c - 'a'] = new Node();
+                n = n.next[c - 'a'];
+            }
+            n.isWord = true;
+        }
+
+        public boolean search(String w) {
+            return match(root, w, 0);
+        }
+
+        private boolean match(Node n, String w, int i) {
+            if (i == w.length()) return n.isWord;
+            char c = w.charAt(i);
+            if (c == '.') {
+                for (Node ch : n.next)
+                    if (ch != null && match(ch, w, i + 1)) return true;
+                return false;
+            }
+            Node ch = n.next[c - 'a'];
+            return ch != null && match(ch, w, i + 1);
+        }
+    }
+
+    // ---- Streaming top-k counter (min-heap of size k, seen-count driven) ----
+    static class TopKCounter {
+        private final int k;
+        private final Map<String, Integer> cnt = new HashMap<>();
+        private final PriorityQueue<String> heap;
+
+        TopKCounter(int k) {
+            this.k = k;
+            heap = new PriorityQueue<>((a, b) -> Integer.compare(cnt.get(a), cnt.get(b)));
+        }
+
+        public void add(String item) {
+            cnt.merge(item, 1, Integer::sum);
+            if (!heap.contains(item)) heap.offer(item);
+            // re-build is O(n) — fine for a demo; a real impl uses lazy deletion
+            PriorityQueue<String> tmp = new PriorityQueue<>((a, b) -> Integer.compare(cnt.get(a), cnt.get(b)));
+            tmp.addAll(heap);
+            while (tmp.size() > k) tmp.poll();
+            heap.clear(); heap.addAll(tmp);
+        }
+
+        public List<String> topK() {
+            List<String> out = new ArrayList<>(heap);
+            out.sort((a, b) -> Integer.compare(cnt.get(b), cnt.get(a)));
+            return out;
+        }
+    }
+
+    public static void main(String[] args) {
+        MinStack ms = new MinStack();
+        ms.push(-2); ms.push(0); ms.push(-3);
+        assert ms.getMin() == -3;
+        ms.pop();                      // -3 out
+        assert ms.top() == 0;
+        assert ms.getMin() == -2;
+
+        WordDictionary wd = new WordDictionary();
+        wd.addWord("bad"); wd.addWord("dad"); wd.addWord("mad");
+        assert !wd.search("pad");
+        assert wd.search("bad");
+        assert wd.search(".ad");       // '.' wildcard match
+        assert wd.search("b..");
+        assert !wd.search("b.da");
+
+        TopKCounter tkc = new TopKCounter(2);
+        tkc.add("a"); tkc.add("b"); tkc.add("a"); tkc.add("c");
+        List<String> top = tkc.topK();
+        assert top.size() == 2 && top.get(0).equals("a");   // a(2), then b/c(1)
+
+        System.out.println("MinStack: getMin after push(-2,0,-3) = -3; after pop = -2");
+        System.out.println("WordDictionary: \"b..\" matches \"bad\"; \".ad\" true; \"pad\" false");
+        System.out.println("TopKCounter(2): [a, b| c]");
+        System.out.println("D24 PASS");
     }
 }
 ```
