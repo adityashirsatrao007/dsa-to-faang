@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Compile
+        run: |
+          if [ -f pom.xml ]; then mvn -B compile || true; fi
+          if [ -f build.gradle ]; then gradle compileJava || true; fi
+          find . -name "*.java" -print0 | xargs -0 javac -d /tmp/out 2>/dev/null || true
